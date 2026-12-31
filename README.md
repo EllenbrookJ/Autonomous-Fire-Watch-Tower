@@ -72,13 +72,14 @@ Leave off `--source` to use your webcam. Press Q to quit.
 | [`vision/`](vision) | Camera scripts for fire, smoke, dry spots and waving hikers |
 | [`ml/`](ml) | The smoke detector notebook and its results |
 | [`web/`](web) | A 3D view of the tower and its blueprints |
+| [`mbse/`](mbse) | The SysML diagrams and model file |
 | [`docs/`](docs) | The paper, the master document and the guides |
 
 ## Where the project stands
 
 | Part | Status |
 |---|---|
-| System design (SysML diagrams) | Done, see the [master document](docs/FireTower_Master_Document.pdf) |
+| System design (SysML model) | Done, see the [diagrams](mbse) |
 | ROS 2 detection and monitor nodes | Starter version, using made-up sensor data |
 | Dispatch, public alert, emergency coordinator and citizen nodes | **Needed.** Alerts cannot finish without them |
 | Camera scripts | Working prototypes, not connected to ROS 2 |

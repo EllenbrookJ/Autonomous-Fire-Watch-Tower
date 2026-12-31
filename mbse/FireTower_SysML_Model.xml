@@ -1,0 +1,4371 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xmi:XMI xmlns:uml="http://www.omg.org/spec/UML/20131001" xmlns:xmi="http://www.omg.org/spec/XMI/20131001" xmlns:sysml="http://www.omg.org/spec/SysML/20181001/SysML" xmlns:MagicDraw_Profile="http://www.omg.org/spec/UML/20131001/MagicDrawProfile" xmlns:MD_Customization_for_SysML__additional_stereotypes="http://www.magicdraw.com/spec/Customization/180/SysML" xmlns:MD_Customization_for_Requirements__additional_stereotypes="http://www.magicdraw.com/spec/Customization/180/Requirements" xmlns:StandardProfile="http://www.omg.org/spec/UML/20131001/StandardProfile" xmlns:DSL_Customization="http://www.magicdraw.com/schemas/DSL_Customization.xmi" xmlns:Validation_Profile="http://www.omg.org/spec/UML/20131001/ValidationProfile">
+  
+	
+  <xmi:Documentation>
+    
+		
+    <xmi:exporter>MagicDraw UML</xmi:exporter>
+    
+		
+    <xmi:exporterVersion>2024x v6</xmi:exporterVersion>
+    
+	
+  </xmi:Documentation>
+  
+	
+  <xmi:Extension extender="MagicDraw UML 2024x">
+    
+		
+    <plugin pluginName="SysML" pluginVersion="2024x"/>
+    
+		
+    <plugin pluginName="Cameo Requirements Modeler" pluginVersion="2024x"/>
+    
+		
+    <req_resource resourceID="1440" resourceName="SysML" resourceValueName="SysML Activity Diagram"/>
+    
+		
+    <req_resource resourceID="1440" resourceName="SysML" resourceValueName="SysML Internal Block Diagram"/>
+    
+		
+    <req_resource resourceID="1440" resourceName="SysML" resourceValueName="SysML Use Case Diagram"/>
+    
+		
+    <req_resource resourceID="1440" resourceName="SysML" resourceValueName="SysML Sequence Diagram"/>
+    
+		
+    <req_resource resourceID="1480" resourceName="Cameo Requirements Modeler" resourceValueName="Cameo Requirements Modeler"/>
+    
+		
+    <req_resource resourceID="1440" resourceName="SysML" resourceValueName="SysML"/>
+    
+	
+  </xmi:Extension>
+  
+	
+  <uml:Model xmi:type="uml:Model" xmi:id="eee_1045467100313_135436_1" name="Model">
+    
+		
+    <ownedComment xmi:type="uml:Comment" xmi:id="_2024x_2_51501a4_1752664898824_639378_3289" body="Author:Joshua Ellenbrook.
+Created:7/16/2025 7:21 AM.
+Title:.
+Comment:.
+">
+      
+			
+      <annotatedElement xmi:idref="eee_1045467100313_135436_1"/>
+      
+		
+    </ownedComment>
+    
+		
+    <packagedElement xmi:type="uml:Package" xmi:id="_2024x_2_51501a4_1752665223380_35056_5678" name="B2">
+      
+			
+      <ownedComment xmi:type="uml:Comment" xmi:id="_2024x_2_51501a4_1752664986834_780470_3668" body="ALD-2">
+        
+				
+        <annotatedElement xmi:idref="_2024x_2_51501a4_1752664986834_457226_3666"/>
+        
+			
+      </ownedComment>
+      
+			
+      <ownedComment xmi:type="uml:Comment" xmi:id="_2024x_2_51501a4_1752664986835_301837_3669" body="ALD-1">
+        
+				
+        <annotatedElement xmi:idref="_2024x_2_51501a4_1752664986836_955828_3673"/>
+        
+			
+      </ownedComment>
+      
+			
+      <xmi:Extension extender="MagicDraw UML 2024x">
+        
+				
+        <modelExtension>
+          
+					
+          <ownedDiagram xmi:type="uml:Diagram" xmi:id="_2024x_2_51501a4_1752664959759_535364_3630" name="Use Case" visibility="public" ownerOfDiagram="_2024x_2_51501a4_1752665223380_35056_5678">
+            
+						
+            <xmi:Extension extender="MagicDraw UML 2024x">
+              
+							
+              <diagramRepresentation>
+                
+								
+                <diagram:DiagramRepresentationObject xmlns:binary="http://www.nomagic.com/ns/cameo/client/binary/1.0" xmlns:diagram="http://www.nomagic.com/ns/magicdraw/core/diagram/1.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" ID="_2024x_2_51501a4_1752664959803_233870_3646" initialFrameSizeSet="true" requiredFeature="com.nomagic.magicdraw.plugins.impl.sysml#SysML;MD_customization_for_SysML.mdzip;UML_Standard_Profile.mdzip" type="SysML Use Case Diagram" umlType="Use Case Diagram" xmi:id="_LuaM8GI3EfCKhMKAw5JVHQ" xmi:version="2.0">
+                  
+									
+                  <diagramContents contentHash="a83361ebbd8b02f1aa576a8ef18d98482e15c3cd" exporterName="MagicDraw UML" exporterVersion="2024x v6" xmi:id="_LuaM8WI3EfCKhMKAw5JVHQ">
+                    
+										
+                    <binaryObject streamContentID="BINARY-309c8dec-5ba8-4149-853f-95ad4190efe7" xmi:id="_LuaM8mI3EfCKhMKAw5JVHQ" xsi:type="binary:StreamIdentityBinaryObject"/>
+                    
+										
+                    <usedObjects href="#_2024x_2_51501a4_1752664986835_204745_3671"/>
+                    
+										
+                    <usedObjects href="#_2024x_2_51501a4_1752664986832_74479_3662"/>
+                    
+										
+                    <usedObjects href="#_2024x_2_51501a4_1752664986834_780470_3668"/>
+                    
+										
+                    <usedObjects href="#_2024x_2_51501a4_1752664986842_636000_3697"/>
+                    
+										
+                    <usedObjects href="#_2024x_2_51501a4_1752664986836_41386_3674"/>
+                    
+										
+                    <usedObjects href="#_2024x_2_51501a4_1752664986843_480769_3706"/>
+                    
+										
+                    <usedObjects href="#_2024x_2_51501a4_1752664986842_729309_3699"/>
+                    
+										
+                    <usedObjects href="#_2024x_2_51501a4_1752664986836_955828_3673"/>
+                    
+										
+                    <usedObjects href="#_2024x_2_51501a4_1752664986831_792815_3660"/>
+                    
+										
+                    <usedObjects href="#_2024x_2_51501a4_1752664986878_891805_3766"/>
+                    
+										
+                    <usedObjects href="#_2024x_2_51501a4_1752664986835_301837_3669"/>
+                    
+										
+                    <usedObjects href="#_2024x_2_51501a4_1752664986878_537335_3768"/>
+                    
+										
+                    <usedObjects href="#_2024x_2_51501a4_1752664986834_457226_3666"/>
+                    
+										
+                    <usedObjects href="#_2024x_2_51501a4_1752664986841_178031_3695"/>
+                    
+										
+                    <usedObjects href="#_2024x_2_51501a4_1752664986878_421556_3765"/>
+                    
+										
+                    <usedObjects href="#_2024x_2_51501a4_1752664986843_350661_3705"/>
+                    
+										
+                    <usedObjects href="#_2024x_2_51501a4_1752664986842_586428_3700"/>
+                    
+										
+                    <usedObjects href="#_2024x_2_51501a4_1752664986843_924279_3702"/>
+                    
+										
+                    <usedObjects href="#_2024x_2_51501a4_1752664986843_889049_3703"/>
+                    
+										
+                    <usedObjects href="#_2024x_2_51501a4_1752664986833_343980_3664"/>
+                    
+										
+                    <usedObjects href="#_2024x_2_51501a4_1752664986843_860672_3704"/>
+                    
+										
+                    <usedObjects href="#_2024x_2_51501a4_1752664986829_211954_3658"/>
+                    
+										
+                    <usedObjects href="#_2024x_2_51501a4_1752664986832_722924_3661"/>
+                    
+										
+                    <usedObjects href="#_2024x_2_51501a4_1752664986878_478052_3767"/>
+                    
+										
+                    <usedObjects href="#_2024x_2_51501a4_1752664986835_818078_3670"/>
+                    
+										
+                    <usedObjects href="#_2024x_2_51501a4_1752664986837_473217_3675"/>
+                    
+										
+                    <usedObjects href="#_2024x_2_51501a4_1752664986831_461724_3659"/>
+                    
+										
+                    <usedObjects href="#_2024x_2_51501a4_1752664986836_516562_3672"/>
+                    
+										
+                    <usedObjects href="#_2024x_2_51501a4_1752664986842_242363_3698"/>
+                    
+										
+                    <usedElements>_2024x_2_51501a4_1752664986836_955828_3673</usedElements>
+                    
+										
+                    <usedElements>_2024x_2_51501a4_1752664986834_780470_3668</usedElements>
+                    
+										
+                    <usedElements>_2024x_2_51501a4_1752664986843_889049_3703</usedElements>
+                    
+										
+                    <usedElements>_2024x_2_51501a4_1752664986842_586428_3700</usedElements>
+                    
+										
+                    <usedElements>_2024x_2_51501a4_1752664986878_891805_3766</usedElements>
+                    
+										
+                    <usedElements>_2024x_2_51501a4_1752664986831_461724_3659</usedElements>
+                    
+										
+                    <usedElements>_2024x_2_51501a4_1752664986837_473217_3675</usedElements>
+                    
+										
+                    <usedElements>_2024x_2_51501a4_1752664986834_457226_3666</usedElements>
+                    
+										
+                    <usedElements>_2024x_2_51501a4_1752664986842_636000_3697</usedElements>
+                    
+										
+                    <usedElements>_2024x_2_51501a4_1752664986842_729309_3699</usedElements>
+                    
+										
+                    <usedElements>_2024x_2_51501a4_1752664986843_860672_3704</usedElements>
+                    
+										
+                    <usedElements>_2024x_2_51501a4_1752664986833_343980_3664</usedElements>
+                    
+										
+                    <usedElements>_2024x_2_51501a4_1752664986842_242363_3698</usedElements>
+                    
+										
+                    <usedElements>_2024x_2_51501a4_1752664986878_478052_3767</usedElements>
+                    
+										
+                    <usedElements>_2024x_2_51501a4_1752664986832_74479_3662</usedElements>
+                    
+										
+                    <usedElements>_2024x_2_51501a4_1752664986836_41386_3674</usedElements>
+                    
+										
+                    <usedElements>_2024x_2_51501a4_1752664986835_818078_3670</usedElements>
+                    
+										
+                    <usedElements>_2024x_2_51501a4_1752664986878_421556_3765</usedElements>
+                    
+										
+                    <usedElements>_2024x_2_51501a4_1752664986829_211954_3658</usedElements>
+                    
+										
+                    <usedElements>_2024x_2_51501a4_1752664986843_480769_3706</usedElements>
+                    
+										
+                    <usedElements>_2024x_2_51501a4_1752664986843_924279_3702</usedElements>
+                    
+										
+                    <usedElements>_2024x_2_51501a4_1752664986832_722924_3661</usedElements>
+                    
+										
+                    <usedElements>_2024x_2_51501a4_1752664986841_178031_3695</usedElements>
+                    
+										
+                    <usedElements>_2024x_2_51501a4_1752664986878_537335_3768</usedElements>
+                    
+										
+                    <usedElements>_2024x_2_51501a4_1752664986835_301837_3669</usedElements>
+                    
+										
+                    <usedElements>_2024x_2_51501a4_1752664986835_204745_3671</usedElements>
+                    
+										
+                    <usedElements>_2024x_2_51501a4_1752664986836_516562_3672</usedElements>
+                    
+										
+                    <usedElements>_2024x_2_51501a4_1752664986843_350661_3705</usedElements>
+                    
+										
+                    <usedElements>_2024x_2_51501a4_1752664986831_792815_3660</usedElements>
+                    
+									
+                  </diagramContents>
+                  
+								
+                </diagram:DiagramRepresentationObject>
+                
+							
+              </diagramRepresentation>
+              
+						
+            </xmi:Extension>
+            
+					
+          </ownedDiagram>
+          
+				
+        </modelExtension>
+        
+			
+      </xmi:Extension>
+      
+			
+      <packagedElement xmi:type="uml:Class" xmi:id="_2024x_2_51501a4_1752664986831_792815_3660" name="Modular Integration"/>
+      
+			
+      <packagedElement xmi:type="uml:UseCase" xmi:id="_2024x_2_51501a4_1752664986837_473217_3675" name="Scan Ground" classifierBehavior="_2024x_2_51501a4_1752664986877_361245_3762">
+        
+				
+        <subject xmi:idref="_2024x_2_51501a4_1752664986829_211954_3658"/>
+        
+				
+        <ownedBehavior xmi:type="uml:Activity" xmi:id="_2024x_2_51501a4_1752664986877_361245_3762" name="Collect Data"/>
+        
+			
+      </packagedElement>
+      
+			
+      <packagedElement xmi:type="uml:UseCase" xmi:id="_2024x_2_51501a4_1752664986835_204745_3671" name="Alert" classifierBehavior="_2024x_2_51501a4_1752664986871_19866_3744">
+        
+				
+        <subject xmi:idref="_2024x_2_51501a4_1752664986829_211954_3658"/>
+        
+				
+        <ownedBehavior xmi:type="uml:Interaction" xmi:id="_2024x_2_51501a4_1752664986871_19866_3744" name="Alert">
+          
+					
+          <ownedComment xmi:type="uml:Comment" xmi:id="_2024x_2_51501a4_1752664986942_552195_3841" body="Event signal from &quot;Detect&quot;">
+            
+						
+            <annotatedElement xmi:idref="_2024x_2_51501a4_1752664986946_929149_3858"/>
+            
+					
+          </ownedComment>
+          
+					
+          <ownedComment xmi:type="uml:Comment" xmi:id="_2024x_2_51501a4_1752664986942_496331_3842" body="Emergency-Response Coordinator">
+            
+						
+            <annotatedElement xmi:idref="_2024x_2_51501a4_1752664986947_817562_3865"/>
+            
+					
+          </ownedComment>
+          
+					
+          <ownedComment xmi:type="uml:Comment" xmi:id="_2024x_2_51501a4_1752664986943_768860_3843" body="General Public subscribed to SMS and AppUsers
+">
+            
+						
+            <annotatedElement xmi:idref="_2024x_2_51501a4_1752664986948_789015_3866"/>
+            
+					
+          </ownedComment>
+          
+					
+          <ownedComment xmi:type="uml:Comment" xmi:id="_2024x_2_51501a4_1752664986943_20277_3844" body="Evacuations are not issued every alert.">
+            
+						
+            <annotatedElement xmi:idref="_2024x_2_51501a4_1752664986949_426956_3871"/>
+            
+					
+          </ownedComment>
+          
+					
+          <xmi:Extension extender="MagicDraw UML 2024x">
+            
+						
+            <modelExtension>
+              
+							
+              <ownedDiagram xmi:type="uml:Diagram" xmi:id="_2024x_2_51501a4_1752664986933_411811_3825" name="Alert" visibility="public" context="_2024x_2_51501a4_1752664986871_19866_3744" ownerOfDiagram="_2024x_2_51501a4_1752664986871_19866_3744">
+                
+								
+                <xmi:Extension extender="MagicDraw UML 2024x">
+                  
+									
+                  <diagramRepresentation>
+                    
+										
+                    <diagram:DiagramRepresentationObject xmlns:binary="http://www.nomagic.com/ns/cameo/client/binary/1.0" xmlns:diagram="http://www.nomagic.com/ns/magicdraw/core/diagram/1.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" ID="_2024x_2_51501a4_1752664986942_485813_3840" diagramProperties="3c 3f 78 6d 6c 20 76 65 72 73 69 6f 6e 3d 27 31 2e 30 27 20 65 6e 63 6f 64 69 6e 67 3d 27 55 54 46 2d 38 27 3f 3e a 3c 50 72 6f 70 65 72 74 79 56 69 73 69 74 6f 72 41 63 63 65 70 74 6f 72 3e a 9 3c 6d 64 45 6c 65 6d 65 6e 74 20 65 6c 65 6d 65 6e 74 43 6c 61 73 73 3d 27 50 72 6f 70 65 72 74 79 4d 61 6e 61 67 65 72 27 3e a 9 9 3c 70 72 6f 70 65 72 74 79 4d 61 6e 61 67 65 72 49 44 3e 5f 32 30 32 34 78 5f 32 5f 35 31 35 30 31 61 34 5f 31 37 35 32 36 36 34 39 38 36 39 33 33 5f 34 31 31 38 31 31 5f 33 38 32 35 5f 70 72 6f 70 73 3c 2f 70 72 6f 70 65 72 74 79 4d 61 6e 61 67 65 72 49 44 3e a 9 9 3c 6d 64 45 6c 65 6d 65 6e 74 20 65 6c 65 6d 65 6e 74 43 6c 61 73 73 3d 27 42 6f 6f 6c 65 61 6e 50 72 6f 70 65 72 74 79 27 3e a 9 9 9 3c 70 72 6f 70 65 72 74 79 49 44 3e 53 48 4f 57 5f 44 49 41 47 52 41 4d 5f 49 4e 46 4f 3c 2f 70 72 6f 70 65 72 74 79 49 44 3e a 9 9 9 3c 70 72 6f 70 65 72 74 79 44 65 73 63 72 69 70 74 69 6f 6e 49 44 3e 53 48 4f 57 5f 44 49 41 47 52 41 4d 5f 49 4e 46 4f 5f 44 45 53 43 52 49 50 54 49 4f 4e 3c 2f 70 72 6f 70 65 72 74 79 44 65 73 63 72 69 70 74 69 6f 6e 49 44 3e a 9 9 9 3c 76 61 6c 75 65 20 78 6d 69 3a 76 61 6c 75 65 3d 27 74 72 75 65 27 2f 3e a 9 9 3c 2f 6d 64 45 6c 65 6d 65 6e 74 3e a 9 3c 2f 6d 64 45 6c 65 6d 65 6e 74 3e a 3c 2f 50 72 6f 70 65 72 74 79 56 69 73 69 74 6f 72 41 63 63 65 70 74 6f 72 3e " initialFrameSizeSet="true" requiredFeature="com.nomagic.magicdraw.plugins.impl.sysml#SysML;MD_customization_for_SysML.mdzip;UML_Standard_Profile.mdzip" type="SysML Sequence Diagram" umlType="Sequence Diagram" xmi:id="_PydRMGI3EfCKhMKAw5JVHQ" xmi:version="2.0">
+                      
+											
+                      <diagramContents contentHash="30f6e3c1619b3b3dbf5cedbac7560ce87e2be4bd" exporterName="MagicDraw UML" exporterVersion="2024x v6" xmi:id="_PydRMWI3EfCKhMKAw5JVHQ">
+                        
+												
+                        <binaryObject streamContentID="BINARY-88356d79-e65c-4e6b-a873-381c36a519cd" xmi:id="_PydRMmI3EfCKhMKAw5JVHQ" xsi:type="binary:StreamIdentityBinaryObject"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986947_817562_3865"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986942_496331_3842"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986943_20277_3844"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986947_914679_3864"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986946_771189_3856"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986944_719071_3850"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986944_904318_3851"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986944_552534_3849"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986942_552195_3841"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986946_863378_3859"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664987000_512291_4037"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986947_476170_3862"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986945_919683_3854"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986947_910832_3861"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986946_255266_3857"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986943_768860_3843"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986948_810176_3868"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986945_669870_3852"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664987000_104913_4036"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986947_720773_3860"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986949_426956_3871"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986947_448090_3863"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986946_877135_3855"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664987000_137615_4038"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986946_929149_3858"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986945_905433_3853"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986948_789015_3866"/>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986944_719071_3850</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986948_789015_3866</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986944_904318_3851</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986942_552195_3841</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986946_863378_3859</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986943_768860_3843</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664987000_104913_4036</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986948_810176_3868</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986945_905433_3853</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986949_426956_3871</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986945_669870_3852</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664987000_137615_4038</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986946_771189_3856</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986946_255266_3857</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986943_20277_3844</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986946_877135_3855</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986947_910832_3861</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986945_919683_3854</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986947_448090_3863</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986947_720773_3860</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986946_929149_3858</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986947_476170_3862</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664987000_512291_4037</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986947_914679_3864</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986947_817562_3865</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986942_496331_3842</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986944_552534_3849</usedElements>
+                        
+											
+                      </diagramContents>
+                      
+										
+                    </diagram:DiagramRepresentationObject>
+                    
+									
+                  </diagramRepresentation>
+                  
+								
+                </xmi:Extension>
+                
+								
+                <ownedComment xmi:type="uml:Comment" xmi:id="_2024x_2_51501a4_1752664986996_449295_4014" body="Purpose:  Alert use case further decomposed into sequence">
+                  
+									
+                  <annotatedElement xmi:idref="_2024x_2_51501a4_1752664986933_411811_3825"/>
+                  
+								
+                </ownedComment>
+                
+							
+              </ownedDiagram>
+              
+						
+            </modelExtension>
+            
+					
+          </xmi:Extension>
+          
+					
+          <ownedAttribute xmi:type="uml:Property" xmi:id="_2024x_2_51501a4_1752664986943_360462_3845" name="Dispatch Services" visibility="private"/>
+          
+					
+          <ownedAttribute xmi:type="uml:Property" xmi:id="_2024x_2_51501a4_1752664986943_525247_3846" name="Public Alert Gateway" visibility="private"/>
+          
+					
+          <ownedAttribute xmi:type="uml:Property" xmi:id="_2024x_2_51501a4_1752664986943_132041_3847" name="ERC" visibility="private"/>
+          
+					
+          <ownedAttribute xmi:type="uml:Property" xmi:id="_2024x_2_51501a4_1752664986944_607620_3848" name="Citizens" visibility="private"/>
+          
+					
+          <formalGate xmi:type="uml:Gate" xmi:id="_2024x_2_51501a4_1752664986950_513100_3872" visibility="public" message="_2024x_2_51501a4_1752664986946_929149_3858"/>
+          
+					
+          <formalGate xmi:type="uml:Gate" xmi:id="_2024x_2_51501a4_1752664986950_447791_3873" visibility="public" message="_2024x_2_51501a4_1752664986946_863378_3859"/>
+          
+					
+          <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="_2024x_2_51501a4_1752664986948_60813_3867" visibility="public" message="_2024x_2_51501a4_1752664986946_929149_3858">
+            
+						
+            <covered xmi:idref="_2024x_2_51501a4_1752664986947_476170_3862"/>
+            
+					
+          </fragment>
+          
+					
+          <fragment xmi:type="uml:CombinedFragment" xmi:id="_2024x_2_51501a4_1752664986948_810176_3868" visibility="public" interactionOperator="par">
+            
+						
+            <covered xmi:idref="_2024x_2_51501a4_1752664986947_448090_3863"/>
+            
+						
+            <operand xmi:type="uml:InteractionOperand" xmi:id="_2024x_2_51501a4_1752664987000_104913_4036" visibility="public">
+              
+							
+              <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="_2024x_2_51501a4_1752664987000_514788_4031" visibility="public" message="_2024x_2_51501a4_1752664986946_863378_3859">
+                
+								
+                <covered xmi:idref="_2024x_2_51501a4_1752664986947_476170_3862"/>
+                
+							
+              </fragment>
+              
+							
+              <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="_2024x_2_51501a4_1752664986998_326275_4015" visibility="public" message="_2024x_2_51501a4_1752664986944_552534_3849">
+                
+								
+                <covered xmi:idref="_2024x_2_51501a4_1752664986947_476170_3862"/>
+                
+							
+              </fragment>
+              
+							
+              <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="_2024x_2_51501a4_1752664986998_333657_4016" visibility="public" message="_2024x_2_51501a4_1752664986944_552534_3849">
+                
+								
+                <covered xmi:idref="_2024x_2_51501a4_1752664986947_448090_3863"/>
+                
+							
+              </fragment>
+              
+							
+              <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="_2024x_2_51501a4_1752664986999_347735_4017" visibility="public" message="_2024x_2_51501a4_1752664986944_719071_3850">
+                
+								
+                <covered xmi:idref="_2024x_2_51501a4_1752664986947_448090_3863"/>
+                
+							
+              </fragment>
+              
+							
+              <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="_2024x_2_51501a4_1752664986999_87012_4018" visibility="public" message="_2024x_2_51501a4_1752664986944_719071_3850">
+                
+								
+                <covered xmi:idref="_2024x_2_51501a4_1752664986947_476170_3862"/>
+                
+							
+              </fragment>
+              
+							
+              <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="_2024x_2_51501a4_1752664986999_394954_4019" visibility="public" message="_2024x_2_51501a4_1752664986944_904318_3851">
+                
+								
+                <covered xmi:idref="_2024x_2_51501a4_1752664986947_476170_3862"/>
+                
+							
+              </fragment>
+              
+							
+              <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="_2024x_2_51501a4_1752664986999_933759_4020" visibility="public" message="_2024x_2_51501a4_1752664986944_904318_3851">
+                
+								
+                <covered xmi:idref="_2024x_2_51501a4_1752664986947_914679_3864"/>
+                
+							
+              </fragment>
+              
+							
+              <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="_2024x_2_51501a4_1752664986999_780704_4021" visibility="public" message="_2024x_2_51501a4_1752664986945_669870_3852">
+                
+								
+                <covered xmi:idref="_2024x_2_51501a4_1752664986947_914679_3864"/>
+                
+							
+              </fragment>
+              
+							
+              <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="_2024x_2_51501a4_1752664986999_429743_4022" visibility="public" message="_2024x_2_51501a4_1752664986945_669870_3852">
+                
+								
+                <covered xmi:idref="_2024x_2_51501a4_1752664986947_476170_3862"/>
+                
+							
+              </fragment>
+              
+							
+              <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="_2024x_2_51501a4_1752664986999_263383_4027" visibility="public" message="_2024x_2_51501a4_1752664986946_771189_3856">
+                
+								
+                <covered xmi:idref="_2024x_2_51501a4_1752664986947_476170_3862"/>
+                
+							
+              </fragment>
+              
+							
+              <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="_2024x_2_51501a4_1752664986999_207998_4028" visibility="public" message="_2024x_2_51501a4_1752664986946_771189_3856">
+                
+								
+                <covered xmi:idref="_2024x_2_51501a4_1752664986947_914679_3864"/>
+                
+							
+              </fragment>
+              
+							
+              <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="_2024x_2_51501a4_1752664986999_515396_4029" visibility="public" message="_2024x_2_51501a4_1752664986946_255266_3857">
+                
+								
+                <covered xmi:idref="_2024x_2_51501a4_1752664986947_476170_3862"/>
+                
+							
+              </fragment>
+              
+							
+              <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="_2024x_2_51501a4_1752664986999_417318_4030" visibility="public" message="_2024x_2_51501a4_1752664986946_255266_3857">
+                
+								
+                <covered xmi:idref="_2024x_2_51501a4_1752664986947_914679_3864"/>
+                
+							
+              </fragment>
+              
+							
+              <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="_2024x_2_51501a4_1752664986999_196031_4023" visibility="public" message="_2024x_2_51501a4_1752664986945_905433_3853">
+                
+								
+                <covered xmi:idref="_2024x_2_51501a4_1752664986947_914679_3864"/>
+                
+							
+              </fragment>
+              
+							
+              <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="_2024x_2_51501a4_1752664986999_810517_4024" visibility="public" message="_2024x_2_51501a4_1752664986945_905433_3853">
+                
+								
+                <covered xmi:idref="_2024x_2_51501a4_1752664986947_817562_3865"/>
+                
+							
+              </fragment>
+              
+						
+            </operand>
+            
+					
+          </fragment>
+          
+					
+          <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="_2024x_2_51501a4_1752664986948_876344_3869" visibility="public" message="_2024x_2_51501a4_1752664986945_919683_3854">
+            
+						
+            <covered xmi:idref="_2024x_2_51501a4_1752664986947_817562_3865"/>
+            
+					
+          </fragment>
+          
+					
+          <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="_2024x_2_51501a4_1752664986949_958097_3870" visibility="public" message="_2024x_2_51501a4_1752664986945_919683_3854">
+            
+						
+            <covered xmi:idref="_2024x_2_51501a4_1752664986947_476170_3862"/>
+            
+					
+          </fragment>
+          
+					
+          <fragment xmi:type="uml:CombinedFragment" xmi:id="_2024x_2_51501a4_1752664986949_426956_3871" visibility="public" interactionOperator="alt">
+            
+						
+            <covered xmi:idref="_2024x_2_51501a4_1752664986948_789015_3866"/>
+            
+						
+            <covered xmi:idref="_2024x_2_51501a4_1752664986947_817562_3865"/>
+            
+						
+            <operand xmi:type="uml:InteractionOperand" xmi:id="_2024x_2_51501a4_1752664987000_512291_4037" visibility="public">
+              
+							
+              <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="_2024x_2_51501a4_1752664986999_226257_4025" visibility="public" message="_2024x_2_51501a4_1752664986946_877135_3855">
+                
+								
+                <covered xmi:idref="_2024x_2_51501a4_1752664986947_817562_3865"/>
+                
+							
+              </fragment>
+              
+							
+              <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="_2024x_2_51501a4_1752664986999_761573_4026" visibility="public" message="_2024x_2_51501a4_1752664986946_877135_3855">
+                
+								
+                <covered xmi:idref="_2024x_2_51501a4_1752664986948_789015_3866"/>
+                
+							
+              </fragment>
+              
+							
+              <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="_2024x_2_51501a4_1752664987000_822321_4034" visibility="public" message="_2024x_2_51501a4_1752664986947_910832_3861">
+                
+								
+                <covered xmi:idref="_2024x_2_51501a4_1752664986947_817562_3865"/>
+                
+							
+              </fragment>
+              
+							
+              <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="_2024x_2_51501a4_1752664987000_485348_4035" visibility="public" message="_2024x_2_51501a4_1752664986947_910832_3861">
+                
+								
+                <covered xmi:idref="_2024x_2_51501a4_1752664986948_789015_3866"/>
+                
+							
+              </fragment>
+              
+							
+              <guard xmi:type="uml:InteractionConstraint" xmi:id="_2024x_2_51501a4_1752664987013_203353_4102">
+                
+								
+                <specification xmi:type="uml:LiteralString" xmi:id="_2024x_2_51501a4_1752664987014_336335_4108" value="Continuous Updates Every 15 minutes"/>
+                
+							
+              </guard>
+              
+						
+            </operand>
+            
+						
+            <operand xmi:type="uml:InteractionOperand" xmi:id="_2024x_2_51501a4_1752664987000_137615_4038" visibility="public">
+              
+							
+              <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="_2024x_2_51501a4_1752664987000_131763_4032" visibility="public" message="_2024x_2_51501a4_1752664986947_720773_3860">
+                
+								
+                <covered xmi:idref="_2024x_2_51501a4_1752664986947_817562_3865"/>
+                
+							
+              </fragment>
+              
+							
+              <fragment xmi:type="uml:MessageOccurrenceSpecification" xmi:id="_2024x_2_51501a4_1752664987000_380941_4033" visibility="public" message="_2024x_2_51501a4_1752664986947_720773_3860">
+                
+								
+                <covered xmi:idref="_2024x_2_51501a4_1752664986948_789015_3866"/>
+                
+							
+              </fragment>
+              
+							
+              <guard xmi:type="uml:InteractionConstraint" xmi:id="_2024x_2_51501a4_1752664987013_782569_4103">
+                
+								
+                <specification xmi:type="uml:LiteralString" xmi:id="_2024x_2_51501a4_1752664987014_796495_4109" value="EvacuationIssued"/>
+                
+							
+              </guard>
+              
+						
+            </operand>
+            
+					
+          </fragment>
+          
+					
+          <lifeline xmi:type="uml:Lifeline" xmi:id="_2024x_2_51501a4_1752664986947_476170_3862" visibility="public" represents="_2024x_2_51501a4_1752664986866_737551_3727">
+            
+						
+            <coveredBy xmi:idref="_2024x_2_51501a4_1752664986948_60813_3867"/>
+            
+						
+            <coveredBy xmi:idref="_2024x_2_51501a4_1752664986949_958097_3870"/>
+            
+						
+            <coveredBy xmi:idref="_2024x_2_51501a4_1752664986998_326275_4015"/>
+            
+						
+            <coveredBy xmi:idref="_2024x_2_51501a4_1752664986999_87012_4018"/>
+            
+						
+            <coveredBy xmi:idref="_2024x_2_51501a4_1752664986999_394954_4019"/>
+            
+						
+            <coveredBy xmi:idref="_2024x_2_51501a4_1752664986999_429743_4022"/>
+            
+						
+            <coveredBy xmi:idref="_2024x_2_51501a4_1752664986999_263383_4027"/>
+            
+						
+            <coveredBy xmi:idref="_2024x_2_51501a4_1752664986999_515396_4029"/>
+            
+						
+            <coveredBy xmi:idref="_2024x_2_51501a4_1752664987000_514788_4031"/>
+            
+					
+          </lifeline>
+          
+					
+          <lifeline xmi:type="uml:Lifeline" xmi:id="_2024x_2_51501a4_1752664986947_448090_3863" visibility="public" represents="_2024x_2_51501a4_1752664986943_360462_3845">
+            
+						
+            <coveredBy xmi:idref="_2024x_2_51501a4_1752664986948_810176_3868"/>
+            
+						
+            <coveredBy xmi:idref="_2024x_2_51501a4_1752664986998_333657_4016"/>
+            
+						
+            <coveredBy xmi:idref="_2024x_2_51501a4_1752664986999_347735_4017"/>
+            
+					
+          </lifeline>
+          
+					
+          <lifeline xmi:type="uml:Lifeline" xmi:id="_2024x_2_51501a4_1752664986947_914679_3864" visibility="public" represents="_2024x_2_51501a4_1752664986943_525247_3846">
+            
+						
+            <coveredBy xmi:idref="_2024x_2_51501a4_1752664986999_933759_4020"/>
+            
+						
+            <coveredBy xmi:idref="_2024x_2_51501a4_1752664986999_780704_4021"/>
+            
+						
+            <coveredBy xmi:idref="_2024x_2_51501a4_1752664986999_196031_4023"/>
+            
+						
+            <coveredBy xmi:idref="_2024x_2_51501a4_1752664986999_207998_4028"/>
+            
+						
+            <coveredBy xmi:idref="_2024x_2_51501a4_1752664986999_417318_4030"/>
+            
+					
+          </lifeline>
+          
+					
+          <lifeline xmi:type="uml:Lifeline" xmi:id="_2024x_2_51501a4_1752664986947_817562_3865" visibility="public" represents="_2024x_2_51501a4_1752664986943_132041_3847">
+            
+						
+            <coveredBy xmi:idref="_2024x_2_51501a4_1752664986948_876344_3869"/>
+            
+						
+            <coveredBy xmi:idref="_2024x_2_51501a4_1752664986949_426956_3871"/>
+            
+						
+            <coveredBy xmi:idref="_2024x_2_51501a4_1752664986999_810517_4024"/>
+            
+						
+            <coveredBy xmi:idref="_2024x_2_51501a4_1752664986999_226257_4025"/>
+            
+						
+            <coveredBy xmi:idref="_2024x_2_51501a4_1752664987000_131763_4032"/>
+            
+						
+            <coveredBy xmi:idref="_2024x_2_51501a4_1752664987000_822321_4034"/>
+            
+					
+          </lifeline>
+          
+					
+          <lifeline xmi:type="uml:Lifeline" xmi:id="_2024x_2_51501a4_1752664986948_789015_3866" visibility="public" represents="_2024x_2_51501a4_1752664986944_607620_3848">
+            
+						
+            <coveredBy xmi:idref="_2024x_2_51501a4_1752664986949_426956_3871"/>
+            
+						
+            <coveredBy xmi:idref="_2024x_2_51501a4_1752664986999_761573_4026"/>
+            
+						
+            <coveredBy xmi:idref="_2024x_2_51501a4_1752664987000_380941_4033"/>
+            
+						
+            <coveredBy xmi:idref="_2024x_2_51501a4_1752664987000_485348_4035"/>
+            
+					
+          </lifeline>
+          
+					
+          <message xmi:type="uml:Message" xmi:id="_2024x_2_51501a4_1752664986944_552534_3849" name="pushIncident()" visibility="public" receiveEvent="_2024x_2_51501a4_1752664986998_333657_4016" sendEvent="_2024x_2_51501a4_1752664986998_326275_4015"/>
+          
+					
+          <message xmi:type="uml:Message" xmi:id="_2024x_2_51501a4_1752664986944_719071_3850" name="Incident Ack" visibility="public" messageSort="reply" receiveEvent="_2024x_2_51501a4_1752664986999_87012_4018" sendEvent="_2024x_2_51501a4_1752664986999_347735_4017"/>
+          
+					
+          <message xmi:type="uml:Message" xmi:id="_2024x_2_51501a4_1752664986944_904318_3851" name="createAlert()" visibility="public" receiveEvent="_2024x_2_51501a4_1752664986999_933759_4020" sendEvent="_2024x_2_51501a4_1752664986999_394954_4019"/>
+          
+					
+          <message xmi:type="uml:Message" xmi:id="_2024x_2_51501a4_1752664986945_669870_3852" name="Alert Ack" visibility="public" messageSort="reply" receiveEvent="_2024x_2_51501a4_1752664986999_429743_4022" sendEvent="_2024x_2_51501a4_1752664986999_780704_4021"/>
+          
+					
+          <message xmi:type="uml:Message" xmi:id="_2024x_2_51501a4_1752664986945_905433_3853" name="notifyERC()" visibility="public" receiveEvent="_2024x_2_51501a4_1752664986999_810517_4024" sendEvent="_2024x_2_51501a4_1752664986999_196031_4023"/>
+          
+					
+          <message xmi:type="uml:Message" xmi:id="_2024x_2_51501a4_1752664986945_919683_3854" name="ERC Ack" visibility="public" messageSort="reply" receiveEvent="_2024x_2_51501a4_1752664986949_958097_3870" sendEvent="_2024x_2_51501a4_1752664986948_876344_3869"/>
+          
+					
+          <message xmi:type="uml:Message" xmi:id="_2024x_2_51501a4_1752664986946_877135_3855" name="Updates from ERC" visibility="public" receiveEvent="_2024x_2_51501a4_1752664986999_761573_4026" sendEvent="_2024x_2_51501a4_1752664986999_226257_4025"/>
+          
+					
+          <message xmi:type="uml:Message" xmi:id="_2024x_2_51501a4_1752664986946_771189_3856" name="pushSMS()" visibility="public" receiveEvent="_2024x_2_51501a4_1752664986999_207998_4028" sendEvent="_2024x_2_51501a4_1752664986999_263383_4027"/>
+          
+					
+          <message xmi:type="uml:Message" xmi:id="_2024x_2_51501a4_1752664986946_255266_3857" name="pushApp()" visibility="public" receiveEvent="_2024x_2_51501a4_1752664986999_417318_4030" sendEvent="_2024x_2_51501a4_1752664986999_515396_4029"/>
+          
+					
+          <message xmi:type="uml:Message" xmi:id="_2024x_2_51501a4_1752664986946_929149_3858" name="FireEventSignal" visibility="public" receiveEvent="_2024x_2_51501a4_1752664986948_60813_3867" sendEvent="_2024x_2_51501a4_1752664986950_513100_3872"/>
+          
+					
+          <message xmi:type="uml:Message" xmi:id="_2024x_2_51501a4_1752664986946_863378_3859" name="FireEvent Ack" visibility="public" messageSort="reply" receiveEvent="_2024x_2_51501a4_1752664986950_447791_3873" sendEvent="_2024x_2_51501a4_1752664987000_514788_4031"/>
+          
+					
+          <message xmi:type="uml:Message" xmi:id="_2024x_2_51501a4_1752664986947_720773_3860" name="EvacuationOrdered" visibility="public" receiveEvent="_2024x_2_51501a4_1752664987000_380941_4033" sendEvent="_2024x_2_51501a4_1752664987000_131763_4032"/>
+          
+					
+          <message xmi:type="uml:Message" xmi:id="_2024x_2_51501a4_1752664986947_910832_3861" name="AllClearIssued" visibility="public" receiveEvent="_2024x_2_51501a4_1752664987000_485348_4035" sendEvent="_2024x_2_51501a4_1752664987000_822321_4034"/>
+          
+				
+        </ownedBehavior>
+        
+			
+      </packagedElement>
+      
+			
+      <packagedElement xmi:type="uml:UseCase" xmi:id="_2024x_2_51501a4_1752664986835_818078_3670" name="Detect" classifierBehavior="_2024x_2_51501a4_1752664986868_995210_3737">
+        
+				
+        <subject xmi:idref="_2024x_2_51501a4_1752664986829_211954_3658"/>
+        
+				
+        <ownedBehavior xmi:type="uml:Activity" xmi:id="_2024x_2_51501a4_1752664986868_995210_3737" name="Detect">
+          
+					
+          <partition xmi:idref="_2024x_2_51501a4_1752664986921_375939_3814"/>
+          
+					
+          <partition xmi:idref="_2024x_2_51501a4_1752664986921_873823_3815"/>
+          
+					
+          <ownedComment xmi:type="uml:Comment" xmi:id="_2024x_2_51501a4_1752664986917_291261_3795" body="Simplicity Detect use case detailed breakdown">
+            
+						
+            <annotatedElement xmi:idref="_2024x_2_51501a4_1752664986894_937514_3778"/>
+            
+					
+          </ownedComment>
+          
+					
+          <ownedComment xmi:type="uml:Comment" xmi:id="_2024x_2_51501a4_1752664986918_952055_3796" body="Triangulate GPS location">
+            
+						
+            <annotatedElement xmi:idref="_2024x_2_51501a4_1752664986920_562873_3810"/>
+            
+					
+          </ownedComment>
+          
+					
+          <ownedComment xmi:type="uml:Comment" xmi:id="_2024x_2_51501a4_1752664986918_461466_3797" body="TEAM REVIEW:  This should be a &quot;Signal Event&quot; but not entirely sure how to create that right now. This should kick off event to &quot;Alert UC&quot;
+">
+            
+						
+            <annotatedElement xmi:idref="_2024x_2_51501a4_1752664986921_484657_3811"/>
+            
+					
+          </ownedComment>
+          
+					
+          <ownedComment xmi:type="uml:Comment" xmi:id="_2024x_2_51501a4_1752664986918_277521_3798" body="Metrics stored in cloud for reporting">
+            
+						
+            <annotatedElement xmi:idref="_2024x_2_51501a4_1752664986921_560048_3812"/>
+            
+					
+          </ownedComment>
+          
+					
+          <ownedComment xmi:type="uml:Comment" xmi:id="_2024x_2_51501a4_1752664986918_72810_3799" body="Sensor suite can be multifaceted housing many technologies">
+            
+						
+            <annotatedElement xmi:idref="_2024x_2_51501a4_1752664986921_873823_3815"/>
+            
+						
+            <annotatedElement xmi:idref="_2024x_2_51501a4_1752664986920_891222_3808"/>
+            
+					
+          </ownedComment>
+          
+					
+          <ownedComment xmi:type="uml:Comment" xmi:id="_2024x_2_51501a4_1752664986918_564561_3800" body="Noise filter, go-rectify, time-stamp">
+            
+						
+            <annotatedElement xmi:idref="_2024x_2_51501a4_1752664986919_811095_3806"/>
+            
+					
+          </ownedComment>
+          
+					
+          <ownedComment xmi:type="uml:Comment" xmi:id="_2024x_2_51501a4_1752664986918_999598_3801" body="Detects heat confidence level">
+            
+						
+            <annotatedElement xmi:idref="_2024x_2_51501a4_1752664986919_940706_3807"/>
+            
+					
+          </ownedComment>
+          
+					
+          <ownedComment xmi:type="uml:Comment" xmi:id="_2024x_2_51501a4_1752664986918_341063_3802" body="Accuracy requirement apply with Prediction Accuracy (%)">
+            
+						
+            <annotatedElement xmi:idref="_2024x_2_51501a4_1752664987011_759812_4094"/>
+            
+						
+            <annotatedElement xmi:idref="_2024x_2_51501a4_1752664986919_940706_3807"/>
+            
+					
+          </ownedComment>
+          
+					
+          <ownedComment xmi:type="uml:Comment" xmi:id="_2024x_2_51501a4_1752664986918_419843_3803" body="Low Latency requirement applies to MoE value Detection-to-response">
+            
+						
+            <annotatedElement xmi:idref="_2024x_2_51501a4_1752664986832_722924_3661"/>
+            
+						
+            <annotatedElement xmi:idref="_2024x_2_51501a4_1752664986921_484657_3811"/>
+            
+					
+          </ownedComment>
+          
+					
+          <ownedComment xmi:type="uml:Comment" xmi:id="_2024x_2_51501a4_1752664986918_530426_3804" body="Integration from FireEventDetected signal to Alert UC - Leveraging API success rate (%)">
+            
+						
+            <annotatedElement xmi:idref="_2024x_2_51501a4_1752664987012_563797_4098"/>
+            
+						
+            <annotatedElement xmi:idref="_2024x_2_51501a4_1752664986921_484657_3811"/>
+            
+					
+          </ownedComment>
+          
+					
+          <xmi:Extension extender="MagicDraw UML 2024x">
+            
+						
+            <modelExtension>
+              
+							
+              <ownedDiagram xmi:type="uml:Diagram" xmi:id="_2024x_2_51501a4_1752664986894_937514_3778" name="Detect" visibility="public" context="_2024x_2_51501a4_1752664986868_995210_3737" ownerOfDiagram="_2024x_2_51501a4_1752664986868_995210_3737">
+                
+								
+                <xmi:Extension extender="MagicDraw UML 2024x">
+                  
+									
+                  <diagramRepresentation>
+                    
+										
+                    <diagram:DiagramRepresentationObject xmlns:binary="http://www.nomagic.com/ns/cameo/client/binary/1.0" xmlns:diagram="http://www.nomagic.com/ns/magicdraw/core/diagram/1.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" ID="_2024x_2_51501a4_1752664986917_844417_3794" diagramProperties="3c 3f 78 6d 6c 20 76 65 72 73 69 6f 6e 3d 27 31 2e 30 27 20 65 6e 63 6f 64 69 6e 67 3d 27 55 54 46 2d 38 27 3f 3e a 3c 50 72 6f 70 65 72 74 79 56 69 73 69 74 6f 72 41 63 63 65 70 74 6f 72 3e a 9 3c 6d 64 45 6c 65 6d 65 6e 74 20 65 6c 65 6d 65 6e 74 43 6c 61 73 73 3d 27 50 72 6f 70 65 72 74 79 4d 61 6e 61 67 65 72 27 3e a 9 9 3c 70 72 6f 70 65 72 74 79 4d 61 6e 61 67 65 72 49 44 3e 5f 32 30 32 34 78 5f 32 5f 35 31 35 30 31 61 34 5f 31 37 35 32 36 36 34 39 38 36 38 39 34 5f 39 33 37 35 31 34 5f 33 37 37 38 5f 70 72 6f 70 73 3c 2f 70 72 6f 70 65 72 74 79 4d 61 6e 61 67 65 72 49 44 3e a 9 9 3c 6d 64 45 6c 65 6d 65 6e 74 20 65 6c 65 6d 65 6e 74 43 6c 61 73 73 3d 27 42 6f 6f 6c 65 61 6e 50 72 6f 70 65 72 74 79 27 3e a 9 9 9 3c 70 72 6f 70 65 72 74 79 49 44 3e 53 48 4f 57 5f 44 49 41 47 52 41 4d 5f 49 4e 46 4f 3c 2f 70 72 6f 70 65 72 74 79 49 44 3e a 9 9 9 3c 70 72 6f 70 65 72 74 79 44 65 73 63 72 69 70 74 69 6f 6e 49 44 3e 53 48 4f 57 5f 44 49 41 47 52 41 4d 5f 49 4e 46 4f 5f 44 45 53 43 52 49 50 54 49 4f 4e 3c 2f 70 72 6f 70 65 72 74 79 44 65 73 63 72 69 70 74 69 6f 6e 49 44 3e a 9 9 9 3c 76 61 6c 75 65 20 78 6d 69 3a 76 61 6c 75 65 3d 27 74 72 75 65 27 2f 3e a 9 9 3c 2f 6d 64 45 6c 65 6d 65 6e 74 3e a 9 3c 2f 6d 64 45 6c 65 6d 65 6e 74 3e a 3c 2f 50 72 6f 70 65 72 74 79 56 69 73 69 74 6f 72 41 63 63 65 70 74 6f 72 3e " initialFrameSizeSet="true" requiredFeature="com.nomagic.magicdraw.plugins.impl.sysml#SysML;MD_customization_for_SysML.mdzip;UML_Standard_Profile.mdzip" type="SysML Activity Diagram" umlType="Activity Diagram" xmi:id="_Pya08GI3EfCKhMKAw5JVHQ" xmi:version="2.0">
+                      
+											
+                      <diagramContents contentHash="02bd03641541c807f8958028e7ff7d1ef91b72c7" exporterName="MagicDraw UML" exporterVersion="2024x v6" xmi:id="_Pya08WI3EfCKhMKAw5JVHQ">
+                        
+												
+                        <binaryObject streamContentID="BINARY-6075788f-f46c-446e-a4b0-b415524175d6" xmi:id="_Pya08mI3EfCKhMKAw5JVHQ" xsi:type="binary:StreamIdentityBinaryObject"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986918_461466_3797"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986917_291261_3795"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986922_260244_3817"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986918_194073_3805"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986921_873823_3815"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986922_290841_3820"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986920_562873_3810"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986920_297044_3809"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986918_277521_3798"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986919_811095_3806"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986923_954305_3824"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664987011_759812_4094"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986918_341063_3802"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986918_999598_3801"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986918_530426_3804"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986918_952055_3796"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986920_891222_3808"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986922_696648_3816"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986919_940706_3807"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986918_72810_3799"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986921_484657_3811"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986921_560048_3812"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986923_416176_3821"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986918_419843_3803"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986921_375939_3814"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986922_437878_3819"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986832_722924_3661"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986923_19588_3822"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986921_392546_3813"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986923_647102_3823"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664987012_563797_4098"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986918_564561_3800"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986922_521115_3818"/>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986919_940706_3807</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986918_341063_3802</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986921_873823_3815</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986918_419843_3803</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986922_290841_3820</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986918_72810_3799</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986923_647102_3823</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664987012_563797_4098</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986918_194073_3805</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986920_891222_3808</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986920_297044_3809</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986922_260244_3817</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986922_437878_3819</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986921_375939_3814</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986923_19588_3822</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986922_521115_3818</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986921_560048_3812</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986919_811095_3806</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986918_952055_3796</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664987011_759812_4094</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986918_277521_3798</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986918_461466_3797</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986918_999598_3801</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986923_416176_3821</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986917_291261_3795</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986832_722924_3661</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986923_954305_3824</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986922_696648_3816</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986921_484657_3811</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986920_562873_3810</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986918_530426_3804</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986921_392546_3813</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986918_564561_3800</usedElements>
+                        
+											
+                      </diagramContents>
+                      
+										
+                    </diagram:DiagramRepresentationObject>
+                    
+									
+                  </diagramRepresentation>
+                  
+								
+                </xmi:Extension>
+                
+								
+                <ownedComment xmi:type="uml:Comment" xmi:id="_2024x_2_51501a4_1752664986989_56017_3995" body="Purpose:  Detail activity diagram for the action &quot;Detect&quot; ">
+                  
+									
+                  <annotatedElement xmi:idref="_2024x_2_51501a4_1752664986894_937514_3778"/>
+                  
+								
+                </ownedComment>
+                
+							
+              </ownedDiagram>
+              
+						
+            </modelExtension>
+            
+					
+          </xmi:Extension>
+          
+					
+          <edge xmi:type="uml:ControlFlow" xmi:id="_2024x_2_51501a4_1752664986922_696648_3816" visibility="public" source="_2024x_2_51501a4_1752664986920_891222_3808" target="_2024x_2_51501a4_1752664986919_811095_3806">
+            
+						
+            <inPartition xmi:idref="_2024x_2_51501a4_1752664986921_873823_3815"/>
+            
+						
+            <weight xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_2024x_2_51501a4_1752664986994_124311_4001" value="1"/>
+            
+					
+          </edge>
+          
+					
+          <edge xmi:type="uml:ControlFlow" xmi:id="_2024x_2_51501a4_1752664986922_260244_3817" visibility="public" source="_2024x_2_51501a4_1752664986919_811095_3806" target="_2024x_2_51501a4_1752664986919_940706_3807">
+            
+						
+            <inPartition xmi:idref="_2024x_2_51501a4_1752664986921_375939_3814"/>
+            
+						
+            <weight xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_2024x_2_51501a4_1752664986995_92050_4002" value="1"/>
+            
+					
+          </edge>
+          
+					
+          <edge xmi:type="uml:ControlFlow" xmi:id="_2024x_2_51501a4_1752664986922_521115_3818" visibility="public" source="_2024x_2_51501a4_1752664986918_194073_3805" target="_2024x_2_51501a4_1752664986920_891222_3808">
+            
+						
+            <inPartition xmi:idref="_2024x_2_51501a4_1752664986921_375939_3814"/>
+            
+						
+            <weight xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_2024x_2_51501a4_1752664986995_12182_4003" value="1"/>
+            
+					
+          </edge>
+          
+					
+          <edge xmi:type="uml:ControlFlow" xmi:id="_2024x_2_51501a4_1752664986922_437878_3819" visibility="public" source="_2024x_2_51501a4_1752664986919_940706_3807" target="_2024x_2_51501a4_1752664986920_297044_3809">
+            
+						
+            <inPartition xmi:idref="_2024x_2_51501a4_1752664986921_375939_3814"/>
+            
+						
+            <weight xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_2024x_2_51501a4_1752664986995_41182_4004" value="1"/>
+            
+					
+          </edge>
+          
+					
+          <edge xmi:type="uml:ControlFlow" xmi:id="_2024x_2_51501a4_1752664986922_290841_3820" name="Yes" visibility="public" source="_2024x_2_51501a4_1752664986920_297044_3809" target="_2024x_2_51501a4_1752664986920_562873_3810">
+            
+						
+            <inPartition xmi:idref="_2024x_2_51501a4_1752664986921_375939_3814"/>
+            
+						
+            <weight xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_2024x_2_51501a4_1752664986995_713417_4005" value="1"/>
+            
+					
+          </edge>
+          
+					
+          <edge xmi:type="uml:ControlFlow" xmi:id="_2024x_2_51501a4_1752664986923_416176_3821" visibility="public" source="_2024x_2_51501a4_1752664986920_562873_3810" target="_2024x_2_51501a4_1752664986921_484657_3811">
+            
+						
+            <inPartition xmi:idref="_2024x_2_51501a4_1752664986921_375939_3814"/>
+            
+						
+            <weight xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_2024x_2_51501a4_1752664986995_745662_4006" value="1"/>
+            
+					
+          </edge>
+          
+					
+          <edge xmi:type="uml:ControlFlow" xmi:id="_2024x_2_51501a4_1752664986923_19588_3822" visibility="public" source="_2024x_2_51501a4_1752664986921_484657_3811" target="_2024x_2_51501a4_1752664986921_560048_3812">
+            
+						
+            <inPartition xmi:idref="_2024x_2_51501a4_1752664986921_375939_3814"/>
+            
+						
+            <weight xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_2024x_2_51501a4_1752664986995_592164_4007" value="1"/>
+            
+					
+          </edge>
+          
+					
+          <edge xmi:type="uml:ControlFlow" xmi:id="_2024x_2_51501a4_1752664986923_647102_3823" visibility="public" source="_2024x_2_51501a4_1752664986921_560048_3812" target="_2024x_2_51501a4_1752664986921_392546_3813">
+            
+						
+            <inPartition xmi:idref="_2024x_2_51501a4_1752664986921_375939_3814"/>
+            
+						
+            <weight xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_2024x_2_51501a4_1752664986995_427311_4008" value="1"/>
+            
+					
+          </edge>
+          
+					
+          <edge xmi:type="uml:ControlFlow" xmi:id="_2024x_2_51501a4_1752664986923_954305_3824" name="No - loop" visibility="public" source="_2024x_2_51501a4_1752664986920_297044_3809" target="_2024x_2_51501a4_1752664986919_940706_3807">
+            
+						
+            <inPartition xmi:idref="_2024x_2_51501a4_1752664986921_375939_3814"/>
+            
+						
+            <weight xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_2024x_2_51501a4_1752664986995_694033_4009" value="1"/>
+            
+					
+          </edge>
+          
+					
+          <group xmi:type="uml:ActivityPartition" xmi:id="_2024x_2_51501a4_1752664986921_375939_3814" visibility="public" represents="_2024x_2_51501a4_1752664986866_737551_3727">
+            
+						
+            <edge xmi:idref="_2024x_2_51501a4_1752664986922_260244_3817"/>
+            
+						
+            <edge xmi:idref="_2024x_2_51501a4_1752664986922_521115_3818"/>
+            
+						
+            <edge xmi:idref="_2024x_2_51501a4_1752664986922_437878_3819"/>
+            
+						
+            <edge xmi:idref="_2024x_2_51501a4_1752664986922_290841_3820"/>
+            
+						
+            <edge xmi:idref="_2024x_2_51501a4_1752664986923_416176_3821"/>
+            
+						
+            <edge xmi:idref="_2024x_2_51501a4_1752664986923_19588_3822"/>
+            
+						
+            <edge xmi:idref="_2024x_2_51501a4_1752664986923_647102_3823"/>
+            
+						
+            <edge xmi:idref="_2024x_2_51501a4_1752664986923_954305_3824"/>
+            
+						
+            <node xmi:idref="_2024x_2_51501a4_1752664986919_811095_3806"/>
+            
+						
+            <node xmi:idref="_2024x_2_51501a4_1752664986919_940706_3807"/>
+            
+						
+            <node xmi:idref="_2024x_2_51501a4_1752664986920_297044_3809"/>
+            
+						
+            <node xmi:idref="_2024x_2_51501a4_1752664986920_562873_3810"/>
+            
+						
+            <node xmi:idref="_2024x_2_51501a4_1752664986921_484657_3811"/>
+            
+						
+            <node xmi:idref="_2024x_2_51501a4_1752664986921_560048_3812"/>
+            
+						
+            <node xmi:idref="_2024x_2_51501a4_1752664986918_194073_3805"/>
+            
+						
+            <node xmi:idref="_2024x_2_51501a4_1752664986921_392546_3813"/>
+            
+					
+          </group>
+          
+					
+          <group xmi:type="uml:ActivityPartition" xmi:id="_2024x_2_51501a4_1752664986921_873823_3815" name="Sensor Suite" visibility="public">
+            
+						
+            <edge xmi:idref="_2024x_2_51501a4_1752664986922_696648_3816"/>
+            
+						
+            <node xmi:idref="_2024x_2_51501a4_1752664986920_891222_3808"/>
+            
+					
+          </group>
+          
+					
+          <node xmi:type="uml:InitialNode" xmi:id="_2024x_2_51501a4_1752664986918_194073_3805" visibility="public">
+            
+						
+            <inPartition xmi:idref="_2024x_2_51501a4_1752664986921_375939_3814"/>
+            
+					
+          </node>
+          
+					
+          <node xmi:type="uml:CallBehaviorAction" xmi:id="_2024x_2_51501a4_1752664986919_811095_3806" visibility="public" behavior="_2024x_2_51501a4_1752664986869_489041_3738">
+            
+						
+            <inPartition xmi:idref="_2024x_2_51501a4_1752664986921_375939_3814"/>
+            
+					
+          </node>
+          
+					
+          <node xmi:type="uml:CallBehaviorAction" xmi:id="_2024x_2_51501a4_1752664986919_940706_3807" visibility="public" behavior="_2024x_2_51501a4_1752664986869_312240_3739">
+            
+						
+            <inPartition xmi:idref="_2024x_2_51501a4_1752664986921_375939_3814"/>
+            
+					
+          </node>
+          
+					
+          <node xmi:type="uml:CallBehaviorAction" xmi:id="_2024x_2_51501a4_1752664986920_891222_3808" visibility="public" behavior="_2024x_2_51501a4_1752664986870_362897_3740">
+            
+						
+            <inPartition xmi:idref="_2024x_2_51501a4_1752664986921_873823_3815"/>
+            
+					
+          </node>
+          
+					
+          <node xmi:type="uml:DecisionNode" xmi:id="_2024x_2_51501a4_1752664986920_297044_3809" name="Valid Candidate? [conf &gt;= 0.8]" visibility="public">
+            
+						
+            <inPartition xmi:idref="_2024x_2_51501a4_1752664986921_375939_3814"/>
+            
+					
+          </node>
+          
+					
+          <node xmi:type="uml:CallBehaviorAction" xmi:id="_2024x_2_51501a4_1752664986920_562873_3810" visibility="public" behavior="_2024x_2_51501a4_1752664986870_670499_3741">
+            
+						
+            <inPartition xmi:idref="_2024x_2_51501a4_1752664986921_375939_3814"/>
+            
+					
+          </node>
+          
+					
+          <node xmi:type="uml:CallBehaviorAction" xmi:id="_2024x_2_51501a4_1752664986921_484657_3811" visibility="public" behavior="_2024x_2_51501a4_1752664986870_930564_3742">
+            
+						
+            <inPartition xmi:idref="_2024x_2_51501a4_1752664986921_375939_3814"/>
+            
+					
+          </node>
+          
+					
+          <node xmi:type="uml:CallBehaviorAction" xmi:id="_2024x_2_51501a4_1752664986921_560048_3812" visibility="public" behavior="_2024x_2_51501a4_1752664986871_776930_3743">
+            
+						
+            <inPartition xmi:idref="_2024x_2_51501a4_1752664986921_375939_3814"/>
+            
+					
+          </node>
+          
+					
+          <node xmi:type="uml:ActivityFinalNode" xmi:id="_2024x_2_51501a4_1752664986921_392546_3813" visibility="public">
+            
+						
+            <inPartition xmi:idref="_2024x_2_51501a4_1752664986921_375939_3814"/>
+            
+					
+          </node>
+          
+				
+        </ownedBehavior>
+        
+				
+        <ownedBehavior xmi:type="uml:Activity" xmi:id="_2024x_2_51501a4_1752664986869_489041_3738" name="Pre-Process Data"/>
+        
+				
+        <ownedBehavior xmi:type="uml:Activity" xmi:id="_2024x_2_51501a4_1752664986869_312240_3739" name="Detect Heat Signature"/>
+        
+				
+        <ownedBehavior xmi:type="uml:Activity" xmi:id="_2024x_2_51501a4_1752664986870_362897_3740" name="Receive Sensor Stream"/>
+        
+				
+        <ownedBehavior xmi:type="uml:Activity" xmi:id="_2024x_2_51501a4_1752664986870_670499_3741" name="Estimate Location"/>
+        
+				
+        <ownedBehavior xmi:type="uml:Activity" xmi:id="_2024x_2_51501a4_1752664986870_930564_3742" name="FireEventDetected"/>
+        
+				
+        <ownedBehavior xmi:type="uml:Activity" xmi:id="_2024x_2_51501a4_1752664986871_776930_3743" name="Store Metrics"/>
+        
+			
+      </packagedElement>
+      
+			
+      <packagedElement xmi:type="uml:UseCase" xmi:id="_2024x_2_51501a4_1752664986836_41386_3674" name="Support" classifierBehavior="_2024x_2_51501a4_1752664986876_585790_3758">
+        
+				
+        <subject xmi:idref="_2024x_2_51501a4_1752664986829_211954_3658"/>
+        
+				
+        <ownedBehavior xmi:type="uml:Activity" xmi:id="_2024x_2_51501a4_1752664986876_585790_3758" name="Support">
+          
+					
+          <partition xmi:idref="_2024x_2_51501a4_1752664986987_848560_3982"/>
+          
+					
+          <ownedComment xmi:type="uml:Comment" xmi:id="_2024x_2_51501a4_1752664986984_585961_3972" body="ALD-9">
+            
+						
+            <annotatedElement xmi:idref="_2024x_2_51501a4_1752664986976_100048_3956"/>
+            
+					
+          </ownedComment>
+          
+					
+          <ownedComment xmi:type="uml:Comment" xmi:id="_2024x_2_51501a4_1752664986985_329580_3973" body="Removed the Fork and added a decision to determine if the issue is Hardware (HW) or Software (SW) related.[APD]
+">
+            
+						
+            <annotatedElement xmi:idref="_2024x_2_51501a4_1752664986986_513321_3980"/>
+            
+					
+          </ownedComment>
+          
+					
+          <ownedComment xmi:type="uml:Comment" xmi:id="_2024x_2_51501a4_1752664986985_910990_3974" body="Removed the Join for a decision which then loops back if issues is not resolved. [APD]">
+            
+						
+            <annotatedElement xmi:idref="_2024x_2_51501a4_1752664986987_276118_3981"/>
+            
+					
+          </ownedComment>
+          
+					
+          <xmi:Extension extender="MagicDraw UML 2024x">
+            
+						
+            <modelExtension>
+              
+							
+              <ownedDiagram xmi:type="uml:Diagram" xmi:id="_2024x_2_51501a4_1752664986976_100048_3956" name="Support" visibility="public" context="_2024x_2_51501a4_1752664986876_585790_3758" ownerOfDiagram="_2024x_2_51501a4_1752664986876_585790_3758">
+                
+								
+                <xmi:Extension extender="MagicDraw UML 2024x">
+                  
+									
+                  <diagramRepresentation>
+                    
+										
+                    <diagram:DiagramRepresentationObject xmlns:binary="http://www.nomagic.com/ns/cameo/client/binary/1.0" xmlns:diagram="http://www.nomagic.com/ns/magicdraw/core/diagram/1.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" ID="_2024x_2_51501a4_1752664986984_337951_3971" diagramProperties="3c 3f 78 6d 6c 20 76 65 72 73 69 6f 6e 3d 27 31 2e 30 27 20 65 6e 63 6f 64 69 6e 67 3d 27 55 54 46 2d 38 27 3f 3e a 3c 50 72 6f 70 65 72 74 79 56 69 73 69 74 6f 72 41 63 63 65 70 74 6f 72 3e a 9 3c 6d 64 45 6c 65 6d 65 6e 74 20 65 6c 65 6d 65 6e 74 43 6c 61 73 73 3d 27 50 72 6f 70 65 72 74 79 4d 61 6e 61 67 65 72 27 3e a 9 9 3c 70 72 6f 70 65 72 74 79 4d 61 6e 61 67 65 72 49 44 3e 5f 32 30 32 34 78 5f 32 5f 35 31 35 30 31 61 34 5f 31 37 35 32 36 36 34 39 38 36 39 37 36 5f 31 30 30 30 34 38 5f 33 39 35 36 5f 70 72 6f 70 73 3c 2f 70 72 6f 70 65 72 74 79 4d 61 6e 61 67 65 72 49 44 3e a 9 9 3c 6d 64 45 6c 65 6d 65 6e 74 20 65 6c 65 6d 65 6e 74 43 6c 61 73 73 3d 27 42 6f 6f 6c 65 61 6e 50 72 6f 70 65 72 74 79 27 3e a 9 9 9 3c 70 72 6f 70 65 72 74 79 49 44 3e 53 48 4f 57 5f 44 49 41 47 52 41 4d 5f 49 4e 46 4f 3c 2f 70 72 6f 70 65 72 74 79 49 44 3e a 9 9 9 3c 70 72 6f 70 65 72 74 79 44 65 73 63 72 69 70 74 69 6f 6e 49 44 3e 53 48 4f 57 5f 44 49 41 47 52 41 4d 5f 49 4e 46 4f 5f 44 45 53 43 52 49 50 54 49 4f 4e 3c 2f 70 72 6f 70 65 72 74 79 44 65 73 63 72 69 70 74 69 6f 6e 49 44 3e a 9 9 9 3c 76 61 6c 75 65 20 78 6d 69 3a 76 61 6c 75 65 3d 27 74 72 75 65 27 2f 3e a 9 9 3c 2f 6d 64 45 6c 65 6d 65 6e 74 3e a 9 3c 2f 6d 64 45 6c 65 6d 65 6e 74 3e a 3c 2f 50 72 6f 70 65 72 74 79 56 69 73 69 74 6f 72 41 63 63 65 70 74 6f 72 3e " initialFrameSizeSet="true" requiredFeature="com.nomagic.magicdraw.plugins.impl.sysml#SysML;MD_customization_for_SysML.mdzip;UML_Standard_Profile.mdzip" type="SysML Activity Diagram" umlType="Activity Diagram" xmi:id="_PyhioGI3EfCKhMKAw5JVHQ" xmi:version="2.0">
+                      
+											
+                      <diagramContents contentHash="7fb08ab11c6eb271deca6e7f44b81411747e8932" exporterName="MagicDraw UML" exporterVersion="2024x v6" xmi:id="_PyhioWI3EfCKhMKAw5JVHQ">
+                        
+												
+                        <binaryObject streamContentID="BINARY-d2c01b17-b358-41c9-b5f6-9c29fe4f0a3d" xmi:id="_PyhiomI3EfCKhMKAw5JVHQ" xsi:type="binary:StreamIdentityBinaryObject"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986987_848560_3982"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986985_329580_3973"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986987_276118_3981"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986988_164547_3989"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986988_381387_3986"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986984_585961_3972"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986987_28816_3983"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986986_330119_3979"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986988_19133_3988"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986986_30782_3977"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986985_969088_3976"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986985_94495_3975"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986988_459103_3987"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986986_860527_3978"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986987_274119_3985"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986988_888228_3990"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986985_910990_3974"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986987_110285_3984"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986986_513321_3980"/>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986986_860527_3978</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986987_276118_3981</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986987_274119_3985</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986985_910990_3974</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986987_110285_3984</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986986_30782_3977</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986985_94495_3975</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986988_459103_3987</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986984_585961_3972</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986985_969088_3976</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986986_513321_3980</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986986_330119_3979</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986987_848560_3982</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986985_329580_3973</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986988_888228_3990</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986987_28816_3983</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986988_381387_3986</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986988_19133_3988</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986988_164547_3989</usedElements>
+                        
+											
+                      </diagramContents>
+                      
+										
+                    </diagram:DiagramRepresentationObject>
+                    
+									
+                  </diagramRepresentation>
+                  
+								
+                </xmi:Extension>
+                
+								
+                <ownedComment xmi:type="uml:Comment" xmi:id="_2024x_2_51501a4_1752664987008_724886_4082" body="Intended Use: Elaborate on support from the manufacturer of the SoI.[Purpose]">
+                  
+									
+                  <annotatedElement xmi:idref="_2024x_2_51501a4_1752664986976_100048_3956"/>
+                  
+								
+                </ownedComment>
+                
+							
+              </ownedDiagram>
+              
+						
+            </modelExtension>
+            
+					
+          </xmi:Extension>
+          
+					
+          <edge xmi:type="uml:ControlFlow" xmi:id="_2024x_2_51501a4_1752664986987_28816_3983" visibility="public" source="_2024x_2_51501a4_1752664986985_94495_3975" target="_2024x_2_51501a4_1752664986985_969088_3976">
+            
+						
+            <inPartition xmi:idref="_2024x_2_51501a4_1752664986987_848560_3982"/>
+            
+						
+            <weight xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_2024x_2_51501a4_1752664987011_86228_4086" value="1"/>
+            
+					
+          </edge>
+          
+					
+          <edge xmi:type="uml:ControlFlow" xmi:id="_2024x_2_51501a4_1752664986987_110285_3984" visibility="public" source="_2024x_2_51501a4_1752664986985_969088_3976" target="_2024x_2_51501a4_1752664986986_513321_3980">
+            
+						
+            <inPartition xmi:idref="_2024x_2_51501a4_1752664986987_848560_3982"/>
+            
+						
+            <weight xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_2024x_2_51501a4_1752664987011_903215_4087" value="1"/>
+            
+					
+          </edge>
+          
+					
+          <edge xmi:type="uml:ControlFlow" xmi:id="_2024x_2_51501a4_1752664986987_274119_3985" visibility="public" source="_2024x_2_51501a4_1752664986986_30782_3977" target="_2024x_2_51501a4_1752664986987_276118_3981">
+            
+						
+            <inPartition xmi:idref="_2024x_2_51501a4_1752664986987_848560_3982"/>
+            
+						
+            <weight xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_2024x_2_51501a4_1752664987011_648781_4088" value="1"/>
+            
+					
+          </edge>
+          
+					
+          <edge xmi:type="uml:ControlFlow" xmi:id="_2024x_2_51501a4_1752664986988_381387_3986" visibility="public" source="_2024x_2_51501a4_1752664986986_860527_3978" target="_2024x_2_51501a4_1752664986987_276118_3981">
+            
+						
+            <inPartition xmi:idref="_2024x_2_51501a4_1752664986987_848560_3982"/>
+            
+						
+            <weight xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_2024x_2_51501a4_1752664987011_514689_4089" value="1"/>
+            
+					
+          </edge>
+          
+					
+          <edge xmi:type="uml:ControlFlow" xmi:id="_2024x_2_51501a4_1752664986988_459103_3987" name="SW issue?" visibility="public" source="_2024x_2_51501a4_1752664986986_513321_3980" target="_2024x_2_51501a4_1752664986986_30782_3977">
+            
+						
+            <inPartition xmi:idref="_2024x_2_51501a4_1752664986987_848560_3982"/>
+            
+						
+            <weight xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_2024x_2_51501a4_1752664987011_120116_4090" value="1"/>
+            
+					
+          </edge>
+          
+					
+          <edge xmi:type="uml:ControlFlow" xmi:id="_2024x_2_51501a4_1752664986988_19133_3988" name="HW Issue?" visibility="public" source="_2024x_2_51501a4_1752664986986_513321_3980" target="_2024x_2_51501a4_1752664986986_860527_3978">
+            
+						
+            <inPartition xmi:idref="_2024x_2_51501a4_1752664986987_848560_3982"/>
+            
+						
+            <weight xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_2024x_2_51501a4_1752664987011_368507_4091" value="1"/>
+            
+					
+          </edge>
+          
+					
+          <edge xmi:type="uml:ControlFlow" xmi:id="_2024x_2_51501a4_1752664986988_164547_3989" name="Yes" visibility="public" source="_2024x_2_51501a4_1752664986987_276118_3981" target="_2024x_2_51501a4_1752664986986_330119_3979">
+            
+						
+            <inPartition xmi:idref="_2024x_2_51501a4_1752664986987_848560_3982"/>
+            
+						
+            <weight xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_2024x_2_51501a4_1752664987011_25314_4092" value="1"/>
+            
+					
+          </edge>
+          
+					
+          <edge xmi:type="uml:ControlFlow" xmi:id="_2024x_2_51501a4_1752664986988_888228_3990" name="No - Loopback to identify issue" visibility="public" source="_2024x_2_51501a4_1752664986987_276118_3981" target="_2024x_2_51501a4_1752664986985_969088_3976">
+            
+						
+            <inPartition xmi:idref="_2024x_2_51501a4_1752664986987_848560_3982"/>
+            
+						
+            <weight xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_2024x_2_51501a4_1752664987011_537201_4093" value="1"/>
+            
+					
+          </edge>
+          
+					
+          <group xmi:type="uml:ActivityPartition" xmi:id="_2024x_2_51501a4_1752664986987_848560_3982" visibility="public" represents="_2024x_2_51501a4_1752664986866_737551_3727">
+            
+						
+            <edge xmi:idref="_2024x_2_51501a4_1752664986987_28816_3983"/>
+            
+						
+            <edge xmi:idref="_2024x_2_51501a4_1752664986987_110285_3984"/>
+            
+						
+            <edge xmi:idref="_2024x_2_51501a4_1752664986987_274119_3985"/>
+            
+						
+            <edge xmi:idref="_2024x_2_51501a4_1752664986988_381387_3986"/>
+            
+						
+            <edge xmi:idref="_2024x_2_51501a4_1752664986988_459103_3987"/>
+            
+						
+            <edge xmi:idref="_2024x_2_51501a4_1752664986988_19133_3988"/>
+            
+						
+            <edge xmi:idref="_2024x_2_51501a4_1752664986988_164547_3989"/>
+            
+						
+            <edge xmi:idref="_2024x_2_51501a4_1752664986988_888228_3990"/>
+            
+						
+            <node xmi:idref="_2024x_2_51501a4_1752664986985_94495_3975"/>
+            
+						
+            <node xmi:idref="_2024x_2_51501a4_1752664986985_969088_3976"/>
+            
+						
+            <node xmi:idref="_2024x_2_51501a4_1752664986986_860527_3978"/>
+            
+						
+            <node xmi:idref="_2024x_2_51501a4_1752664986986_30782_3977"/>
+            
+						
+            <node xmi:idref="_2024x_2_51501a4_1752664986986_330119_3979"/>
+            
+						
+            <node xmi:idref="_2024x_2_51501a4_1752664986986_513321_3980"/>
+            
+						
+            <node xmi:idref="_2024x_2_51501a4_1752664986987_276118_3981"/>
+            
+					
+          </group>
+          
+					
+          <node xmi:type="uml:InitialNode" xmi:id="_2024x_2_51501a4_1752664986985_94495_3975" visibility="public">
+            
+						
+            <inPartition xmi:idref="_2024x_2_51501a4_1752664986987_848560_3982"/>
+            
+					
+          </node>
+          
+					
+          <node xmi:type="uml:CallBehaviorAction" xmi:id="_2024x_2_51501a4_1752664986985_969088_3976" visibility="public" behavior="_2024x_2_51501a4_1752664986876_802732_3759">
+            
+						
+            <inPartition xmi:idref="_2024x_2_51501a4_1752664986987_848560_3982"/>
+            
+					
+          </node>
+          
+					
+          <node xmi:type="uml:CallBehaviorAction" xmi:id="_2024x_2_51501a4_1752664986986_30782_3977" visibility="public" behavior="_2024x_2_51501a4_1752664986877_344416_3760">
+            
+						
+            <inPartition xmi:idref="_2024x_2_51501a4_1752664986987_848560_3982"/>
+            
+					
+          </node>
+          
+					
+          <node xmi:type="uml:CallBehaviorAction" xmi:id="_2024x_2_51501a4_1752664986986_860527_3978" visibility="public" behavior="_2024x_2_51501a4_1752664986877_388044_3761">
+            
+						
+            <inPartition xmi:idref="_2024x_2_51501a4_1752664986987_848560_3982"/>
+            
+					
+          </node>
+          
+					
+          <node xmi:type="uml:ActivityFinalNode" xmi:id="_2024x_2_51501a4_1752664986986_330119_3979" visibility="public">
+            
+						
+            <inPartition xmi:idref="_2024x_2_51501a4_1752664986987_848560_3982"/>
+            
+					
+          </node>
+          
+					
+          <node xmi:type="uml:DecisionNode" xmi:id="_2024x_2_51501a4_1752664986986_513321_3980" name="HW or SW?" visibility="public">
+            
+						
+            <inPartition xmi:idref="_2024x_2_51501a4_1752664986987_848560_3982"/>
+            
+					
+          </node>
+          
+					
+          <node xmi:type="uml:DecisionNode" xmi:id="_2024x_2_51501a4_1752664986987_276118_3981" name="Issue Resovled?" visibility="public">
+            
+						
+            <inPartition xmi:idref="_2024x_2_51501a4_1752664986987_848560_3982"/>
+            
+					
+          </node>
+          
+				
+        </ownedBehavior>
+        
+				
+        <ownedBehavior xmi:type="uml:Activity" xmi:id="_2024x_2_51501a4_1752664986876_802732_3759" name="identify issues"/>
+        
+				
+        <ownedBehavior xmi:type="uml:Activity" xmi:id="_2024x_2_51501a4_1752664986877_344416_3760" name="Update software"/>
+        
+				
+        <ownedBehavior xmi:type="uml:Activity" xmi:id="_2024x_2_51501a4_1752664986877_388044_3761" name="Replace components"/>
+        
+			
+      </packagedElement>
+      
+			
+      <packagedElement xmi:type="uml:Class" xmi:id="_2024x_2_51501a4_1752664987012_563797_4098" name="Integration">
+        
+				
+        <xmi:Extension extender="MagicDraw UML 2024x">
+          
+					
+          <modelExtension>
+            
+						
+            <_constraintOfConstrainedElement href="UML_Standard_Profile.mdzip#_19_0beta_8e8028e_1493215777265_730914_4493">
+              
+							
+              <xmi:Extension extender="MagicDraw UML 2024x">
+                
+								
+                <referenceExtension referentPath="UML Standard Profile::MagicDraw Profile::Excel Import Status::New" referentType="Constraint"/>
+                
+							
+              </xmi:Extension>
+              
+						
+            </_constraintOfConstrainedElement>
+            
+					
+          </modelExtension>
+          
+				
+        </xmi:Extension>
+        
+			
+      </packagedElement>
+      
+			
+      <packagedElement xmi:type="uml:Class" xmi:id="_2024x_2_51501a4_1752664986831_461724_3659" name="Multiple Configurations"/>
+      
+			
+      <packagedElement xmi:type="uml:Class" xmi:id="_2024x_2_51501a4_1752664986832_722924_3661" name="Low Latency Decision Support"/>
+      
+			
+      <packagedElement xmi:type="uml:UseCase" xmi:id="_2024x_2_51501a4_1752664986836_955828_3673" name="Drone" classifierBehavior="_2024x_2_51501a4_1752664986874_90605_3753">
+        
+				
+        <subject xmi:idref="_2024x_2_51501a4_1752664986829_211954_3658"/>
+        
+				
+        <ownedBehavior xmi:type="uml:Activity" xmi:id="_2024x_2_51501a4_1752664986874_90605_3753" name="Evaluate Trends">
+          
+					
+          <partition xmi:idref="_2024x_2_51501a4_1752664986976_991631_3950"/>
+          
+					
+          <ownedComment xmi:type="uml:Comment" xmi:id="_2024x_2_51501a4_1752664986974_475743_3942" body="ALD-1">
+            
+						
+            <annotatedElement xmi:idref="_2024x_2_51501a4_1752664986975_467039_3947"/>
+            
+					
+          </ownedComment>
+          
+					
+          <ownedComment xmi:type="uml:Comment" xmi:id="_2024x_2_51501a4_1752664986974_600348_3943" body="ALD-8">
+            
+						
+            <annotatedElement xmi:idref="_2024x_2_51501a4_1752664986976_991631_3950"/>
+            
+					
+          </ownedComment>
+          
+					
+          <xmi:Extension extender="MagicDraw UML 2024x">
+            
+						
+            <modelExtension>
+              
+							
+              <ownedDiagram xmi:type="uml:Diagram" xmi:id="_2024x_2_51501a4_1752664986965_649038_3926" name="Evaluate Trends" visibility="public" context="_2024x_2_51501a4_1752664986874_90605_3753" ownerOfDiagram="_2024x_2_51501a4_1752664986874_90605_3753">
+                
+								
+                <xmi:Extension extender="MagicDraw UML 2024x">
+                  
+									
+                  <diagramRepresentation>
+                    
+										
+                    <diagram:DiagramRepresentationObject xmlns:binary="http://www.nomagic.com/ns/cameo/client/binary/1.0" xmlns:diagram="http://www.nomagic.com/ns/magicdraw/core/diagram/1.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" ID="_2024x_2_51501a4_1752664986974_981864_3941" diagramProperties="3c 3f 78 6d 6c 20 76 65 72 73 69 6f 6e 3d 27 31 2e 30 27 20 65 6e 63 6f 64 69 6e 67 3d 27 55 54 46 2d 38 27 3f 3e a 3c 50 72 6f 70 65 72 74 79 56 69 73 69 74 6f 72 41 63 63 65 70 74 6f 72 3e a 9 3c 6d 64 45 6c 65 6d 65 6e 74 20 65 6c 65 6d 65 6e 74 43 6c 61 73 73 3d 27 50 72 6f 70 65 72 74 79 4d 61 6e 61 67 65 72 27 3e a 9 9 3c 70 72 6f 70 65 72 74 79 4d 61 6e 61 67 65 72 49 44 3e 5f 32 30 32 34 78 5f 32 5f 35 31 35 30 31 61 34 5f 31 37 35 32 36 36 34 39 38 36 39 36 35 5f 36 34 39 30 33 38 5f 33 39 32 36 5f 70 72 6f 70 73 3c 2f 70 72 6f 70 65 72 74 79 4d 61 6e 61 67 65 72 49 44 3e a 9 9 3c 6d 64 45 6c 65 6d 65 6e 74 20 65 6c 65 6d 65 6e 74 43 6c 61 73 73 3d 27 42 6f 6f 6c 65 61 6e 50 72 6f 70 65 72 74 79 27 3e a 9 9 9 3c 70 72 6f 70 65 72 74 79 49 44 3e 53 48 4f 57 5f 44 49 41 47 52 41 4d 5f 49 4e 46 4f 3c 2f 70 72 6f 70 65 72 74 79 49 44 3e a 9 9 9 3c 70 72 6f 70 65 72 74 79 44 65 73 63 72 69 70 74 69 6f 6e 49 44 3e 53 48 4f 57 5f 44 49 41 47 52 41 4d 5f 49 4e 46 4f 5f 44 45 53 43 52 49 50 54 49 4f 4e 3c 2f 70 72 6f 70 65 72 74 79 44 65 73 63 72 69 70 74 69 6f 6e 49 44 3e a 9 9 9 3c 76 61 6c 75 65 20 78 6d 69 3a 76 61 6c 75 65 3d 27 74 72 75 65 27 2f 3e a 9 9 3c 2f 6d 64 45 6c 65 6d 65 6e 74 3e a 9 3c 2f 6d 64 45 6c 65 6d 65 6e 74 3e a 3c 2f 50 72 6f 70 65 72 74 79 56 69 73 69 74 6f 72 41 63 63 65 70 74 6f 72 3e " initialFrameSizeSet="true" requiredFeature="com.nomagic.magicdraw.plugins.impl.sysml#SysML;MD_customization_for_SysML.mdzip;UML_Standard_Profile.mdzip" type="SysML Activity Diagram" umlType="Activity Diagram" xmi:id="_PyftcGI3EfCKhMKAw5JVHQ" xmi:version="2.0">
+                      
+											
+                      <diagramContents contentHash="11d5e2e5fdf4dffd0a00960101e1b22756ddcf1e" exporterName="MagicDraw UML" exporterVersion="2024x v6" xmi:id="_PyftcWI3EfCKhMKAw5JVHQ">
+                        
+												
+                        <binaryObject streamContentID="BINARY-ce792c1e-7459-4762-8ffa-4e07d931f075" xmi:id="_PyftcmI3EfCKhMKAw5JVHQ" xsi:type="binary:StreamIdentityBinaryObject"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986976_533624_3951"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986976_862306_3953"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986975_4686_3949"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986974_475743_3942"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986976_402229_3955"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986976_991631_3950"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986975_467039_3947"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986975_53606_3946"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986974_667353_3944"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986974_183494_3945"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986976_213378_3954"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986975_273667_3948"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986974_600348_3943"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986976_160266_3952"/>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986975_4686_3949</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986976_402229_3955</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986975_53606_3946</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986974_600348_3943</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986974_667353_3944</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986976_991631_3950</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986975_273667_3948</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986975_467039_3947</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986976_213378_3954</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986974_475743_3942</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986974_183494_3945</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986976_160266_3952</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986976_533624_3951</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986976_862306_3953</usedElements>
+                        
+											
+                      </diagramContents>
+                      
+										
+                    </diagram:DiagramRepresentationObject>
+                    
+									
+                  </diagramRepresentation>
+                  
+								
+                </xmi:Extension>
+                
+								
+                <ownedComment xmi:type="uml:Comment" xmi:id="_2024x_2_51501a4_1752664987005_836359_4068" body="Intended Use: Elaborate on evaluating trends. [Purpose]">
+                  
+									
+                  <annotatedElement xmi:idref="_2024x_2_51501a4_1752664986965_649038_3926"/>
+                  
+								
+                </ownedComment>
+                
+							
+              </ownedDiagram>
+              
+						
+            </modelExtension>
+            
+					
+          </xmi:Extension>
+          
+					
+          <edge xmi:type="uml:ControlFlow" xmi:id="_2024x_2_51501a4_1752664986976_533624_3951" visibility="public" source="_2024x_2_51501a4_1752664986974_667353_3944" target="_2024x_2_51501a4_1752664986974_183494_3945">
+            
+						
+            <inPartition xmi:idref="_2024x_2_51501a4_1752664986976_991631_3950"/>
+            
+						
+            <weight xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_2024x_2_51501a4_1752664987007_547238_4073" value="1"/>
+            
+					
+          </edge>
+          
+					
+          <edge xmi:type="uml:ControlFlow" xmi:id="_2024x_2_51501a4_1752664986976_160266_3952" visibility="public" source="_2024x_2_51501a4_1752664986974_183494_3945" target="_2024x_2_51501a4_1752664986975_53606_3946">
+            
+						
+            <inPartition xmi:idref="_2024x_2_51501a4_1752664986976_991631_3950"/>
+            
+						
+            <weight xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_2024x_2_51501a4_1752664987008_910472_4074" value="1"/>
+            
+					
+          </edge>
+          
+					
+          <edge xmi:type="uml:ControlFlow" xmi:id="_2024x_2_51501a4_1752664986976_862306_3953" visibility="public" source="_2024x_2_51501a4_1752664986975_53606_3946" target="_2024x_2_51501a4_1752664986975_467039_3947">
+            
+						
+            <inPartition xmi:idref="_2024x_2_51501a4_1752664986976_991631_3950"/>
+            
+						
+            <weight xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_2024x_2_51501a4_1752664987008_227448_4075" value="1"/>
+            
+					
+          </edge>
+          
+					
+          <edge xmi:type="uml:ControlFlow" xmi:id="_2024x_2_51501a4_1752664986976_213378_3954" visibility="public" source="_2024x_2_51501a4_1752664986975_467039_3947" target="_2024x_2_51501a4_1752664986975_273667_3948">
+            
+						
+            <inPartition xmi:idref="_2024x_2_51501a4_1752664986976_991631_3950"/>
+            
+						
+            <weight xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_2024x_2_51501a4_1752664987008_539999_4076" value="1"/>
+            
+					
+          </edge>
+          
+					
+          <edge xmi:type="uml:ControlFlow" xmi:id="_2024x_2_51501a4_1752664986976_402229_3955" visibility="public" source="_2024x_2_51501a4_1752664986975_273667_3948" target="_2024x_2_51501a4_1752664986975_4686_3949">
+            
+						
+            <inPartition xmi:idref="_2024x_2_51501a4_1752664986976_991631_3950"/>
+            
+						
+            <weight xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_2024x_2_51501a4_1752664987008_252038_4077" value="1"/>
+            
+					
+          </edge>
+          
+					
+          <group xmi:type="uml:ActivityPartition" xmi:id="_2024x_2_51501a4_1752664986976_991631_3950" visibility="public" represents="_2024x_2_51501a4_1752664986867_968729_3729">
+            
+						
+            <edge xmi:idref="_2024x_2_51501a4_1752664986976_533624_3951"/>
+            
+						
+            <edge xmi:idref="_2024x_2_51501a4_1752664986976_160266_3952"/>
+            
+						
+            <edge xmi:idref="_2024x_2_51501a4_1752664986976_862306_3953"/>
+            
+						
+            <edge xmi:idref="_2024x_2_51501a4_1752664986976_213378_3954"/>
+            
+						
+            <edge xmi:idref="_2024x_2_51501a4_1752664986976_402229_3955"/>
+            
+						
+            <node xmi:idref="_2024x_2_51501a4_1752664986975_273667_3948"/>
+            
+						
+            <node xmi:idref="_2024x_2_51501a4_1752664986974_183494_3945"/>
+            
+						
+            <node xmi:idref="_2024x_2_51501a4_1752664986975_4686_3949"/>
+            
+						
+            <node xmi:idref="_2024x_2_51501a4_1752664986974_667353_3944"/>
+            
+						
+            <node xmi:idref="_2024x_2_51501a4_1752664986975_467039_3947"/>
+            
+						
+            <node xmi:idref="_2024x_2_51501a4_1752664986975_53606_3946"/>
+            
+					
+          </group>
+          
+					
+          <node xmi:type="uml:InitialNode" xmi:id="_2024x_2_51501a4_1752664986974_667353_3944" visibility="public">
+            
+						
+            <inPartition xmi:idref="_2024x_2_51501a4_1752664986976_991631_3950"/>
+            
+					
+          </node>
+          
+					
+          <node xmi:type="uml:CallBehaviorAction" xmi:id="_2024x_2_51501a4_1752664986974_183494_3945" visibility="public" behavior="_2024x_2_51501a4_1752664986875_430502_3754">
+            
+						
+            <inPartition xmi:idref="_2024x_2_51501a4_1752664986976_991631_3950"/>
+            
+					
+          </node>
+          
+					
+          <node xmi:type="uml:CallBehaviorAction" xmi:id="_2024x_2_51501a4_1752664986975_53606_3946" visibility="public" behavior="_2024x_2_51501a4_1752664986875_708584_3755">
+            
+						
+            <inPartition xmi:idref="_2024x_2_51501a4_1752664986976_991631_3950"/>
+            
+					
+          </node>
+          
+					
+          <node xmi:type="uml:CallBehaviorAction" xmi:id="_2024x_2_51501a4_1752664986975_467039_3947" visibility="public" behavior="_2024x_2_51501a4_1752664986875_525814_3756">
+            
+						
+            <inPartition xmi:idref="_2024x_2_51501a4_1752664986976_991631_3950"/>
+            
+					
+          </node>
+          
+					
+          <node xmi:type="uml:CallBehaviorAction" xmi:id="_2024x_2_51501a4_1752664986975_273667_3948" visibility="public" behavior="_2024x_2_51501a4_1752664986875_736045_3757">
+            
+						
+            <inPartition xmi:idref="_2024x_2_51501a4_1752664986976_991631_3950"/>
+            
+					
+          </node>
+          
+					
+          <node xmi:type="uml:ActivityFinalNode" xmi:id="_2024x_2_51501a4_1752664986975_4686_3949" visibility="public">
+            
+						
+            <inPartition xmi:idref="_2024x_2_51501a4_1752664986976_991631_3950"/>
+            
+					
+          </node>
+          
+				
+        </ownedBehavior>
+        
+				
+        <ownedBehavior xmi:type="uml:Activity" xmi:id="_2024x_2_51501a4_1752664986875_430502_3754" name="Review Reports"/>
+        
+				
+        <ownedBehavior xmi:type="uml:Activity" xmi:id="_2024x_2_51501a4_1752664986875_708584_3755" name="Analyze Data"/>
+        
+				
+        <ownedBehavior xmi:type="uml:Activity" xmi:id="_2024x_2_51501a4_1752664986875_525814_3756" name="Identify Trends"/>
+        
+				
+        <ownedBehavior xmi:type="uml:Activity" xmi:id="_2024x_2_51501a4_1752664986875_736045_3757" name="Release Report"/>
+        
+				
+        <include xmi:type="uml:Include" xmi:id="_2024x_2_51501a4_1752664986842_586428_3700" visibility="public" addition="_2024x_2_51501a4_1752664986837_473217_3675"/>
+        
+			
+      </packagedElement>
+      
+			
+      <packagedElement xmi:type="uml:Class" xmi:id="_2024x_2_51501a4_1752664986829_211954_3658" name="FireTower in USe">
+        
+				
+        <useCase xmi:idref="_2024x_2_51501a4_1752664986835_818078_3670"/>
+        
+				
+        <useCase xmi:idref="_2024x_2_51501a4_1752664986835_204745_3671"/>
+        
+				
+        <useCase xmi:idref="_2024x_2_51501a4_1752664986836_516562_3672"/>
+        
+				
+        <useCase xmi:idref="_2024x_2_51501a4_1752664986836_955828_3673"/>
+        
+				
+        <useCase xmi:idref="_2024x_2_51501a4_1752664986836_41386_3674"/>
+        
+				
+        <useCase xmi:idref="_2024x_2_51501a4_1752664986837_473217_3675"/>
+        
+				
+        <ownedComment xmi:type="uml:Comment" xmi:id="_2024x_2_51501a4_1752664986865_26093_3725" body="SoI for this study">
+          
+					
+          <annotatedElement xmi:idref="_2024x_2_51501a4_1752664986866_737551_3727"/>
+          
+				
+        </ownedComment>
+        
+				
+        <ownedComment xmi:type="uml:Comment" xmi:id="_2024x_2_51501a4_1752664986865_21594_3726" body="ALD-10">
+          
+					
+          <annotatedElement xmi:idref="_2024x_2_51501a4_1752664986866_737551_3727"/>
+          
+				
+        </ownedComment>
+        
+				
+        <xmi:Extension extender="MagicDraw UML 2024x">
+          
+					
+          <modelExtension>
+            
+						
+            <ownedDiagram xmi:type="uml:Diagram" xmi:id="_2024x_2_51501a4_1752664986853_66811_3707" name="FireTower in USe" visibility="public" context="_2024x_2_51501a4_1752664986829_211954_3658" ownerOfDiagram="_2024x_2_51501a4_1752664986829_211954_3658">
+              
+							
+              <xmi:Extension extender="MagicDraw UML 2024x">
+                
+								
+                <diagramRepresentation>
+                  
+									
+                  <diagram:DiagramRepresentationObject xmlns:binary="http://www.nomagic.com/ns/cameo/client/binary/1.0" xmlns:diagram="http://www.nomagic.com/ns/magicdraw/core/diagram/1.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" ID="_2024x_2_51501a4_1752664986864_95632_3722" diagramProperties="3c 3f 78 6d 6c 20 76 65 72 73 69 6f 6e 3d 27 31 2e 30 27 20 65 6e 63 6f 64 69 6e 67 3d 27 55 54 46 2d 38 27 3f 3e a 3c 50 72 6f 70 65 72 74 79 56 69 73 69 74 6f 72 41 63 63 65 70 74 6f 72 3e a 9 3c 6d 64 45 6c 65 6d 65 6e 74 20 65 6c 65 6d 65 6e 74 43 6c 61 73 73 3d 27 50 72 6f 70 65 72 74 79 4d 61 6e 61 67 65 72 27 3e a 9 9 3c 70 72 6f 70 65 72 74 79 4d 61 6e 61 67 65 72 49 44 3e 5f 32 30 32 34 78 5f 32 5f 35 31 35 30 31 61 34 5f 31 37 35 32 36 36 34 39 38 36 38 35 33 5f 36 36 38 31 31 5f 33 37 30 37 5f 70 72 6f 70 73 3c 2f 70 72 6f 70 65 72 74 79 4d 61 6e 61 67 65 72 49 44 3e a 9 9 3c 6d 64 45 6c 65 6d 65 6e 74 20 65 6c 65 6d 65 6e 74 43 6c 61 73 73 3d 27 42 6f 6f 6c 65 61 6e 50 72 6f 70 65 72 74 79 27 3e a 9 9 9 3c 70 72 6f 70 65 72 74 79 49 44 3e 53 48 4f 57 5f 44 49 41 47 52 41 4d 5f 49 4e 46 4f 3c 2f 70 72 6f 70 65 72 74 79 49 44 3e a 9 9 9 3c 70 72 6f 70 65 72 74 79 44 65 73 63 72 69 70 74 69 6f 6e 49 44 3e 53 48 4f 57 5f 44 49 41 47 52 41 4d 5f 49 4e 46 4f 5f 44 45 53 43 52 49 50 54 49 4f 4e 3c 2f 70 72 6f 70 65 72 74 79 44 65 73 63 72 69 70 74 69 6f 6e 49 44 3e a 9 9 9 3c 76 61 6c 75 65 20 78 6d 69 3a 76 61 6c 75 65 3d 27 74 72 75 65 27 2f 3e a 9 9 3c 2f 6d 64 45 6c 65 6d 65 6e 74 3e a 9 3c 2f 6d 64 45 6c 65 6d 65 6e 74 3e a 3c 2f 50 72 6f 70 65 72 74 79 56 69 73 69 74 6f 72 41 63 63 65 70 74 6f 72 3e " initialFrameSizeSet="true" requiredFeature="com.nomagic.magicdraw.plugins.impl.sysml#SysML;MD_customization_for_SysML.mdzip;UML_Standard_Profile.mdzip" type="SysML Internal Block Diagram" umlType="Composite Structure Diagram" xmi:id="_PyGE0GI3EfCKhMKAw5JVHQ" xmi:version="2.0">
+                    
+										
+                    <diagramContents contentHash="9ed9dfd313db38910ab363985f323d8e7abc80a9" exporterName="MagicDraw UML" exporterVersion="2024x v6" xmi:id="_PyGE0WI3EfCKhMKAw5JVHQ">
+                      
+											
+                      <binaryObject streamContentID="BINARY-f611a5c6-3577-45a0-89c6-09346665e243" xmi:id="_PyGE0mI3EfCKhMKAw5JVHQ" xsi:type="binary:StreamIdentityBinaryObject"/>
+                      
+											
+                      <usedObjects href="#_2024x_2_51501a4_1752664986866_737551_3727"/>
+                      
+											
+                      <usedObjects href="#_2024x_2_51501a4_1752664986865_26093_3725"/>
+                      
+											
+                      <usedObjects href="#_2024x_2_51501a4_1752664986864_762890_3723"/>
+                      
+											
+                      <usedObjects href="#_2024x_2_51501a4_1752664986885_737503_3776"/>
+                      
+											
+                      <usedObjects href="#_2024x_2_51501a4_1752664986865_687160_3724"/>
+                      
+											
+                      <usedObjects href="#_2024x_2_51501a4_1752664986884_325668_3775"/>
+                      
+											
+                      <usedObjects href="#_2024x_2_51501a4_1752664986885_876553_3777"/>
+                      
+											
+                      <usedObjects href="#_2024x_2_51501a4_1752664986865_21594_3726"/>
+                      
+											
+                      <usedObjects href="#_2024x_2_51501a4_1752664986867_968729_3729"/>
+                      
+											
+                      <usedObjects href="#_2024x_2_51501a4_1752664986866_361899_3728"/>
+                      
+											
+                      <usedObjects href="#_2024x_2_51501a4_1752664986884_587412_3774"/>
+                      
+											
+                      <usedElements>_2024x_2_51501a4_1752664986866_361899_3728</usedElements>
+                      
+											
+                      <usedElements>_2024x_2_51501a4_1752664986885_876553_3777</usedElements>
+                      
+											
+                      <usedElements>_2024x_2_51501a4_1752664986865_687160_3724</usedElements>
+                      
+											
+                      <usedElements>_2024x_2_51501a4_1752664986864_762890_3723</usedElements>
+                      
+											
+                      <usedElements>_2024x_2_51501a4_1752664986884_587412_3774</usedElements>
+                      
+											
+                      <usedElements>_2024x_2_51501a4_1752664986867_968729_3729</usedElements>
+                      
+											
+                      <usedElements>_2024x_2_51501a4_1752664986866_737551_3727</usedElements>
+                      
+											
+                      <usedElements>_2024x_2_51501a4_1752664986865_21594_3726</usedElements>
+                      
+											
+                      <usedElements>_2024x_2_51501a4_1752664986884_325668_3775</usedElements>
+                      
+											
+                      <usedElements>_2024x_2_51501a4_1752664986865_26093_3725</usedElements>
+                      
+											
+                      <usedElements>_2024x_2_51501a4_1752664986885_737503_3776</usedElements>
+                      
+										
+                    </diagramContents>
+                    
+									
+                  </diagram:DiagramRepresentationObject>
+                  
+								
+                </diagramRepresentation>
+                
+							
+              </xmi:Extension>
+              
+							
+              <ownedComment xmi:type="uml:Comment" xmi:id="_2024x_2_51501a4_1752664986879_815199_3773" body="Intended Use: identify systems external to the SoI and their interfaces. [Purpose]">
+                
+								
+                <annotatedElement xmi:idref="_2024x_2_51501a4_1752664986853_66811_3707"/>
+                
+							
+              </ownedComment>
+              
+						
+            </ownedDiagram>
+            
+					
+          </modelExtension>
+          
+				
+        </xmi:Extension>
+        
+				
+        <ownedAttribute xmi:type="uml:Property" xmi:id="_2024x_2_51501a4_1752664986866_737551_3727" visibility="public" aggregation="composite"/>
+        
+				
+        <ownedAttribute xmi:type="uml:Property" xmi:id="_2024x_2_51501a4_1752664986866_361899_3728" visibility="public" aggregation="composite"/>
+        
+				
+        <ownedAttribute xmi:type="uml:Property" xmi:id="_2024x_2_51501a4_1752664986867_968729_3729" visibility="public" aggregation="composite"/>
+        
+				
+        <ownedConnector xmi:type="uml:Connector" xmi:id="_2024x_2_51501a4_1752664986864_762890_3723" visibility="public">
+          
+					
+          <end xmi:type="uml:ConnectorEnd" xmi:id="_2024x_2_51501a4_1752664986884_587412_3774" role="_2024x_2_51501a4_1752664986866_737551_3727"/>
+          
+					
+          <end xmi:type="uml:ConnectorEnd" xmi:id="_2024x_2_51501a4_1752664986884_325668_3775" role="_2024x_2_51501a4_1752664986866_361899_3728"/>
+          
+				
+        </ownedConnector>
+        
+				
+        <ownedConnector xmi:type="uml:Connector" xmi:id="_2024x_2_51501a4_1752664986865_687160_3724" visibility="public">
+          
+					
+          <end xmi:type="uml:ConnectorEnd" xmi:id="_2024x_2_51501a4_1752664986885_737503_3776" role="_2024x_2_51501a4_1752664986866_737551_3727"/>
+          
+					
+          <end xmi:type="uml:ConnectorEnd" xmi:id="_2024x_2_51501a4_1752664986885_876553_3777" role="_2024x_2_51501a4_1752664986867_968729_3729"/>
+          
+				
+        </ownedConnector>
+        
+			
+      </packagedElement>
+      
+			
+      <packagedElement xmi:type="uml:Class" xmi:id="_2024x_2_51501a4_1752664986834_457226_3666" name="U.S. Forest Service"/>
+      
+			
+      <packagedElement xmi:type="uml:UseCase" xmi:id="_2024x_2_51501a4_1752664986836_516562_3672" name="Monitor" classifierBehavior="_2024x_2_51501a4_1752664986872_628640_3747">
+        
+				
+        <subject xmi:idref="_2024x_2_51501a4_1752664986829_211954_3658"/>
+        
+				
+        <ownedComment xmi:type="uml:Comment" xmi:id="_2024x_2_51501a4_1752664986872_930130_3745" body="ALD-3"/>
+        
+				
+        <ownedComment xmi:type="uml:Comment" xmi:id="_2024x_2_51501a4_1752664986872_301942_3746" body="ALD-6"/>
+        
+				
+        <ownedBehavior xmi:type="uml:Activity" xmi:id="_2024x_2_51501a4_1752664986872_628640_3747" name="Monitor">
+          
+					
+          <partition xmi:idref="_2024x_2_51501a4_1752664986962_681979_3909"/>
+          
+					
+          <partition xmi:idref="_2024x_2_51501a4_1752664986962_307855_3910"/>
+          
+					
+          <ownedComment xmi:type="uml:Comment" xmi:id="_2024x_2_51501a4_1752664986958_611496_3890" body="ALD-3">
+            
+						
+            <annotatedElement xmi:idref="_2024x_2_51501a4_1752664986960_454486_3899"/>
+            
+					
+          </ownedComment>
+          
+					
+          <ownedComment xmi:type="uml:Comment" xmi:id="_2024x_2_51501a4_1752664986959_788651_3891" body="ALD-6">
+            
+						
+            <annotatedElement xmi:idref="_2024x_2_51501a4_1752664986963_114698_3917"/>
+            
+					
+          </ownedComment>
+          
+					
+          <ownedComment xmi:type="uml:Comment" xmi:id="_2024x_2_51501a4_1752664986959_414936_3892" body="ALD-4">
+            
+						
+            <annotatedElement xmi:idref="_2024x_2_51501a4_1752664986961_9456_3906"/>
+            
+					
+          </ownedComment>
+          
+					
+          <ownedComment xmi:type="uml:Comment" xmi:id="_2024x_2_51501a4_1752664986959_810749_3893" body="ALD-5">
+            
+						
+            <annotatedElement xmi:idref="_2024x_2_51501a4_1752664986960_810571_3902"/>
+            
+					
+          </ownedComment>
+          
+					
+          <ownedComment xmi:type="uml:Comment" xmi:id="_2024x_2_51501a4_1752664986959_58085_3894" body="Added guard for confidence levels [APD]">
+            
+						
+            <annotatedElement xmi:idref="_2024x_2_51501a4_1752664986960_364162_3900"/>
+            
+					
+          </ownedComment>
+          
+					
+          <ownedComment xmi:type="uml:Comment" xmi:id="_2024x_2_51501a4_1752664986959_753045_3895" body="Added 'acceptActionEvent' that confirms ACK from Emergency Service - Purpose to support Low-Latency MoE. [APD]">
+            
+						
+            <annotatedElement xmi:idref="_2024x_2_51501a4_1752664986961_556101_3905"/>
+            
+					
+          </ownedComment>
+          
+					
+          <ownedComment xmi:type="uml:Comment" xmi:id="_2024x_2_51501a4_1752664986959_537551_3896" body="Added second fork for the system to loop back if ACK is not received.[APD]">
+            
+						
+            <annotatedElement xmi:idref="_2024x_2_51501a4_1752664986962_781071_3908"/>
+            
+					
+          </ownedComment>
+          
+					
+          <xmi:Extension extender="MagicDraw UML 2024x">
+            
+						
+            <modelExtension>
+              
+							
+              <ownedDiagram xmi:type="uml:Diagram" xmi:id="_2024x_2_51501a4_1752664986950_498863_3874" name="Monitor" visibility="public" context="_2024x_2_51501a4_1752664986872_628640_3747" ownerOfDiagram="_2024x_2_51501a4_1752664986872_628640_3747">
+                
+								
+                <xmi:Extension extender="MagicDraw UML 2024x">
+                  
+									
+                  <diagramRepresentation>
+                    
+										
+                    <diagram:DiagramRepresentationObject xmlns:binary="http://www.nomagic.com/ns/cameo/client/binary/1.0" xmlns:diagram="http://www.nomagic.com/ns/magicdraw/core/diagram/1.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" ID="_2024x_2_51501a4_1752664986958_805893_3889" diagramProperties="3c 3f 78 6d 6c 20 76 65 72 73 69 6f 6e 3d 27 31 2e 30 27 20 65 6e 63 6f 64 69 6e 67 3d 27 55 54 46 2d 38 27 3f 3e a 3c 50 72 6f 70 65 72 74 79 56 69 73 69 74 6f 72 41 63 63 65 70 74 6f 72 3e a 9 3c 6d 64 45 6c 65 6d 65 6e 74 20 65 6c 65 6d 65 6e 74 43 6c 61 73 73 3d 27 50 72 6f 70 65 72 74 79 4d 61 6e 61 67 65 72 27 3e a 9 9 3c 70 72 6f 70 65 72 74 79 4d 61 6e 61 67 65 72 49 44 3e 5f 32 30 32 34 78 5f 32 5f 35 31 35 30 31 61 34 5f 31 37 35 32 36 36 34 39 38 36 39 35 30 5f 34 39 38 38 36 33 5f 33 38 37 34 5f 70 72 6f 70 73 3c 2f 70 72 6f 70 65 72 74 79 4d 61 6e 61 67 65 72 49 44 3e a 9 9 3c 6d 64 45 6c 65 6d 65 6e 74 20 65 6c 65 6d 65 6e 74 43 6c 61 73 73 3d 27 42 6f 6f 6c 65 61 6e 50 72 6f 70 65 72 74 79 27 3e a 9 9 9 3c 70 72 6f 70 65 72 74 79 49 44 3e 53 48 4f 57 5f 44 49 41 47 52 41 4d 5f 49 4e 46 4f 3c 2f 70 72 6f 70 65 72 74 79 49 44 3e a 9 9 9 3c 70 72 6f 70 65 72 74 79 44 65 73 63 72 69 70 74 69 6f 6e 49 44 3e 53 48 4f 57 5f 44 49 41 47 52 41 4d 5f 49 4e 46 4f 5f 44 45 53 43 52 49 50 54 49 4f 4e 3c 2f 70 72 6f 70 65 72 74 79 44 65 73 63 72 69 70 74 69 6f 6e 49 44 3e a 9 9 9 3c 76 61 6c 75 65 20 78 6d 69 3a 76 61 6c 75 65 3d 27 74 72 75 65 27 2f 3e a 9 9 3c 2f 6d 64 45 6c 65 6d 65 6e 74 3e a 9 3c 2f 6d 64 45 6c 65 6d 65 6e 74 3e a 3c 2f 50 72 6f 70 65 72 74 79 56 69 73 69 74 6f 72 41 63 63 65 70 74 6f 72 3e " initialFrameSizeSet="true" requiredFeature="com.nomagic.magicdraw.plugins.impl.sysml#SysML;MD_customization_for_SysML.mdzip;UML_Standard_Profile.mdzip" type="SysML Activity Diagram" umlType="Activity Diagram" xmi:id="_Pyd4QGI3EfCKhMKAw5JVHQ" xmi:version="2.0">
+                      
+											
+                      <diagramContents contentHash="a242a94a9364d411a30ef9baabf7cc99d91818fb" exporterName="MagicDraw UML" exporterVersion="2024x v6" xmi:id="_Pyd4QWI3EfCKhMKAw5JVHQ">
+                        
+												
+                        <binaryObject streamContentID="BINARY-abd58685-9d2b-492f-9c45-35e405c4729d" xmi:id="_Pyd4QmI3EfCKhMKAw5JVHQ" xsi:type="binary:StreamIdentityBinaryObject"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986961_556101_3905"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986965_556650_3924"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986960_810571_3902"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986961_921670_3904"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986959_58085_3894"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986960_364162_3900"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986964_315382_3920"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986959_400086_3897"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986959_537551_3896"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986963_70748_3914"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986962_667265_3912"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986965_586925_3925"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986963_96488_3919"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986962_307855_3910"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986963_641212_3916"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986964_217812_3921"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986963_258_3915"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986959_788651_3891"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986962_681979_3909"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986963_563817_3918"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986961_714496_3907"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986963_114698_3917"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986962_63190_3911"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986962_410943_3913"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986961_684753_3903"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986960_340432_3901"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986965_911469_3923"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986959_18646_3898"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986961_9456_3906"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986958_611496_3890"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986964_433183_3922"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986959_753045_3895"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986959_810749_3893"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986960_454486_3899"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986962_781071_3908"/>
+                        
+												
+                        <usedObjects href="#_2024x_2_51501a4_1752664986959_414936_3892"/>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986964_433183_3922</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986963_70748_3914</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986959_58085_3894</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986963_258_3915</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986961_714496_3907</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986963_96488_3919</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986960_454486_3899</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986964_315382_3920</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986959_753045_3895</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986961_684753_3903</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986958_611496_3890</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986962_681979_3909</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986962_410943_3913</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986959_414936_3892</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986959_788651_3891</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986960_364162_3900</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986963_641212_3916</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986959_18646_3898</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986963_114698_3917</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986961_556101_3905</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986964_217812_3921</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986959_400086_3897</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986965_586925_3925</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986962_781071_3908</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986961_921670_3904</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986963_563817_3918</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986959_810749_3893</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986960_810571_3902</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986961_9456_3906</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986962_63190_3911</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986965_556650_3924</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986962_307855_3910</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986959_537551_3896</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986960_340432_3901</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986965_911469_3923</usedElements>
+                        
+												
+                        <usedElements>_2024x_2_51501a4_1752664986962_667265_3912</usedElements>
+                        
+											
+                      </diagramContents>
+                      
+										
+                    </diagram:DiagramRepresentationObject>
+                    
+									
+                  </diagramRepresentation>
+                  
+								
+                </xmi:Extension>
+                
+								
+                <ownedComment xmi:type="uml:Comment" xmi:id="_2024x_2_51501a4_1752664987001_263592_4043" body="Intended Use: Elaborate on the Monitor of the SoI. [Purpose]">
+                  
+									
+                  <annotatedElement xmi:idref="_2024x_2_51501a4_1752664986950_498863_3874"/>
+                  
+								
+                </ownedComment>
+                
+							
+              </ownedDiagram>
+              
+						
+            </modelExtension>
+            
+					
+          </xmi:Extension>
+          
+					
+          <edge xmi:type="uml:ControlFlow" xmi:id="_2024x_2_51501a4_1752664986962_63190_3911" visibility="public" source="_2024x_2_51501a4_1752664986959_400086_3897" target="_2024x_2_51501a4_1752664986959_18646_3898">
+            
+						
+            <inPartition xmi:idref="_2024x_2_51501a4_1752664986962_307855_3910"/>
+            
+						
+            <weight xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_2024x_2_51501a4_1752664987004_783675_4049" value="1"/>
+            
+					
+          </edge>
+          
+					
+          <edge xmi:type="uml:ControlFlow" xmi:id="_2024x_2_51501a4_1752664986962_667265_3912" visibility="public" source="_2024x_2_51501a4_1752664986959_18646_3898" target="_2024x_2_51501a4_1752664986960_454486_3899">
+            
+						
+            <inPartition xmi:idref="_2024x_2_51501a4_1752664986962_307855_3910"/>
+            
+						
+            <weight xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_2024x_2_51501a4_1752664987004_560897_4050" value="1"/>
+            
+					
+          </edge>
+          
+					
+          <edge xmi:type="uml:ControlFlow" xmi:id="_2024x_2_51501a4_1752664986962_410943_3913" visibility="public" source="_2024x_2_51501a4_1752664986960_454486_3899" target="_2024x_2_51501a4_1752664986960_364162_3900">
+            
+						
+            <inPartition xmi:idref="_2024x_2_51501a4_1752664986962_307855_3910"/>
+            
+						
+            <weight xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_2024x_2_51501a4_1752664987004_974245_4051" value="1"/>
+            
+					
+          </edge>
+          
+					
+          <edge xmi:type="uml:ControlFlow" xmi:id="_2024x_2_51501a4_1752664986963_70748_3914" name="Yes" visibility="public" source="_2024x_2_51501a4_1752664986960_364162_3900" target="_2024x_2_51501a4_1752664986961_9456_3906">
+            
+						
+            <inPartition xmi:idref="_2024x_2_51501a4_1752664986962_307855_3910"/>
+            
+						
+            <weight xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_2024x_2_51501a4_1752664987004_985600_4052" value="1"/>
+            
+					
+          </edge>
+          
+					
+          <edge xmi:type="uml:ControlFlow" xmi:id="_2024x_2_51501a4_1752664986963_258_3915" visibility="public" source="_2024x_2_51501a4_1752664986961_9456_3906" target="_2024x_2_51501a4_1752664986960_340432_3901">
+            
+						
+            <weight xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_2024x_2_51501a4_1752664987004_607621_4053" value="1"/>
+            
+					
+          </edge>
+          
+					
+          <edge xmi:type="uml:ControlFlow" xmi:id="_2024x_2_51501a4_1752664986963_641212_3916" visibility="public" source="_2024x_2_51501a4_1752664986961_9456_3906" target="_2024x_2_51501a4_1752664986960_810571_3902">
+            
+						
+            <weight xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_2024x_2_51501a4_1752664987004_800062_4054" value="1"/>
+            
+					
+          </edge>
+          
+					
+          <edge xmi:type="uml:ControlFlow" xmi:id="_2024x_2_51501a4_1752664986963_114698_3917" name="No" visibility="public" source="_2024x_2_51501a4_1752664986960_364162_3900" target="_2024x_2_51501a4_1752664986961_684753_3903">
+            
+						
+            <inPartition xmi:idref="_2024x_2_51501a4_1752664986962_307855_3910"/>
+            
+						
+            <weight xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_2024x_2_51501a4_1752664987004_546042_4055" value="1"/>
+            
+					
+          </edge>
+          
+					
+          <edge xmi:type="uml:ControlFlow" xmi:id="_2024x_2_51501a4_1752664986963_563817_3918" visibility="public" source="_2024x_2_51501a4_1752664986960_340432_3901" target="_2024x_2_51501a4_1752664986961_921670_3904">
+            
+						
+            <inPartition xmi:idref="_2024x_2_51501a4_1752664986962_681979_3909"/>
+            
+						
+            <weight xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_2024x_2_51501a4_1752664987005_245420_4056" value="1"/>
+            
+					
+          </edge>
+          
+					
+          <edge xmi:type="uml:ControlFlow" xmi:id="_2024x_2_51501a4_1752664986963_96488_3919" visibility="public" source="_2024x_2_51501a4_1752664986960_810571_3902" target="_2024x_2_51501a4_1752664986961_921670_3904">
+            
+						
+            <inPartition xmi:idref="_2024x_2_51501a4_1752664986962_681979_3909"/>
+            
+						
+            <weight xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_2024x_2_51501a4_1752664987005_270394_4057" value="1"/>
+            
+					
+          </edge>
+          
+					
+          <edge xmi:type="uml:ControlFlow" xmi:id="_2024x_2_51501a4_1752664986964_315382_3920" name="ACK from Emergency Services" visibility="public" source="_2024x_2_51501a4_1752664986961_921670_3904" target="_2024x_2_51501a4_1752664986961_714496_3907">
+            
+						
+            <weight xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_2024x_2_51501a4_1752664987005_304191_4058" value="1"/>
+            
+					
+          </edge>
+          
+					
+          <edge xmi:type="uml:ControlFlow" xmi:id="_2024x_2_51501a4_1752664986964_217812_3921" name="Yes" visibility="public" source="_2024x_2_51501a4_1752664986961_714496_3907" target="_2024x_2_51501a4_1752664986961_556101_3905">
+            
+						
+            <inPartition xmi:idref="_2024x_2_51501a4_1752664986962_307855_3910"/>
+            
+						
+            <weight xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_2024x_2_51501a4_1752664987005_337592_4059" value="1"/>
+            
+					
+          </edge>
+          
+					
+          <edge xmi:type="uml:ControlFlow" xmi:id="_2024x_2_51501a4_1752664986964_433183_3922" visibility="public" source="_2024x_2_51501a4_1752664986961_556101_3905" target="_2024x_2_51501a4_1752664986961_684753_3903">
+            
+						
+            <inPartition xmi:idref="_2024x_2_51501a4_1752664986962_307855_3910"/>
+            
+						
+            <weight xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_2024x_2_51501a4_1752664987005_344596_4060" value="1"/>
+            
+					
+          </edge>
+          
+					
+          <edge xmi:type="uml:ControlFlow" xmi:id="_2024x_2_51501a4_1752664986965_911469_3923" name="No - Resend Signal" visibility="public" source="_2024x_2_51501a4_1752664986961_714496_3907" target="_2024x_2_51501a4_1752664986962_781071_3908">
+            
+						
+            <inPartition xmi:idref="_2024x_2_51501a4_1752664986962_307855_3910"/>
+            
+						
+            <weight xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_2024x_2_51501a4_1752664987005_600165_4061" value="1"/>
+            
+					
+          </edge>
+          
+					
+          <edge xmi:type="uml:ControlFlow" xmi:id="_2024x_2_51501a4_1752664986965_556650_3924" visibility="public" source="_2024x_2_51501a4_1752664986962_781071_3908" target="_2024x_2_51501a4_1752664986960_340432_3901">
+            
+						
+            <weight xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_2024x_2_51501a4_1752664987005_149312_4062" value="1"/>
+            
+					
+          </edge>
+          
+					
+          <edge xmi:type="uml:ControlFlow" xmi:id="_2024x_2_51501a4_1752664986965_586925_3925" visibility="public" source="_2024x_2_51501a4_1752664986962_781071_3908" target="_2024x_2_51501a4_1752664986960_810571_3902">
+            
+						
+            <weight xmi:type="uml:LiteralUnlimitedNatural" xmi:id="_2024x_2_51501a4_1752664987005_757935_4063" value="1"/>
+            
+					
+          </edge>
+          
+					
+          <group xmi:type="uml:ActivityPartition" xmi:id="_2024x_2_51501a4_1752664986962_681979_3909" visibility="public" represents="_2024x_2_51501a4_1752664986867_968729_3729">
+            
+						
+            <edge xmi:idref="_2024x_2_51501a4_1752664986963_563817_3918"/>
+            
+						
+            <edge xmi:idref="_2024x_2_51501a4_1752664986963_96488_3919"/>
+            
+						
+            <node xmi:idref="_2024x_2_51501a4_1752664986960_810571_3902"/>
+            
+						
+            <node xmi:idref="_2024x_2_51501a4_1752664986960_340432_3901"/>
+            
+					
+          </group>
+          
+					
+          <group xmi:type="uml:ActivityPartition" xmi:id="_2024x_2_51501a4_1752664986962_307855_3910" visibility="public" represents="_2024x_2_51501a4_1752664986866_737551_3727">
+            
+						
+            <edge xmi:idref="_2024x_2_51501a4_1752664986962_63190_3911"/>
+            
+						
+            <edge xmi:idref="_2024x_2_51501a4_1752664986962_667265_3912"/>
+            
+						
+            <edge xmi:idref="_2024x_2_51501a4_1752664986962_410943_3913"/>
+            
+						
+            <edge xmi:idref="_2024x_2_51501a4_1752664986963_70748_3914"/>
+            
+						
+            <edge xmi:idref="_2024x_2_51501a4_1752664986963_114698_3917"/>
+            
+						
+            <edge xmi:idref="_2024x_2_51501a4_1752664986964_217812_3921"/>
+            
+						
+            <edge xmi:idref="_2024x_2_51501a4_1752664986964_433183_3922"/>
+            
+						
+            <edge xmi:idref="_2024x_2_51501a4_1752664986965_911469_3923"/>
+            
+						
+            <node xmi:idref="_2024x_2_51501a4_1752664986959_400086_3897"/>
+            
+						
+            <node xmi:idref="_2024x_2_51501a4_1752664986959_18646_3898"/>
+            
+						
+            <node xmi:idref="_2024x_2_51501a4_1752664986960_454486_3899"/>
+            
+						
+            <node xmi:idref="_2024x_2_51501a4_1752664986960_364162_3900"/>
+            
+						
+            <node xmi:idref="_2024x_2_51501a4_1752664986961_556101_3905"/>
+            
+						
+            <node xmi:idref="_2024x_2_51501a4_1752664986961_684753_3903"/>
+            
+						
+            <node xmi:idref="_2024x_2_51501a4_1752664986961_714496_3907"/>
+            
+					
+          </group>
+          
+					
+          <node xmi:type="uml:InitialNode" xmi:id="_2024x_2_51501a4_1752664986959_400086_3897" visibility="public">
+            
+						
+            <inPartition xmi:idref="_2024x_2_51501a4_1752664986962_307855_3910"/>
+            
+					
+          </node>
+          
+					
+          <node xmi:type="uml:CallBehaviorAction" xmi:id="_2024x_2_51501a4_1752664986959_18646_3898" visibility="public" behavior="_2024x_2_51501a4_1752664986873_466554_3748">
+            
+						
+            <inPartition xmi:idref="_2024x_2_51501a4_1752664986962_307855_3910"/>
+            
+					
+          </node>
+          
+					
+          <node xmi:type="uml:CallBehaviorAction" xmi:id="_2024x_2_51501a4_1752664986960_454486_3899" visibility="public" behavior="_2024x_2_51501a4_1752664986873_234039_3749">
+            
+						
+            <inPartition xmi:idref="_2024x_2_51501a4_1752664986962_307855_3910"/>
+            
+					
+          </node>
+          
+					
+          <node xmi:type="uml:DecisionNode" xmi:id="_2024x_2_51501a4_1752664986960_364162_3900" name="Detected? [confidence &gt;= 0.8]/[else]" visibility="public">
+            
+						
+            <inPartition xmi:idref="_2024x_2_51501a4_1752664986962_307855_3910"/>
+            
+					
+          </node>
+          
+					
+          <node xmi:type="uml:CallBehaviorAction" xmi:id="_2024x_2_51501a4_1752664986960_340432_3901" visibility="public" behavior="_2024x_2_51501a4_1752664986873_570132_3750">
+            
+						
+            <inPartition xmi:idref="_2024x_2_51501a4_1752664986962_681979_3909"/>
+            
+					
+          </node>
+          
+					
+          <node xmi:type="uml:CallBehaviorAction" xmi:id="_2024x_2_51501a4_1752664986960_810571_3902" visibility="public" behavior="_2024x_2_51501a4_1752664986874_807331_3751">
+            
+						
+            <inPartition xmi:idref="_2024x_2_51501a4_1752664986962_681979_3909"/>
+            
+					
+          </node>
+          
+					
+          <node xmi:type="uml:ActivityFinalNode" xmi:id="_2024x_2_51501a4_1752664986961_684753_3903" visibility="public">
+            
+						
+            <inPartition xmi:idref="_2024x_2_51501a4_1752664986962_307855_3910"/>
+            
+					
+          </node>
+          
+					
+          <node xmi:type="uml:JoinNode" xmi:id="_2024x_2_51501a4_1752664986961_921670_3904" visibility="public"/>
+          
+					
+          <node xmi:type="uml:CallBehaviorAction" xmi:id="_2024x_2_51501a4_1752664986961_556101_3905" visibility="public" behavior="_2024x_2_51501a4_1752664986874_787870_3752">
+            
+						
+            <inPartition xmi:idref="_2024x_2_51501a4_1752664986962_307855_3910"/>
+            
+					
+          </node>
+          
+					
+          <node xmi:type="uml:ForkNode" xmi:id="_2024x_2_51501a4_1752664986961_9456_3906" visibility="public"/>
+          
+					
+          <node xmi:type="uml:DecisionNode" xmi:id="_2024x_2_51501a4_1752664986961_714496_3907" name="Ack Received?" visibility="public">
+            
+						
+            <inPartition xmi:idref="_2024x_2_51501a4_1752664986962_307855_3910"/>
+            
+					
+          </node>
+          
+					
+          <node xmi:type="uml:ForkNode" xmi:id="_2024x_2_51501a4_1752664986962_781071_3908" visibility="public"/>
+          
+				
+        </ownedBehavior>
+        
+				
+        <ownedBehavior xmi:type="uml:Activity" xmi:id="_2024x_2_51501a4_1752664986873_466554_3748" name="Monitoring Forest"/>
+        
+				
+        <ownedBehavior xmi:type="uml:Activity" xmi:id="_2024x_2_51501a4_1752664986873_234039_3749" name="Heat signal indicated"/>
+        
+				
+        <ownedBehavior xmi:type="uml:Activity" xmi:id="_2024x_2_51501a4_1752664986873_570132_3750" name="Emergency Services Notified"/>
+        
+				
+        <ownedBehavior xmi:type="uml:Activity" xmi:id="_2024x_2_51501a4_1752664986874_807331_3751" name="Community Alerted"/>
+        
+				
+        <ownedBehavior xmi:type="uml:Activity" xmi:id="_2024x_2_51501a4_1752664986874_787870_3752" name="acceptActionEvent"/>
+        
+				
+        <include xmi:type="uml:Include" xmi:id="_2024x_2_51501a4_1752664986842_242363_3698" visibility="public" addition="_2024x_2_51501a4_1752664986835_818078_3670"/>
+        
+				
+        <include xmi:type="uml:Include" xmi:id="_2024x_2_51501a4_1752664986842_729309_3699" visibility="public" addition="_2024x_2_51501a4_1752664986835_204745_3671"/>
+        
+			
+      </packagedElement>
+      
+			
+      <packagedElement xmi:type="uml:Class" xmi:id="_2024x_2_51501a4_1752664987011_759812_4094" name="Accuracy">
+        
+				
+        <xmi:Extension extender="MagicDraw UML 2024x">
+          
+					
+          <modelExtension>
+            
+						
+            <_constraintOfConstrainedElement href="UML_Standard_Profile.mdzip#_19_0beta_8e8028e_1493215777265_730914_4493">
+              
+							
+              <xmi:Extension extender="MagicDraw UML 2024x">
+                
+								
+                <referenceExtension referentPath="UML Standard Profile::MagicDraw Profile::Excel Import Status::New" referentType="Constraint"/>
+                
+							
+              </xmi:Extension>
+              
+						
+            </_constraintOfConstrainedElement>
+            
+					
+          </modelExtension>
+          
+				
+        </xmi:Extension>
+        
+			
+      </packagedElement>
+      
+			
+      <packagedElement xmi:type="uml:Class" xmi:id="_2024x_2_51501a4_1752664986832_74479_3662" name="ACME Mission Systems (Fictional Contractor)"/>
+      
+			
+      <packagedElement xmi:type="uml:Class" xmi:id="_2024x_2_51501a4_1752664986834_15162_3667" name="Government"/>
+      
+			
+      <packagedElement xmi:type="uml:Class" xmi:id="_2024x_2_51501a4_1752664986833_343980_3664" name="Maintenance"/>
+      
+			
+      <packagedElement xmi:type="uml:Abstraction" xmi:id="_2024x_2_51501a4_1752664987014_484922_4105">
+        
+				
+        <client xmi:idref="_2024x_2_51501a4_1752664986950_498863_3874"/>
+        
+				
+        <supplier xmi:idref="_2024x_2_51501a4_1752664987011_759812_4094"/>
+        
+			
+      </packagedElement>
+      
+			
+      <packagedElement xmi:type="uml:Abstraction" xmi:id="_2024x_2_51501a4_1752664987010_193043_4085">
+        
+				
+        <client xmi:idref="_2024x_2_51501a4_1752664986986_860527_3978"/>
+        
+				
+        <supplier xmi:idref="_2024x_2_51501a4_1752664986866_737551_3727"/>
+        
+			
+      </packagedElement>
+      
+			
+      <packagedElement xmi:type="uml:Abstraction" xmi:id="_2024x_2_51501a4_1752664987007_413109_4072">
+        
+				
+        <client xmi:idref="_2024x_2_51501a4_1752664986975_273667_3948"/>
+        
+				
+        <supplier xmi:idref="_2024x_2_51501a4_1752664986867_968729_3729"/>
+        
+			
+      </packagedElement>
+      
+			
+      <packagedElement xmi:type="uml:Abstraction" xmi:id="_2024x_2_51501a4_1752664987004_990031_4046">
+        
+				
+        <client xmi:idref="_2024x_2_51501a4_1752664986960_340432_3901"/>
+        
+				
+        <supplier xmi:idref="_2024x_2_51501a4_1752664986867_968729_3729"/>
+        
+			
+      </packagedElement>
+      
+			
+      <packagedElement xmi:type="uml:Association" xmi:id="_2024x_2_51501a4_1752664986842_636000_3697">
+        
+				
+        <memberEnd xmi:idref="_2024x_2_51501a4_1752664986878_537335_3768"/>
+        
+				
+        <memberEnd xmi:idref="_2024x_2_51501a4_1752664986878_478052_3767"/>
+        
+				
+        <navigableOwnedEnd xmi:idref="_2024x_2_51501a4_1752664986878_478052_3767"/>
+        
+				
+        <navigableOwnedEnd xmi:idref="_2024x_2_51501a4_1752664986878_537335_3768"/>
+        
+				
+        <ownedEnd xmi:type="uml:Property" xmi:id="_2024x_2_51501a4_1752664986878_478052_3767" visibility="public" type="_2024x_2_51501a4_1752664986832_74479_3662" association="_2024x_2_51501a4_1752664986842_636000_3697"/>
+        
+				
+        <ownedEnd xmi:type="uml:Property" xmi:id="_2024x_2_51501a4_1752664986878_537335_3768" visibility="public" type="_2024x_2_51501a4_1752664986836_41386_3674" association="_2024x_2_51501a4_1752664986842_636000_3697"/>
+        
+			
+      </packagedElement>
+      
+			
+      <packagedElement xmi:type="uml:Abstraction" xmi:id="_2024x_2_51501a4_1752664986843_480769_3706">
+        
+				
+        <client xmi:idref="_2024x_2_51501a4_1752664986836_41386_3674"/>
+        
+				
+        <supplier xmi:idref="_2024x_2_51501a4_1752664986831_792815_3660"/>
+        
+			
+      </packagedElement>
+      
+			
+      <packagedElement xmi:type="uml:Abstraction" xmi:id="_2024x_2_51501a4_1752664987004_378530_4047">
+        
+				
+        <client xmi:idref="_2024x_2_51501a4_1752664986960_810571_3902"/>
+        
+				
+        <supplier xmi:idref="_2024x_2_51501a4_1752664986867_968729_3729"/>
+        
+			
+      </packagedElement>
+      
+			
+      <packagedElement xmi:type="uml:Abstraction" xmi:id="_2024x_2_51501a4_1752664987010_964134_4084">
+        
+				
+        <client xmi:idref="_2024x_2_51501a4_1752664986986_30782_3977"/>
+        
+				
+        <supplier xmi:idref="_2024x_2_51501a4_1752664986866_737551_3727"/>
+        
+			
+      </packagedElement>
+      
+			
+      <packagedElement xmi:type="uml:Abstraction" xmi:id="_2024x_2_51501a4_1752664987004_262753_4044">
+        
+				
+        <client xmi:idref="_2024x_2_51501a4_1752664986959_18646_3898"/>
+        
+				
+        <supplier xmi:idref="_2024x_2_51501a4_1752664986866_737551_3727"/>
+        
+			
+      </packagedElement>
+      
+			
+      <packagedElement xmi:type="uml:Abstraction" xmi:id="_2024x_2_51501a4_1752664986994_286988_3996">
+        
+				
+        <client xmi:idref="_2024x_2_51501a4_1752664986919_811095_3806"/>
+        
+				
+        <supplier xmi:idref="_2024x_2_51501a4_1752664986866_737551_3727"/>
+        
+			
+      </packagedElement>
+      
+			
+      <packagedElement xmi:type="uml:Abstraction" xmi:id="_2024x_2_51501a4_1752664986994_636581_4000">
+        
+				
+        <client xmi:idref="_2024x_2_51501a4_1752664986921_560048_3812"/>
+        
+				
+        <supplier xmi:idref="_2024x_2_51501a4_1752664986866_737551_3727"/>
+        
+			
+      </packagedElement>
+      
+			
+      <packagedElement xmi:type="uml:Abstraction" xmi:id="_2024x_2_51501a4_1752664987004_653656_4045">
+        
+				
+        <client xmi:idref="_2024x_2_51501a4_1752664986960_454486_3899"/>
+        
+				
+        <supplier xmi:idref="_2024x_2_51501a4_1752664986866_737551_3727"/>
+        
+			
+      </packagedElement>
+      
+			
+      <packagedElement xmi:type="uml:Abstraction" xmi:id="_2024x_2_51501a4_1752664987007_444681_4071">
+        
+				
+        <client xmi:idref="_2024x_2_51501a4_1752664986975_467039_3947"/>
+        
+				
+        <supplier xmi:idref="_2024x_2_51501a4_1752664986867_968729_3729"/>
+        
+			
+      </packagedElement>
+      
+			
+      <packagedElement xmi:type="uml:Abstraction" xmi:id="_2024x_2_51501a4_1752664986994_151378_3997">
+        
+				
+        <client xmi:idref="_2024x_2_51501a4_1752664986919_940706_3807"/>
+        
+				
+        <supplier xmi:idref="_2024x_2_51501a4_1752664986866_737551_3727"/>
+        
+			
+      </packagedElement>
+      
+			
+      <packagedElement xmi:type="uml:Abstraction" xmi:id="_2024x_2_51501a4_1752664987007_37098_4070">
+        
+				
+        <client xmi:idref="_2024x_2_51501a4_1752664986975_53606_3946"/>
+        
+				
+        <supplier xmi:idref="_2024x_2_51501a4_1752664986867_968729_3729"/>
+        
+			
+      </packagedElement>
+      
+			
+      <packagedElement xmi:type="uml:Abstraction" xmi:id="_2024x_2_51501a4_1752664987010_999959_4083">
+        
+				
+        <client xmi:idref="_2024x_2_51501a4_1752664986985_969088_3976"/>
+        
+				
+        <supplier xmi:idref="_2024x_2_51501a4_1752664986866_737551_3727"/>
+        
+			
+      </packagedElement>
+      
+			
+      <packagedElement xmi:type="uml:Abstraction" xmi:id="_2024x_2_51501a4_1752664987007_98288_4069">
+        
+				
+        <client xmi:idref="_2024x_2_51501a4_1752664986974_183494_3945"/>
+        
+				
+        <supplier xmi:idref="_2024x_2_51501a4_1752664986867_968729_3729"/>
+        
+			
+      </packagedElement>
+      
+			
+      <packagedElement xmi:type="uml:Association" xmi:id="_2024x_2_51501a4_1752664986841_178031_3695">
+        
+				
+        <memberEnd xmi:idref="_2024x_2_51501a4_1752664986878_891805_3766"/>
+        
+				
+        <memberEnd xmi:idref="_2024x_2_51501a4_1752664986878_421556_3765"/>
+        
+				
+        <navigableOwnedEnd xmi:idref="_2024x_2_51501a4_1752664986878_891805_3766"/>
+        
+				
+        <navigableOwnedEnd xmi:idref="_2024x_2_51501a4_1752664986878_421556_3765"/>
+        
+				
+        <ownedEnd xmi:type="uml:Property" xmi:id="_2024x_2_51501a4_1752664986878_421556_3765" visibility="public" type="_2024x_2_51501a4_1752664986834_457226_3666" association="_2024x_2_51501a4_1752664986841_178031_3695"/>
+        
+				
+        <ownedEnd xmi:type="uml:Property" xmi:id="_2024x_2_51501a4_1752664986878_891805_3766" visibility="public" type="_2024x_2_51501a4_1752664986836_516562_3672" association="_2024x_2_51501a4_1752664986841_178031_3695"/>
+        
+			
+      </packagedElement>
+      
+			
+      <packagedElement xmi:type="uml:Abstraction" xmi:id="_2024x_2_51501a4_1752664987004_162881_4048">
+        
+				
+        <client xmi:idref="_2024x_2_51501a4_1752664986961_556101_3905"/>
+        
+				
+        <supplier xmi:idref="_2024x_2_51501a4_1752664986866_737551_3727"/>
+        
+			
+      </packagedElement>
+      
+			
+      <packagedElement xmi:type="uml:Abstraction" xmi:id="_2024x_2_51501a4_1752664987014_427572_4104">
+        
+				
+        <client xmi:idref="_2024x_2_51501a4_1752664986965_649038_3926"/>
+        
+				
+        <supplier xmi:idref="_2024x_2_51501a4_1752664987011_759812_4094"/>
+        
+			
+      </packagedElement>
+      
+			
+      <packagedElement xmi:type="uml:Abstraction" xmi:id="_2024x_2_51501a4_1752664986843_350661_3705">
+        
+				
+        <client xmi:idref="_2024x_2_51501a4_1752664986836_516562_3672"/>
+        
+				
+        <supplier xmi:idref="_2024x_2_51501a4_1752664986832_722924_3661"/>
+        
+			
+      </packagedElement>
+      
+			
+      <packagedElement xmi:type="uml:Abstraction" xmi:id="_2024x_2_51501a4_1752664986843_924279_3702">
+        
+				
+        <client xmi:idref="_2024x_2_51501a4_1752664986836_41386_3674"/>
+        
+				
+        <supplier xmi:idref="_2024x_2_51501a4_1752664986833_343980_3664"/>
+        
+			
+      </packagedElement>
+      
+			
+      <packagedElement xmi:type="uml:Abstraction" xmi:id="_2024x_2_51501a4_1752664986843_889049_3703">
+        
+				
+        <client xmi:idref="_2024x_2_51501a4_1752664986837_473217_3675"/>
+        
+				
+        <supplier xmi:idref="_2024x_2_51501a4_1752664986831_461724_3659"/>
+        
+			
+      </packagedElement>
+      
+			
+      <packagedElement xmi:type="uml:Abstraction" xmi:id="_2024x_2_51501a4_1752664986843_860672_3704">
+        
+				
+        <client xmi:idref="_2024x_2_51501a4_1752664986835_818078_3670"/>
+        
+				
+        <supplier xmi:idref="_2024x_2_51501a4_1752664986831_461724_3659"/>
+        
+			
+      </packagedElement>
+      
+			
+      <packagedElement xmi:type="uml:Abstraction" xmi:id="_2024x_2_51501a4_1752664986994_725189_3998">
+        
+				
+        <client xmi:idref="_2024x_2_51501a4_1752664986920_562873_3810"/>
+        
+				
+        <supplier xmi:idref="_2024x_2_51501a4_1752664986866_737551_3727"/>
+        
+			
+      </packagedElement>
+      
+			
+      <packagedElement xmi:type="uml:Abstraction" xmi:id="_2024x_2_51501a4_1752664986994_713449_3999">
+        
+				
+        <client xmi:idref="_2024x_2_51501a4_1752664986921_484657_3811"/>
+        
+				
+        <supplier xmi:idref="_2024x_2_51501a4_1752664986866_737551_3727"/>
+        
+			
+      </packagedElement>
+      
+			
+      <packagedElement xmi:type="uml:Association" xmi:id="_2024x_2_51501a4_1752664986840_221262_3694">
+        
+				
+        <memberEnd xmi:idref="_2024x_2_51501a4_1752664986878_934797_3764"/>
+        
+				
+        <memberEnd xmi:idref="_2024x_2_51501a4_1752664986877_160269_3763"/>
+        
+				
+        <navigableOwnedEnd xmi:idref="_2024x_2_51501a4_1752664986877_160269_3763"/>
+        
+				
+        <navigableOwnedEnd xmi:idref="_2024x_2_51501a4_1752664986878_934797_3764"/>
+        
+				
+        <ownedEnd xmi:type="uml:Property" xmi:id="_2024x_2_51501a4_1752664986877_160269_3763" visibility="public" type="_2024x_2_51501a4_1752664986834_15162_3667" association="_2024x_2_51501a4_1752664986840_221262_3694"/>
+        
+				
+        <ownedEnd xmi:type="uml:Property" xmi:id="_2024x_2_51501a4_1752664986878_934797_3764" visibility="public" type="_2024x_2_51501a4_1752664986836_955828_3673" association="_2024x_2_51501a4_1752664986840_221262_3694"/>
+        
+			
+      </packagedElement>
+      
+		
+    </packagedElement>
+    
+		
+    <packagedElement xmi:type="uml:Package" xmi:id="_2024x_2_51501a4_1752665265648_955213_5679" name="B3">
+      
+			
+      <packagedElement xmi:type="uml:Class" xmi:id="_2024x_2_51501a4_1752665304180_555547_5681" name="B3">
+        
+				
+        <ownedComment xmi:type="uml:Comment" xmi:id="_2024x_2_51501a4_1752665333813_226096_5711" body="ALD-10">
+          
+					
+          <annotatedElement xmi:idref="_2024x_2_51501a4_1752665333813_195884_5710"/>
+          
+				
+        </ownedComment>
+        
+				
+        <ownedComment xmi:type="uml:Comment" xmi:id="_2024x_2_51501a4_1752665333813_158855_5712" body="SoI for this study">
+          
+					
+          <annotatedElement xmi:idref="_2024x_2_51501a4_1752665333813_195884_5710"/>
+          
+				
+        </ownedComment>
+        
+				
+        <xmi:Extension extender="MagicDraw UML 2024x">
+          
+					
+          <modelExtension>
+            
+						
+            <ownedDiagram xmi:type="uml:Diagram" xmi:id="_2024x_2_51501a4_1752665304178_53096_5680" name="System Context" visibility="public" context="_2024x_2_51501a4_1752665304180_555547_5681" ownerOfDiagram="_2024x_2_51501a4_1752665304180_555547_5681">
+              
+							
+              <xmi:Extension extender="MagicDraw UML 2024x">
+                
+								
+                <diagramRepresentation>
+                  
+									
+                  <diagram:DiagramRepresentationObject xmlns:binary="http://www.nomagic.com/ns/cameo/client/binary/1.0" xmlns:diagram="http://www.nomagic.com/ns/magicdraw/core/diagram/1.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" ID="_2024x_2_51501a4_1752665304186_908034_5696" initialFrameSizeSet="true" requiredFeature="com.nomagic.magicdraw.plugins.impl.sysml#SysML;MD_customization_for_SysML.mdzip;UML_Standard_Profile.mdzip" type="SysML Internal Block Diagram" umlType="Composite Structure Diagram" xmi:id="__CqdoGI3EfCKhMKAw5JVHQ" xmi:version="2.0">
+                    
+										
+                    <diagramContents contentHash="fca54274a59125421b1588f822de13331b9e4a57" exporterName="MagicDraw UML" exporterVersion="2024x v6" xmi:id="__CqdoWI3EfCKhMKAw5JVHQ">
+                      
+											
+                      <binaryObject streamContentID="BINARY-0ebd02cc-d736-408a-bd4b-ade71d7dac72" xmi:id="__CqdomI3EfCKhMKAw5JVHQ" xsi:type="binary:StreamIdentityBinaryObject"/>
+                      
+											
+                      <usedObjects href="#_2024x_2_51501a4_1752665333814_38676_5715"/>
+                      
+											
+                      <usedObjects href="#_2024x_2_51501a4_1752665333814_231008_5714"/>
+                      
+											
+                      <usedObjects href="#_2024x_2_51501a4_1752665333813_101547_5713"/>
+                      
+											
+                      <usedObjects href="#_2024x_2_51501a4_1752665333814_165494_5717"/>
+                      
+											
+                      <usedObjects href="#_2024x_2_51501a4_1752665333812_39263_5708"/>
+                      
+											
+                      <usedObjects href="#_2024x_2_51501a4_1752665333813_195884_5710"/>
+                      
+											
+                      <usedObjects href="#_2024x_2_51501a4_1752665333813_158855_5712"/>
+                      
+											
+                      <usedObjects href="#_2024x_2_51501a4_1752665333813_226096_5711"/>
+                      
+											
+                      <usedObjects href="#_2024x_2_51501a4_1752665333814_175953_5718"/>
+                      
+											
+                      <usedObjects href="#_2024x_2_51501a4_1752665333814_20241_5716"/>
+                      
+											
+                      <usedObjects href="#_2024x_2_51501a4_1752665333813_594569_5709"/>
+                      
+											
+                      <usedElements>_2024x_2_51501a4_1752665333812_39263_5708</usedElements>
+                      
+											
+                      <usedElements>_2024x_2_51501a4_1752665333813_195884_5710</usedElements>
+                      
+											
+                      <usedElements>_2024x_2_51501a4_1752665333813_594569_5709</usedElements>
+                      
+											
+                      <usedElements>_2024x_2_51501a4_1752665333813_226096_5711</usedElements>
+                      
+											
+                      <usedElements>_2024x_2_51501a4_1752665333814_231008_5714</usedElements>
+                      
+											
+                      <usedElements>_2024x_2_51501a4_1752665333813_101547_5713</usedElements>
+                      
+											
+                      <usedElements>_2024x_2_51501a4_1752665333814_20241_5716</usedElements>
+                      
+											
+                      <usedElements>_2024x_2_51501a4_1752665333814_165494_5717</usedElements>
+                      
+											
+                      <usedElements>_2024x_2_51501a4_1752665333814_38676_5715</usedElements>
+                      
+											
+                      <usedElements>_2024x_2_51501a4_1752665333813_158855_5712</usedElements>
+                      
+											
+                      <usedElements>_2024x_2_51501a4_1752665333814_175953_5718</usedElements>
+                      
+										
+                    </diagramContents>
+                    
+									
+                  </diagram:DiagramRepresentationObject>
+                  
+								
+                </diagramRepresentation>
+                
+							
+              </xmi:Extension>
+              
+						
+            </ownedDiagram>
+            
+					
+          </modelExtension>
+          
+				
+        </xmi:Extension>
+        
+				
+        <ownedAttribute xmi:type="uml:Property" xmi:id="_2024x_2_51501a4_1752665333812_39263_5708" name="Drone Emergency Services" visibility="public" aggregation="composite"/>
+        
+				
+        <ownedAttribute xmi:type="uml:Property" xmi:id="_2024x_2_51501a4_1752665333813_594569_5709" name="Drone Power Source" visibility="public" aggregation="composite"/>
+        
+				
+        <ownedAttribute xmi:type="uml:Property" xmi:id="_2024x_2_51501a4_1752665333813_195884_5710" name="FireTower" visibility="public" aggregation="composite"/>
+        
+				
+        <ownedConnector xmi:type="uml:Connector" xmi:id="_2024x_2_51501a4_1752665333813_101547_5713" visibility="public">
+          
+					
+          <end xmi:type="uml:ConnectorEnd" xmi:id="_2024x_2_51501a4_1752665333814_38676_5715" role="_2024x_2_51501a4_1752665333813_195884_5710"/>
+          
+					
+          <end xmi:type="uml:ConnectorEnd" xmi:id="_2024x_2_51501a4_1752665333814_20241_5716" role="_2024x_2_51501a4_1752665333812_39263_5708"/>
+          
+				
+        </ownedConnector>
+        
+				
+        <ownedConnector xmi:type="uml:Connector" xmi:id="_2024x_2_51501a4_1752665333814_231008_5714" visibility="public">
+          
+					
+          <end xmi:type="uml:ConnectorEnd" xmi:id="_2024x_2_51501a4_1752665333814_165494_5717" role="_2024x_2_51501a4_1752665333813_195884_5710"/>
+          
+					
+          <end xmi:type="uml:ConnectorEnd" xmi:id="_2024x_2_51501a4_1752665333814_175953_5718" role="_2024x_2_51501a4_1752665333813_594569_5709"/>
+          
+				
+        </ownedConnector>
+        
+			
+      </packagedElement>
+      
+		
+    </packagedElement>
+    
+		
+    <profileApplication xmi:type="uml:ProfileApplication" xmi:id="_2024x_2_51501a4_1752664898821_329816_3134">
+      
+			
+      <appliedProfile href="http://www.omg.org/spec/SysML/20181001/SysML.xmi#SysML">
+        
+				
+        <xmi:Extension extender="MagicDraw UML 2024x">
+          
+					
+          <referenceExtension referentPath="SysML" referentType="Profile" originalID="_11_5EAPbeta_be00301_1147434586638_637562_1900"/>
+          
+				
+        </xmi:Extension>
+        
+			
+      </appliedProfile>
+      
+		
+    </profileApplication>
+    
+	
+  </uml:Model>
+  
+	
+  <xmi:Extension extender="MagicDraw UML 2024x">
+    
+		
+    <stereotypesHREFS>
+      
+			
+      <stereotype name="MagicDraw_Profile:DiagramInfo" stereotypeHREF="local:/PROJECT-877558e9224f114d50dea1f39a1c119?resource=com.nomagic.magicdraw.uml_umodel.shared_umodel#_9_0_be00301_1108044380615_150487_0"/>
+      
+			
+      <tag name="MagicDraw_Profile:DiagramInfo:base_Element" tagID="_10_0EAPbeta_be00301_1123081772098_411862_275" tagURI="local:/PROJECT-877558e9224f114d50dea1f39a1c119?resource=com.nomagic.magicdraw.uml_umodel.shared_umodel#_10_0EAPbeta_be00301_1123081772098_411862_275"/>
+      
+			
+      <tag name="MagicDraw_Profile:DiagramInfo:Creation_date" tagID="_be00301_1073306188629_537791_2" tagURI="local:/PROJECT-877558e9224f114d50dea1f39a1c119?resource=com.nomagic.magicdraw.uml_umodel.shared_umodel#_be00301_1073306188629_537791_2"/>
+      
+			
+      <tag name="MagicDraw_Profile:DiagramInfo:Author" tagID="_be00301_1077726770128_871366_1" tagURI="local:/PROJECT-877558e9224f114d50dea1f39a1c119?resource=com.nomagic.magicdraw.uml_umodel.shared_umodel#_be00301_1077726770128_871366_1"/>
+      
+			
+      <tag name="MagicDraw_Profile:DiagramInfo:Modification_date" tagID="_be00301_1073394345322_922552_1" tagURI="local:/PROJECT-877558e9224f114d50dea1f39a1c119?resource=com.nomagic.magicdraw.uml_umodel.shared_umodel#_be00301_1073394345322_922552_1"/>
+      
+			
+      <tag name="MagicDraw_Profile:DiagramInfo:Last_modified_by" tagID="_16_8beta_8ca0285_1257244649124_794756_344" tagURI="local:/PROJECT-877558e9224f114d50dea1f39a1c119?resource=com.nomagic.magicdraw.uml_umodel.shared_umodel#_16_8beta_8ca0285_1257244649124_794756_344"/>
+      
+			
+      <stereotype name="sysml:extendedRequirement" stereotypeHREF="local:/PROJECT-44892a3bf693c0a47eb2f3bf10930f?resource=com.nomagic.magicdraw.uml_umodel.shared_umodel#_12_1_8740266_1172576734593_228534_190"/>
+      
+			
+      <tag name="sysml:extendedRequirement:base_NamedElement" tagID="_19_0beta_8c4028a_1491909708543_146518_5420" tagURI="local:/PROJECT-44892a3bf693c0a47eb2f3bf10930f?resource=com.nomagic.magicdraw.uml_umodel.shared_umodel#_19_0beta_8c4028a_1491909708543_146518_5420"/>
+      
+			
+      <tag name="sysml:extendedRequirement:Text" tagID="_11_5EAPbeta_be00301_1147873226632_528960_2311" tagURI="local:/PROJECT-44892a3bf693c0a47eb2f3bf10930f?resource=com.nomagic.magicdraw.uml_umodel.shared_umodel#_11_5EAPbeta_be00301_1147873226632_528960_2311"/>
+      
+			
+      <tag name="sysml:extendedRequirement:Id" tagID="_11_5EAPbeta_be00301_1147873236436_846958_2313" tagURI="local:/PROJECT-44892a3bf693c0a47eb2f3bf10930f?resource=com.nomagic.magicdraw.uml_umodel.shared_umodel#_11_5EAPbeta_be00301_1147873236436_846958_2313"/>
+      
+			
+      <tag name="sysml:extendedRequirement:Derived" tagID="_11_5EAPbeta_be00301_1147873270395_224246_2315" tagURI="local:/PROJECT-44892a3bf693c0a47eb2f3bf10930f?resource=com.nomagic.magicdraw.uml_umodel.shared_umodel#_11_5EAPbeta_be00301_1147873270395_224246_2315"/>
+      
+			
+      <tag name="sysml:extendedRequirement:DerivedFrom" tagID="_11_5EAPbeta_be00301_1147873420921_577811_2428" tagURI="local:/PROJECT-44892a3bf693c0a47eb2f3bf10930f?resource=com.nomagic.magicdraw.uml_umodel.shared_umodel#_11_5EAPbeta_be00301_1147873420921_577811_2428"/>
+      
+			
+      <tag name="sysml:extendedRequirement:SatisfiedBy" tagID="_11_5EAPbeta_be00301_1147873686663_144388_2435" tagURI="local:/PROJECT-44892a3bf693c0a47eb2f3bf10930f?resource=com.nomagic.magicdraw.uml_umodel.shared_umodel#_11_5EAPbeta_be00301_1147873686663_144388_2435"/>
+      
+			
+      <tag name="sysml:extendedRequirement:RefinedBy" tagID="_11_5EAPbeta_be00301_1147937729182_464142_2439" tagURI="local:/PROJECT-44892a3bf693c0a47eb2f3bf10930f?resource=com.nomagic.magicdraw.uml_umodel.shared_umodel#_11_5EAPbeta_be00301_1147937729182_464142_2439"/>
+      
+			
+      <tag name="sysml:extendedRequirement:TracedTo" tagID="_11_5EAPbeta_be00301_1147937745866_238216_2443" tagURI="local:/PROJECT-44892a3bf693c0a47eb2f3bf10930f?resource=com.nomagic.magicdraw.uml_umodel.shared_umodel#_11_5EAPbeta_be00301_1147937745866_238216_2443"/>
+      
+			
+      <tag name="sysml:extendedRequirement:VerifiedBy" tagID="_11_5EAPbeta_be00301_1147937806133_309234_2611" tagURI="local:/PROJECT-44892a3bf693c0a47eb2f3bf10930f?resource=com.nomagic.magicdraw.uml_umodel.shared_umodel#_11_5EAPbeta_be00301_1147937806133_309234_2611"/>
+      
+			
+      <tag name="sysml:extendedRequirement:Master" tagID="_11_5EAPbeta_be00301_1147873471464_579660_2432" tagURI="local:/PROJECT-44892a3bf693c0a47eb2f3bf10930f?resource=com.nomagic.magicdraw.uml_umodel.shared_umodel#_11_5EAPbeta_be00301_1147873471464_579660_2432"/>
+      
+			
+      <tag name="sysml:extendedRequirement:base_Class" tagID="_11_5EAPbeta_be00301_1147873202657_657868_2245" tagURI="local:/PROJECT-44892a3bf693c0a47eb2f3bf10930f?resource=com.nomagic.magicdraw.uml_umodel.shared_umodel#_11_5EAPbeta_be00301_1147873202657_657868_2245"/>
+      
+			
+      <tag name="sysml:extendedRequirement:source" tagID="_12_1_8740266_1172576734703_282988_331" tagURI="local:/PROJECT-44892a3bf693c0a47eb2f3bf10930f?resource=com.nomagic.magicdraw.uml_umodel.shared_umodel#_12_1_8740266_1172576734703_282988_331"/>
+      
+			
+      <tag name="sysml:extendedRequirement:risk" tagID="_12_1_8740266_1172576734703_547473_332" tagURI="local:/PROJECT-44892a3bf693c0a47eb2f3bf10930f?resource=com.nomagic.magicdraw.uml_umodel.shared_umodel#_12_1_8740266_1172576734703_547473_332"/>
+      
+			
+      <tag name="sysml:extendedRequirement:verifyMethod" tagID="_12_1_8740266_1172576734703_308611_333" tagURI="local:/PROJECT-44892a3bf693c0a47eb2f3bf10930f?resource=com.nomagic.magicdraw.uml_umodel.shared_umodel#_12_1_8740266_1172576734703_308611_333"/>
+      
+			
+      <stereotype name="sysml:Rationale" stereotypeHREF="local:/PROJECT-44892a3bf693c0a47eb2f3bf10930f?resource=com.nomagic.magicdraw.uml_umodel.shared_umodel#_11_5EAPbeta_be00301_1147421401018_777370_546"/>
+      
+			
+      <stereotype name="sysml:AllocateActivityPartition" stereotypeHREF="local:/PROJECT-44892a3bf693c0a47eb2f3bf10930f?resource=com.nomagic.magicdraw.uml_umodel.shared_umodel#_11_5EAPbeta_be00301_1147870196585_633942_1728"/>
+      
+			
+      <stereotype name="sysml:System_context" stereotypeHREF="local:/PROJECT-44892a3bf693c0a47eb2f3bf10930f?resource=com.nomagic.magicdraw.uml_umodel.shared_umodel#_12_1_8740266_1172578094265_310701_1581"/>
+      
+			
+      <tag name="sysml:System_context:base_Class" tagID="_11_5EAPbeta_be00301_1147424181797_326831_961" tagURI="local:/PROJECT-44892a3bf693c0a47eb2f3bf10930f?resource=com.nomagic.magicdraw.uml_umodel.shared_umodel#_11_5EAPbeta_be00301_1147424181797_326831_961"/>
+      
+			
+      <tag name="sysml:System_context:isEncapsulated" tagID="_11_5EAPbeta_be00301_1147424201876_860708_1049" tagURI="local:/PROJECT-44892a3bf693c0a47eb2f3bf10930f?resource=com.nomagic.magicdraw.uml_umodel.shared_umodel#_11_5EAPbeta_be00301_1147424201876_860708_1049"/>
+      
+			
+      <stereotype name="MD_Customization_for_SysML__additional_stereotypes:PartProperty" stereotypeHREF="local:/PROJECT-9b4d2b1641e6203934d95e7bde5fe08?resource=com.nomagic.magicdraw.uml_umodel.shared_umodel#_15_0_be00301_1199377756297_348405_2678"/>
+      
+			
+      <tag name="MD_Customization_for_SysML__additional_stereotypes:PartProperty:base_Element" tagID="_10_0EAPbeta_be00301_1123081772098_411862_275" tagURI="local:/PROJECT-877558e9224f114d50dea1f39a1c119?resource=com.nomagic.magicdraw.uml_umodel.shared_umodel#_10_0EAPbeta_be00301_1123081772098_411862_275"/>
+      
+			
+      <tag name="MD_Customization_for_SysML__additional_stereotypes:PartProperty:base_Property" tagID="_11_5EAPbeta_be00301_1147424449672_715796_1055" tagURI="local:/PROJECT-9b4d2b1641e6203934d95e7bde5fe08?resource=com.nomagic.magicdraw.uml_umodel.shared_umodel#_11_5EAPbeta_be00301_1147424449672_715796_1055"/>
+      
+			
+      <stereotype name="sysml:Block" stereotypeHREF="local:/PROJECT-44892a3bf693c0a47eb2f3bf10930f?resource=com.nomagic.magicdraw.uml_umodel.shared_umodel#_11_5EAPbeta_be00301_1147424179914_458922_958"/>
+      
+			
+      <tag name="sysml:Block:isEncapsulated" tagID="_11_5EAPbeta_be00301_1147424201876_860708_1049" tagURI="local:/PROJECT-44892a3bf693c0a47eb2f3bf10930f?resource=com.nomagic.magicdraw.uml_umodel.shared_umodel#_11_5EAPbeta_be00301_1147424201876_860708_1049"/>
+      
+			
+      <stereotype name="sysml:Trace" stereotypeHREF="local:/PROJECT-44892a3bf693c0a47eb2f3bf10930f?resource=com.nomagic.magicdraw.uml_umodel.shared_umodel#_17_0_5beta_17530432_1382584906245_122734_11803"/>
+      
+			
+      <tag name="sysml:Trace:base_Abstraction" tagID="_10_0EAPbeta_be00301_1123081771206_491283_113" tagURI="local:/PROJECT-877558e9224f114d50dea1f39a1c119?resource=com.nomagic.magicdraw.uml_umodel.shared_umodel#_10_0EAPbeta_be00301_1123081771206_491283_113"/>
+      
+			
+      <tag name="sysml:Trace:base_DirectedRelationship" tagID="_17_0_5beta_17530432_1382583840379_53000_11407" tagURI="local:/PROJECT-44892a3bf693c0a47eb2f3bf10930f?resource=com.nomagic.magicdraw.uml_umodel.shared_umodel#_17_0_5beta_17530432_1382583840379_53000_11407"/>
+      
+			
+      <tag name="sysml:Trace:sourcePropertyPath" tagID="_17_0_5beta_17530432_1382584168891_982697_11617" tagURI="local:/PROJECT-44892a3bf693c0a47eb2f3bf10930f?resource=com.nomagic.magicdraw.uml_umodel.shared_umodel#_17_0_5beta_17530432_1382584168891_982697_11617"/>
+      
+			
+      <tag name="sysml:Trace:targetPropertyPath" tagID="_17_0_5beta_17530432_1382584196675_808154_11644" tagURI="local:/PROJECT-44892a3bf693c0a47eb2f3bf10930f?resource=com.nomagic.magicdraw.uml_umodel.shared_umodel#_17_0_5beta_17530432_1382584196675_808154_11644"/>
+      
+			
+      <tag name="sysml:Trace:sourceContext" tagID="_17_0_5beta_17530432_1382584523352_573941_11712" tagURI="local:/PROJECT-44892a3bf693c0a47eb2f3bf10930f?resource=com.nomagic.magicdraw.uml_umodel.shared_umodel#_17_0_5beta_17530432_1382584523352_573941_11712"/>
+      
+			
+      <tag name="sysml:Trace:targetContext" tagID="_17_0_5beta_17530432_1382584567025_86301_11739" tagURI="local:/PROJECT-44892a3bf693c0a47eb2f3bf10930f?resource=com.nomagic.magicdraw.uml_umodel.shared_umodel#_17_0_5beta_17530432_1382584567025_86301_11739"/>
+      
+			
+      <stereotype name="sysml:Allocate" stereotypeHREF="local:/PROJECT-44892a3bf693c0a47eb2f3bf10930f?resource=com.nomagic.magicdraw.uml_umodel.shared_umodel#_11_5EAPbeta_be00301_1147866646230_488749_1541"/>
+      
+			
+      <tag name="sysml:Allocate:base_DirectedRelationship" tagID="_17_0_5beta_17530432_1382583840379_53000_11407" tagURI="local:/PROJECT-44892a3bf693c0a47eb2f3bf10930f?resource=com.nomagic.magicdraw.uml_umodel.shared_umodel#_17_0_5beta_17530432_1382583840379_53000_11407"/>
+      
+			
+      <tag name="sysml:Allocate:sourcePropertyPath" tagID="_17_0_5beta_17530432_1382584168891_982697_11617" tagURI="local:/PROJECT-44892a3bf693c0a47eb2f3bf10930f?resource=com.nomagic.magicdraw.uml_umodel.shared_umodel#_17_0_5beta_17530432_1382584168891_982697_11617"/>
+      
+			
+      <tag name="sysml:Allocate:targetPropertyPath" tagID="_17_0_5beta_17530432_1382584196675_808154_11644" tagURI="local:/PROJECT-44892a3bf693c0a47eb2f3bf10930f?resource=com.nomagic.magicdraw.uml_umodel.shared_umodel#_17_0_5beta_17530432_1382584196675_808154_11644"/>
+      
+			
+      <tag name="sysml:Allocate:sourceContext" tagID="_17_0_5beta_17530432_1382584523352_573941_11712" tagURI="local:/PROJECT-44892a3bf693c0a47eb2f3bf10930f?resource=com.nomagic.magicdraw.uml_umodel.shared_umodel#_17_0_5beta_17530432_1382584523352_573941_11712"/>
+      
+			
+      <tag name="sysml:Allocate:targetContext" tagID="_17_0_5beta_17530432_1382584567025_86301_11739" tagURI="local:/PROJECT-44892a3bf693c0a47eb2f3bf10930f?resource=com.nomagic.magicdraw.uml_umodel.shared_umodel#_17_0_5beta_17530432_1382584567025_86301_11739"/>
+      
+			
+      <stereotype name="MagicDraw_Profile:auxiliaryResource" stereotypeHREF="local:/PROJECT-877558e9224f114d50dea1f39a1c119?resource=com.nomagic.magicdraw.uml_umodel.shared_umodel#_12_1_8f90291_1173963323875_662612_98"/>
+      
+			
+      <tag name="MagicDraw_Profile:auxiliaryResource:base_Element" tagID="_10_0EAPbeta_be00301_1123081772098_411862_275" tagURI="local:/PROJECT-877558e9224f114d50dea1f39a1c119?resource=com.nomagic.magicdraw.uml_umodel.shared_umodel#_10_0EAPbeta_be00301_1123081772098_411862_275"/>
+      
+			
+      <tag name="MagicDraw_Profile:auxiliaryResource:treatAsAuxiliaryInOwningProject" tagID="_19_0_8760276_1515156810551_352594_4505" tagURI="local:/PROJECT-877558e9224f114d50dea1f39a1c119?resource=com.nomagic.magicdraw.uml_umodel.shared_umodel#_19_0_8760276_1515156810551_352594_4505"/>
+      
+		
+    </stereotypesHREFS>
+    
+	
+  </xmi:Extension>
+  
+	
+  <MagicDraw_Profile:DiagramInfo xmi:id="_2024x_2_51501a4_1752664959759_535364_3630_" base_Diagram="_2024x_2_51501a4_1752664959759_535364_3630" Creation_date="7/16/25, 7:22 AM" Modification_date="7/16/25, 7:27 AM" Author="Joshua Ellenbrook" Last_modified_by="Joshua Ellenbrook"/>
+  
+	
+  <sysml:Rationale xmi:id="_2024x_2_51501a4_1752664986942_552195_3841_application" base_Comment="_2024x_2_51501a4_1752664986942_552195_3841"/>
+  
+	
+  <sysml:extendedRequirement xmi:id="_2024x_2_51501a4_1752664986831_792815_3660_application" base_Class="_2024x_2_51501a4_1752664986831_792815_3660" Id="27" source="ACME Mission Systems (Fictional Contractor)" Text="The system needs to be platform agnostic and support modular integration of third-party tools and analytic plugins to accelerate innovation and mission tailoring."/>
+  
+	
+  <sysml:Rationale xmi:id="_2024x_2_51501a4_1752664986942_496331_3842_application" base_Comment="_2024x_2_51501a4_1752664986942_496331_3842"/>
+  
+	
+  <sysml:Rationale xmi:id="_2024x_2_51501a4_1752664986943_768860_3843_application" base_Comment="_2024x_2_51501a4_1752664986943_768860_3843"/>
+  
+	
+  <sysml:Rationale xmi:id="_2024x_2_51501a4_1752664986943_20277_3844_application" base_Comment="_2024x_2_51501a4_1752664986943_20277_3844"/>
+  
+	
+  <sysml:Rationale xmi:id="_2024x_2_51501a4_1752664986917_291261_3795_application" base_Comment="_2024x_2_51501a4_1752664986917_291261_3795"/>
+  
+	
+  <MagicDraw_Profile:DiagramInfo xmi:id="_2024x_2_51501a4_1752664986933_411811_3825_application" base_Diagram="_2024x_2_51501a4_1752664986933_411811_3825" Creation_date="7/16/25, 7:23 AM" Modification_date="7/16/25, 7:23 AM" Author="Joshua Ellenbrook" Last_modified_by="Joshua Ellenbrook"/>
+  
+	
+  <sysml:Rationale xmi:id="_2024x_2_51501a4_1752664986918_952055_3796_application" base_Comment="_2024x_2_51501a4_1752664986918_952055_3796"/>
+  
+	
+  <sysml:Rationale xmi:id="_2024x_2_51501a4_1752664986918_461466_3797_application" base_Comment="_2024x_2_51501a4_1752664986918_461466_3797"/>
+  
+	
+  <sysml:Rationale xmi:id="_2024x_2_51501a4_1752664986918_564561_3800_application" base_Comment="_2024x_2_51501a4_1752664986918_564561_3800"/>
+  
+	
+  <sysml:Rationale xmi:id="_2024x_2_51501a4_1752664986918_277521_3798_application" base_Comment="_2024x_2_51501a4_1752664986918_277521_3798"/>
+  
+	
+  <sysml:Rationale xmi:id="_2024x_2_51501a4_1752664986918_341063_3802_application" base_Comment="_2024x_2_51501a4_1752664986918_341063_3802"/>
+  
+	
+  <sysml:Rationale xmi:id="_2024x_2_51501a4_1752664986918_999598_3801_application" base_Comment="_2024x_2_51501a4_1752664986918_999598_3801"/>
+  
+	
+  <sysml:AllocateActivityPartition xmi:id="_2024x_2_51501a4_1752664986921_873823_3815_application" base_ActivityPartition="_2024x_2_51501a4_1752664986921_873823_3815"/>
+  
+	
+  <sysml:Rationale xmi:id="_2024x_2_51501a4_1752664986918_530426_3804_application" base_Comment="_2024x_2_51501a4_1752664986918_530426_3804"/>
+  
+	
+  <sysml:AllocateActivityPartition xmi:id="_2024x_2_51501a4_1752664986987_848560_3982_application" base_ActivityPartition="_2024x_2_51501a4_1752664986987_848560_3982"/>
+  
+	
+  <MagicDraw_Profile:DiagramInfo xmi:id="_2024x_2_51501a4_1752664986894_937514_3778_application" base_Diagram="_2024x_2_51501a4_1752664986894_937514_3778" Creation_date="7/16/25, 7:23 AM" Modification_date="7/16/25, 7:23 AM" Author="Joshua Ellenbrook" Last_modified_by="Joshua Ellenbrook"/>
+  
+	
+  <sysml:Rationale xmi:id="_2024x_2_51501a4_1752664986985_910990_3974_application" base_Comment="_2024x_2_51501a4_1752664986985_910990_3974"/>
+  
+	
+  <sysml:AllocateActivityPartition xmi:id="_2024x_2_51501a4_1752664986976_991631_3950_application" base_ActivityPartition="_2024x_2_51501a4_1752664986976_991631_3950"/>
+  
+	
+  <sysml:AllocateActivityPartition xmi:id="_2024x_2_51501a4_1752664986921_375939_3814_application" base_ActivityPartition="_2024x_2_51501a4_1752664986921_375939_3814"/>
+  
+	
+  <sysml:System_context xmi:id="_2024x_2_51501a4_1752664986829_211954_3658_application" base_Class="_2024x_2_51501a4_1752664986829_211954_3658"/>
+  
+	
+  <MagicDraw_Profile:DiagramInfo xmi:id="_2024x_2_51501a4_1752664986976_100048_3956_application" base_Diagram="_2024x_2_51501a4_1752664986976_100048_3956" Creation_date="7/16/25, 7:23 AM" Modification_date="7/16/25, 7:23 AM" Author="Joshua Ellenbrook" Last_modified_by="Joshua Ellenbrook"/>
+  
+	
+  <sysml:extendedRequirement xmi:id="_2024x_2_51501a4_1752664987012_563797_4098_application" base_Class="_2024x_2_51501a4_1752664987012_563797_4098" Id="22" source="U.S Forest Service" Text="&lt;html&gt;&lt;font style=&quot;font-size:12pt;font-family:Aptos Narrow&quot;&gt;Compatibility with existing emergency response systems.&lt;/font&gt;&lt;/html&gt;"/>
+  
+	
+  <sysml:extendedRequirement xmi:id="_2024x_2_51501a4_1752664986831_461724_3659_application" base_Class="_2024x_2_51501a4_1752664986831_461724_3659" Id="25" source="ACME Mission Systems (Fictional Contractor)" Text="The systems needs to incorporate multiple configurations to maximize customer potential and product market fit, and  allow for functional use within the context of varied use cases."/>
+  
+	
+  <MD_Customization_for_SysML__additional_stereotypes:PartProperty xmi:id="_2024x_2_51501a4_1752664986866_737551_3727_application" base_Property="_2024x_2_51501a4_1752664986866_737551_3727"/>
+  
+	
+  <sysml:Rationale xmi:id="_2024x_2_51501a4_1752664986918_419843_3803_application" base_Comment="_2024x_2_51501a4_1752664986918_419843_3803"/>
+  
+	
+  <sysml:Rationale xmi:id="_2024x_2_51501a4_1752664986959_537551_3896_application" base_Comment="_2024x_2_51501a4_1752664986959_537551_3896"/>
+  
+	
+  <sysml:Rationale xmi:id="_2024x_2_51501a4_1752664986959_753045_3895_application" base_Comment="_2024x_2_51501a4_1752664986959_753045_3895"/>
+  
+	
+  <sysml:Rationale xmi:id="_2024x_2_51501a4_1752664986918_72810_3799_application" base_Comment="_2024x_2_51501a4_1752664986918_72810_3799"/>
+  
+	
+  <sysml:Rationale xmi:id="_2024x_2_51501a4_1752664986985_329580_3973_application" base_Comment="_2024x_2_51501a4_1752664986985_329580_3973"/>
+  
+	
+  <MD_Customization_for_SysML__additional_stereotypes:PartProperty xmi:id="_2024x_2_51501a4_1752664986866_361899_3728_application" base_Property="_2024x_2_51501a4_1752664986866_361899_3728"/>
+  
+	
+  <MD_Customization_for_SysML__additional_stereotypes:PartProperty xmi:id="_2024x_2_51501a4_1752664986867_968729_3729_application" base_Property="_2024x_2_51501a4_1752664986867_968729_3729"/>
+  
+	
+  <sysml:Block xmi:id="_2024x_2_51501a4_1752664986832_74479_3662_application" base_Class="_2024x_2_51501a4_1752664986832_74479_3662"/>
+  
+	
+  <sysml:AllocateActivityPartition xmi:id="_2024x_2_51501a4_1752664986962_307855_3910_application" base_ActivityPartition="_2024x_2_51501a4_1752664986962_307855_3910"/>
+  
+	
+  <sysml:Allocate xmi:id="_2024x_2_51501a4_1752664987010_193043_4085_application" base_Abstraction="_2024x_2_51501a4_1752664987010_193043_4085"/>
+  
+	
+  <sysml:Trace xmi:id="_2024x_2_51501a4_1752664987014_484922_4105_application" base_Abstraction="_2024x_2_51501a4_1752664987014_484922_4105"/>
+  
+	
+  <sysml:Allocate xmi:id="_2024x_2_51501a4_1752664987004_990031_4046_application" base_Abstraction="_2024x_2_51501a4_1752664987004_990031_4046"/>
+  
+	
+  <sysml:extendedRequirement xmi:id="_2024x_2_51501a4_1752664986832_722924_3661_application" base_Class="_2024x_2_51501a4_1752664986832_722924_3661" Id="26" source="ACME Mission Systems (Fictional Contractor)" Text="The system needs to rapidly process inputs and generate actionable outputs in near-real time to support time-sensitive decision-making."/>
+  
+	
+  <sysml:AllocateActivityPartition xmi:id="_2024x_2_51501a4_1752664986962_681979_3909_application" base_ActivityPartition="_2024x_2_51501a4_1752664986962_681979_3909"/>
+  
+	
+  <sysml:Trace xmi:id="_2024x_2_51501a4_1752664986843_480769_3706_application" base_Abstraction="_2024x_2_51501a4_1752664986843_480769_3706"/>
+  
+	
+  <sysml:extendedRequirement xmi:id="_2024x_2_51501a4_1752664987011_759812_4094_application" base_Class="_2024x_2_51501a4_1752664987011_759812_4094" Id="21" source="U.S Forest Service" Text="&lt;html&gt;&lt;font style=&quot;font-size:12pt;font-family:Aptos Narrow&quot;&gt;Accurate and timely identification of fires.&lt;/font&gt;&lt;/html&gt;"/>
+  
+	
+  <sysml:Block xmi:id="_2024x_2_51501a4_1752664986834_457226_3666_application" base_Class="_2024x_2_51501a4_1752664986834_457226_3666"/>
+  
+	
+  <sysml:Allocate xmi:id="_2024x_2_51501a4_1752664987010_964134_4084_application" base_Abstraction="_2024x_2_51501a4_1752664987010_964134_4084"/>
+  
+	
+  <sysml:Allocate xmi:id="_2024x_2_51501a4_1752664986994_286988_3996_application" base_Abstraction="_2024x_2_51501a4_1752664986994_286988_3996"/>
+  
+	
+  <sysml:Allocate xmi:id="_2024x_2_51501a4_1752664986994_636581_4000_application" base_Abstraction="_2024x_2_51501a4_1752664986994_636581_4000"/>
+  
+	
+  <sysml:Allocate xmi:id="_2024x_2_51501a4_1752664987004_653656_4045_application" base_Abstraction="_2024x_2_51501a4_1752664987004_653656_4045"/>
+  
+	
+  <sysml:Allocate xmi:id="_2024x_2_51501a4_1752664986994_151378_3997_application" base_Abstraction="_2024x_2_51501a4_1752664986994_151378_3997"/>
+  
+	
+  <MagicDraw_Profile:DiagramInfo xmi:id="_2024x_2_51501a4_1752664986853_66811_3707_application" base_Diagram="_2024x_2_51501a4_1752664986853_66811_3707" Creation_date="7/16/25, 7:23 AM" Modification_date="7/16/25, 7:23 AM" Author="Joshua Ellenbrook" Last_modified_by="Joshua Ellenbrook"/>
+  
+	
+  <sysml:Allocate xmi:id="_2024x_2_51501a4_1752664987007_37098_4070_application" base_Abstraction="_2024x_2_51501a4_1752664987007_37098_4070"/>
+  
+	
+  <MagicDraw_Profile:DiagramInfo xmi:id="_2024x_2_51501a4_1752664986950_498863_3874_application" base_Diagram="_2024x_2_51501a4_1752664986950_498863_3874" Creation_date="7/16/25, 7:23 AM" Modification_date="7/16/25, 7:23 AM" Author="Joshua Ellenbrook" Last_modified_by="Joshua Ellenbrook"/>
+  
+	
+  <sysml:Allocate xmi:id="_2024x_2_51501a4_1752664987007_98288_4069_application" base_Abstraction="_2024x_2_51501a4_1752664987007_98288_4069"/>
+  
+	
+  <sysml:Allocate xmi:id="_2024x_2_51501a4_1752664987010_999959_4083_application" base_Abstraction="_2024x_2_51501a4_1752664987010_999959_4083"/>
+  
+	
+  <sysml:Trace xmi:id="_2024x_2_51501a4_1752664987014_427572_4104_application" base_Abstraction="_2024x_2_51501a4_1752664987014_427572_4104"/>
+  
+	
+  <sysml:Allocate xmi:id="_2024x_2_51501a4_1752664987004_378530_4047_application" base_Abstraction="_2024x_2_51501a4_1752664987004_378530_4047"/>
+  
+	
+  <sysml:Trace xmi:id="_2024x_2_51501a4_1752664986843_924279_3702_application" base_Abstraction="_2024x_2_51501a4_1752664986843_924279_3702"/>
+  
+	
+  <sysml:Trace xmi:id="_2024x_2_51501a4_1752664986843_860672_3704_application" base_Abstraction="_2024x_2_51501a4_1752664986843_860672_3704"/>
+  
+	
+  <sysml:Allocate xmi:id="_2024x_2_51501a4_1752664986994_725189_3998_application" base_Abstraction="_2024x_2_51501a4_1752664986994_725189_3998"/>
+  
+	
+  <sysml:Allocate xmi:id="_2024x_2_51501a4_1752664986994_713449_3999_application" base_Abstraction="_2024x_2_51501a4_1752664986994_713449_3999"/>
+  
+	
+  <sysml:Allocate xmi:id="_2024x_2_51501a4_1752664987007_413109_4072_application" base_Abstraction="_2024x_2_51501a4_1752664987007_413109_4072"/>
+  
+	
+  <sysml:Block xmi:id="_2024x_2_51501a4_1752665304180_555547_5681_application" base_Class="_2024x_2_51501a4_1752665304180_555547_5681"/>
+  
+	
+  <MD_Customization_for_SysML__additional_stereotypes:PartProperty xmi:id="_2024x_2_51501a4_1752665333812_39263_5708_application" base_Property="_2024x_2_51501a4_1752665333812_39263_5708"/>
+  
+	
+  <MD_Customization_for_SysML__additional_stereotypes:PartProperty xmi:id="_2024x_2_51501a4_1752665333813_195884_5710_application" base_Property="_2024x_2_51501a4_1752665333813_195884_5710"/>
+  
+	
+  <sysml:Block xmi:id="_2024x_2_51501a4_1752664986834_15162_3667_application" base_Class="_2024x_2_51501a4_1752664986834_15162_3667"/>
+  
+	
+  <MD_Customization_for_SysML__additional_stereotypes:PartProperty xmi:id="_2024x_2_51501a4_1752665333813_594569_5709_application" base_Property="_2024x_2_51501a4_1752665333813_594569_5709"/>
+  
+	
+  <sysml:Trace xmi:id="_2024x_2_51501a4_1752664986843_889049_3703_application" base_Abstraction="_2024x_2_51501a4_1752664986843_889049_3703"/>
+  
+	
+  <sysml:extendedRequirement xmi:id="_2024x_2_51501a4_1752664986833_343980_3664_application" base_Class="_2024x_2_51501a4_1752664986833_343980_3664" Id="24" source="Contractor" Text="Simple maintenance requirements to avoid costly long-term support"/>
+  
+	
+  <MagicDraw_Profile:DiagramInfo xmi:id="_2024x_2_51501a4_1752664986965_649038_3926_application" base_Diagram="_2024x_2_51501a4_1752664986965_649038_3926" Creation_date="7/16/25, 7:23 AM" Modification_date="7/16/25, 7:23 AM" Author="Joshua Ellenbrook" Last_modified_by="Joshua Ellenbrook"/>
+  
+	
+  <MagicDraw_Profile:DiagramInfo xmi:id="_2024x_2_51501a4_1752665304178_53096_5680_" base_Diagram="_2024x_2_51501a4_1752665304178_53096_5680" Creation_date="7/16/25, 7:28 AM" Modification_date="7/16/25, 7:31 AM" Author="Joshua Ellenbrook" Last_modified_by="Joshua Ellenbrook"/>
+  
+	
+  <sysml:Trace xmi:id="_2024x_2_51501a4_1752664986843_350661_3705_application" base_Abstraction="_2024x_2_51501a4_1752664986843_350661_3705"/>
+  
+	
+  <sysml:Allocate xmi:id="_2024x_2_51501a4_1752664987007_444681_4071_application" base_Abstraction="_2024x_2_51501a4_1752664987007_444681_4071"/>
+  
+	
+  <MagicDraw_Profile:auxiliaryResource xmi:id="_2024x_2_51501a4_1752664898821_329816_3134_application" base_Element="_2024x_2_51501a4_1752664898821_329816_3134" treatAsAuxiliaryInOwningProject="true"/>
+  
+	
+  <sysml:Allocate xmi:id="_2024x_2_51501a4_1752664987004_262753_4044_application" base_Abstraction="_2024x_2_51501a4_1752664987004_262753_4044"/>
+  
+	
+  <sysml:Allocate xmi:id="_2024x_2_51501a4_1752664987004_162881_4048_application" base_Abstraction="_2024x_2_51501a4_1752664987004_162881_4048"/>
+  
+
+</xmi:XMI>

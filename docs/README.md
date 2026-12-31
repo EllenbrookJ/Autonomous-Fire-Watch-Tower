@@ -11,4 +11,4 @@
 
 - The message types and scenario files printed in the paper are not the same as the ones here. The repo follows the ROS 2 spec.
 - The paper and master document mention an optional YOLO person detector. It is not part of this repo.
-- They also list Cameo model files. Those are not shared here, but the diagrams are in the master document.
+- They also list the original Cameo project file, `Firewatch.mdzip`. This repo has an XML export and the diagrams instead, in [`mbse/`](../mbse).
