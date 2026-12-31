@@ -6,7 +6,6 @@
 
 > *"I believe AI and nature can coexist, and this project, with AI helping to protect nature, is proof of that idea."*
 >
-> Joshua Ellenbrook
 
 **FireTower is an autonomous fire watch tower. It watches a forest on its own and warns people when something looks wrong.** It looks for signs of fire, scores how sure it is, estimates where the problem is, and sends an alert.
 
