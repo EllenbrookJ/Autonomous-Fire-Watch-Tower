@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>firewatch_nodes</name>
+  <version>0.0.1</version>
+  <description>Firewatch prototype nodes (ROS 2, Python)</description>
+  <maintainer email="EllenbrookJ@users.noreply.github.com">Joshua Ellenbrook</maintainer>
+  <license>All rights reserved</license>
+
+  <buildtool_depend>ament_python</buildtool_depend>
+
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>fw_msgs</exec_depend>
+</package>

@@ -1,0 +1,836 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Firewatch Tower + Drone (Single-File WebGL + Sky/Grass)</title>
+  <style>
+    html, body { margin:0; height:100%; overflow:hidden; }
+    canvas { display:block; width:100%; height:100%; }
+    #hud{
+      position:fixed; left:12px; top:12px; z-index:10;
+      font:12px/1.35 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+      color:rgba(0,0,0,0.78);
+      background:rgba(255,255,255,0.70);
+      padding:10px 12px; border-radius:10px;
+      backdrop-filter:blur(6px);
+      user-select:none;
+    }
+    #hud b{ font-weight:650; }
+  </style>
+</head>
+<body>
+  <div id="hud">
+    <b>Firewatch Tower + Drone</b> (single-file, offline)<br/>
+    Left-drag: orbit • Wheel: zoom<br/>
+    Sky blue + grass green + projected shadow blobs
+  </div>
+  <canvas id="c"></canvas>
+
+<script>
+(() => {
+  // ----------------------------- WebGL bootstrap -----------------------------
+  const canvas = document.getElementById("c");
+  const gl = canvas.getContext("webgl", { antialias:true, alpha:false, depth:true }) ||
+             canvas.getContext("experimental-webgl");
+  if (!gl) { alert("WebGL not supported."); return; }
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = Math.floor(canvas.clientWidth * dpr);
+    const h = Math.floor(canvas.clientHeight * dpr);
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width = w; canvas.height = h;
+      gl.viewport(0, 0, w, h);
+    }
+  }
+  window.addEventListener("resize", resize);
+
+  // ----------------------------- Shaders -----------------------------
+  const vsLit = `
+    precision highp float;
+    attribute vec3 aPos;
+    attribute vec3 aNor;
+
+    uniform mat4 uModel;
+    uniform mat4 uView;
+    uniform mat4 uProj;
+    uniform mat3 uNormalMat;
+
+    varying vec3 vNorW;
+    varying vec3 vPosW;
+
+    void main(){
+      vec4 wp = uModel * vec4(aPos, 1.0);
+      vPosW = wp.xyz;
+      vNorW = normalize(uNormalMat * aNor);
+      gl_Position = uProj * uView * wp;
+    }
+  `;
+
+  const fsLit = `
+    precision highp float;
+    varying vec3 vNorW;
+    varying vec3 vPosW;
+
+    uniform vec3 uCamPos;
+    uniform vec3 uLightDir;   // direction from surface toward light
+    uniform vec4 uColor;      // rgba
+    uniform vec3 uFogColor;
+    uniform float uFogNear;
+    uniform float uFogFar;
+
+    void main(){
+      vec3 N = normalize(vNorW);
+      vec3 L = normalize(uLightDir);
+      float diff = max(dot(N, L), 0.0);
+
+      vec3 V = normalize(uCamPos - vPosW);
+      vec3 H = normalize(L + V);
+      float spec = pow(max(dot(N, H), 0.0), 48.0) * 0.28;
+
+      vec3 base = uColor.rgb;
+
+      // Increased ambient term so the tower/drone read well in daylight.
+      vec3 lit = base * (0.40 + 0.78 * diff) + vec3(spec);
+
+      float d = length(uCamPos - vPosW);
+      float fogT = clamp((d - uFogNear) / (uFogFar - uFogNear), 0.0, 1.0);
+      vec3 col = mix(lit, uFogColor, fogT);
+
+      gl_FragColor = vec4(col, uColor.a);
+    }
+  `;
+
+  // Shadow blobs: soft darkening on the ground, projected along light direction
+  const vsShadow = `
+    precision highp float;
+    attribute vec3 aPos;
+
+    uniform mat4 uModel;
+    uniform mat4 uView;
+    uniform mat4 uProj;
+
+    varying vec3 vPosW;
+
+    void main(){
+      vec4 wp = uModel * vec4(aPos, 1.0);
+      vPosW = wp.xyz;
+      gl_Position = uProj * uView * wp;
+    }
+  `;
+
+  const fsShadow = `
+    precision highp float;
+    varying vec3 vPosW;
+
+    uniform vec3 uCamPos;
+    uniform vec3 uFogColor;
+    uniform float uFogNear;
+    uniform float uFogFar;
+
+    uniform vec2 uCenter;     // world XZ center
+    uniform vec2 uRadius;     // world XZ radii
+    uniform float uStrength;  // max alpha strength
+
+    void main(){
+      vec2 d = (vPosW.xz - uCenter) / uRadius;
+      float r2 = dot(d, d);
+
+      // Soft blob alpha (gaussian-ish)
+      float a = exp(-r2 * 2.8) * uStrength;
+      a = clamp(a, 0.0, 0.60);
+
+      // Fog the shadow into the scene distance
+      float dist = length(uCamPos - vPosW);
+      float fogT = clamp((dist - uFogNear) / (uFogFar - uFogNear), 0.0, 1.0);
+
+      vec3 shadowCol = vec3(0.0);
+      vec3 col = mix(shadowCol, uFogColor, fogT);
+
+      gl_FragColor = vec4(col, a);
+    }
+  `;
+
+  function compile(type, src){
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
+      console.error(gl.getShaderInfoLog(s));
+      throw new Error("Shader compile failed");
+    }
+    return s;
+  }
+
+  function link(vsSrc, fsSrc){
+    const p = gl.createProgram();
+    gl.attachShader(p, compile(gl.VERTEX_SHADER, vsSrc));
+    gl.attachShader(p, compile(gl.FRAGMENT_SHADER, fsSrc));
+    gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) {
+      console.error(gl.getProgramInfoLog(p));
+      throw new Error("Program link failed");
+    }
+    return p;
+  }
+
+  const progLitP = link(vsLit, fsLit);
+  const progShadowP = link(vsShadow, fsShadow);
+
+  const litLoc = {
+    aPos: gl.getAttribLocation(progLitP, "aPos"),
+    aNor: gl.getAttribLocation(progLitP, "aNor"),
+    uModel: gl.getUniformLocation(progLitP, "uModel"),
+    uView:  gl.getUniformLocation(progLitP, "uView"),
+    uProj:  gl.getUniformLocation(progLitP, "uProj"),
+    uNormalMat: gl.getUniformLocation(progLitP, "uNormalMat"),
+    uCamPos: gl.getUniformLocation(progLitP, "uCamPos"),
+    uLightDir: gl.getUniformLocation(progLitP, "uLightDir"),
+    uColor: gl.getUniformLocation(progLitP, "uColor"),
+    uFogColor: gl.getUniformLocation(progLitP, "uFogColor"),
+    uFogNear: gl.getUniformLocation(progLitP, "uFogNear"),
+    uFogFar: gl.getUniformLocation(progLitP, "uFogFar"),
+  };
+
+  const shLoc = {
+    aPos: gl.getAttribLocation(progShadowP, "aPos"),
+    uModel: gl.getUniformLocation(progShadowP, "uModel"),
+    uView:  gl.getUniformLocation(progShadowP, "uView"),
+    uProj:  gl.getUniformLocation(progShadowP, "uProj"),
+    uCamPos: gl.getUniformLocation(progShadowP, "uCamPos"),
+    uFogColor: gl.getUniformLocation(progShadowP, "uFogColor"),
+    uFogNear: gl.getUniformLocation(progShadowP, "uFogNear"),
+    uFogFar: gl.getUniformLocation(progShadowP, "uFogFar"),
+    uCenter: gl.getUniformLocation(progShadowP, "uCenter"),
+    uRadius: gl.getUniformLocation(progShadowP, "uRadius"),
+    uStrength: gl.getUniformLocation(progShadowP, "uStrength"),
+  };
+
+  // ----------------------------- Minimal math (column-major) -----------------------------
+  const M = {
+    mul: (a,b) => {
+      const o = new Float32Array(16);
+      for (let c=0;c<4;c++){
+        for (let r=0;r<4;r++){
+          o[c*4+r] =
+            a[0*4+r]*b[c*4+0] +
+            a[1*4+r]*b[c*4+1] +
+            a[2*4+r]*b[c*4+2] +
+            a[3*4+r]*b[c*4+3];
+        }
+      }
+      return o;
+    },
+    t: (x,y,z) => new Float32Array([1,0,0,0,  0,1,0,0,  0,0,1,0,  x,y,z,1]),
+    rx: (a) => { const c=Math.cos(a), s=Math.sin(a);
+      return new Float32Array([1,0,0,0,  0,c,s,0,  0,-s,c,0,  0,0,0,1]);
+    },
+    ry: (a) => { const c=Math.cos(a), s=Math.sin(a);
+      return new Float32Array([c,0,-s,0,  0,1,0,0,  s,0,c,0,  0,0,0,1]);
+    },
+    rz: (a) => { const c=Math.cos(a), s=Math.sin(a);
+      return new Float32Array([c,s,0,0,  -s,c,0,0,  0,0,1,0,  0,0,0,1]);
+    },
+    s: (x,y,z) => new Float32Array([x,0,0,0,  0,y,0,0,  0,0,z,0,  0,0,0,1]),
+    persp: (fovy, aspect, near, far) => {
+      const f = 1/Math.tan(fovy/2), nf = 1/(near-far);
+      return new Float32Array([
+        f/aspect,0,0,0,
+        0,f,0,0,
+        0,0,(far+near)*nf,-1,
+        0,0,(2*far*near)*nf,0
+      ]);
+    },
+    lookAt: (eye, target, up) => {
+      const ex=eye[0], ey=eye[1], ez=eye[2];
+      let zx=ex-target[0], zy=ey-target[1], zz=ez-target[2];
+      const zl = 1/Math.hypot(zx,zy,zz); zx*=zl; zy*=zl; zz*=zl;
+      let xx=up[1]*zz-up[2]*zy, xy=up[2]*zx-up[0]*zz, xz=up[0]*zy-up[1]*zx;
+      const xl = 1/Math.hypot(xx,xy,xz); xx*=xl; xy*=xl; xz*=xl;
+      const yx=zy*xz-zz*xy, yy=zz*xx-zx*xz, yz=zx*xy-zy*xx;
+
+      return new Float32Array([
+        xx,yx,zx,0,
+        xy,yy,zy,0,
+        xz,yz,zz,0,
+        -(xx*ex+xy*ey+xz*ez),
+        -(yx*ex+yy*ey+yz*ez),
+        -(zx*ex+zy*ey+zz*ez),
+        1
+      ]);
+    },
+    inv: (a) => {
+      const o = new Float32Array(16);
+      const b00 = a[0]*a[5]-a[1]*a[4];
+      const b01 = a[0]*a[6]-a[2]*a[4];
+      const b02 = a[0]*a[7]-a[3]*a[4];
+      const b03 = a[1]*a[6]-a[2]*a[5];
+      const b04 = a[1]*a[7]-a[3]*a[5];
+      const b05 = a[2]*a[7]-a[3]*a[6];
+      const b06 = a[8]*a[13]-a[9]*a[12];
+      const b07 = a[8]*a[14]-a[10]*a[12];
+      const b08 = a[8]*a[15]-a[11]*a[12];
+      const b09 = a[9]*a[14]-a[10]*a[13];
+      const b10 = a[9]*a[15]-a[11]*a[13];
+      const b11 = a[10]*a[15]-a[11]*a[14];
+
+      let det = b00*b11 - b01*b10 + b02*b09 + b03*b08 - b04*b07 + b05*b06;
+      if (!det) return new Float32Array([1,0,0,0,  0,1,0,0,  0,0,1,0,  0,0,0,1]);
+      det = 1.0/det;
+
+      o[0]  = ( a[5]*b11 - a[6]*b10 + a[7]*b09)*det;
+      o[1]  = (-a[1]*b11 + a[2]*b10 - a[3]*b09)*det;
+      o[2]  = ( a[13]*b05 - a[14]*b04 + a[15]*b03)*det;
+      o[3]  = (-a[9]*b05 + a[10]*b04 - a[11]*b03)*det;
+      o[4]  = (-a[4]*b11 + a[6]*b08 - a[7]*b07)*det;
+      o[5]  = ( a[0]*b11 - a[2]*b08 + a[3]*b07)*det;
+      o[6]  = (-a[12]*b05 + a[14]*b02 - a[15]*b01)*det;
+      o[7]  = ( a[8]*b05 - a[10]*b02 + a[11]*b01)*det;
+      o[8]  = ( a[4]*b10 - a[5]*b08 + a[7]*b06)*det;
+      o[9]  = (-a[0]*b10 + a[1]*b08 - a[3]*b06)*det;
+      o[10] = ( a[12]*b04 - a[13]*b02 + a[15]*b00)*det;
+      o[11] = (-a[8]*b04 + a[9]*b02 - a[11]*b00)*det;
+      o[12] = (-a[4]*b09 + a[5]*b07 - a[6]*b06)*det;
+      o[13] = ( a[0]*b09 - a[1]*b07 + a[2]*b06)*det;
+      o[14] = (-a[12]*b03 + a[13]*b01 - a[14]*b00)*det;
+      o[15] = ( a[8]*b03 - a[9]*b01 + a[10]*b00)*det;
+      return o;
+    },
+    tr: (m) => new Float32Array([
+      m[0],m[4],m[8],m[12],
+      m[1],m[5],m[9],m[13],
+      m[2],m[6],m[10],m[14],
+      m[3],m[7],m[11],m[15]
+    ]),
+    normalMat3: (model) => {
+      const it = M.tr(M.inv(model)); // inverse-transpose
+      return new Float32Array([
+        it[0], it[1], it[2],
+        it[4], it[5], it[6],
+        it[8], it[9], it[10],
+      ]);
+    },
+    trs: (tx,ty,tz, rx,ry,rz, sx=1,sy=1,sz=1) => {
+      const T = M.t(tx,ty,tz);
+      const R = M.mul(M.mul(M.rz(rz), M.ry(ry)), M.rx(rx));
+      const S = M.s(sx,sy,sz);
+      return M.mul(T, M.mul(R, S));
+    }
+  };
+
+  function normalize3(v){
+    const l = Math.hypot(v[0],v[1],v[2]) || 1;
+    return [v[0]/l, v[1]/l, v[2]/l];
+  }
+
+  // Project a point to ground plane y=0 along sun rays (-L), where L points from surface toward light.
+  function projectToGroundXZ(x,y,z,L){
+    const t = (L[1] !== 0) ? (y / L[1]) : 0;
+    return [x - L[0]*t, z - L[2]*t];
+  }
+
+  // ----------------------------- Geometry builders -----------------------------
+  function createMeshPN(positions, normals, indices) {
+    const vao = gl.createVertexArray ? gl.createVertexArray() : null;
+    if (vao && gl.bindVertexArray) gl.bindVertexArray(vao);
+
+    const vboPos = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, vboPos);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(positions), gl.STATIC_DRAW);
+
+    const vboNor = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, vboNor);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(normals), gl.STATIC_DRAW);
+
+    const ibo = gl.createBuffer();
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ibo);
+    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(indices), gl.STATIC_DRAW);
+
+    if (vao && gl.bindVertexArray) gl.bindVertexArray(null);
+
+    return { vao, vboPos, vboNor, ibo, count: indices.length };
+  }
+
+  function createMeshPosOnly(positions, indices) {
+    const vao = gl.createVertexArray ? gl.createVertexArray() : null;
+    if (vao && gl.bindVertexArray) gl.bindVertexArray(vao);
+
+    const vboPos = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, vboPos);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(positions), gl.STATIC_DRAW);
+
+    const ibo = gl.createBuffer();
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ibo);
+    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(indices), gl.STATIC_DRAW);
+
+    if (vao && gl.bindVertexArray) gl.bindVertexArray(null);
+
+    return { vao, vboPos, ibo, count: indices.length };
+  }
+
+  function box(w,h,d) {
+    const x=w/2,y=h/2,z=d/2;
+    const p = [
+      x,-y,-z,  x, y,-z,  x, y, z,  x,-y, z,
+     -x,-y, z, -x, y, z, -x, y,-z, -x,-y,-z,
+     -x, y,-z, -x, y, z,  x, y, z,  x, y,-z,
+     -x,-y, z, -x,-y,-z,  x,-y,-z,  x,-y, z,
+     -x,-y, z,  x,-y, z,  x, y, z, -x, y, z,
+      x,-y,-z, -x,-y,-z, -x, y,-z,  x, y,-z
+    ];
+    const n = [
+      1,0,0, 1,0,0, 1,0,0, 1,0,0,
+     -1,0,0,-1,0,0,-1,0,0,-1,0,0,
+      0,1,0, 0,1,0, 0,1,0, 0,1,0,
+      0,-1,0,0,-1,0,0,-1,0,0,-1,0,
+      0,0,1, 0,0,1, 0,0,1, 0,0,1,
+      0,0,-1,0,0,-1,0,0,-1,0,0,-1
+    ];
+    const idx = [];
+    for (let f=0; f<6; f++){
+      const o=f*4;
+      idx.push(o,o+1,o+2, o,o+2,o+3);
+    }
+    return createMeshPN(p,n,idx);
+  }
+
+  function cylinder(rt, rb, h, seg=32, caps=true) {
+    const p=[], n=[], idx=[];
+    const y0=-h/2, y1=h/2;
+    for (let i=0;i<=seg;i++){
+      const t=i/seg*2*Math.PI;
+      const ct=Math.cos(t), st=Math.sin(t);
+      const x0=rb*ct, z0=rb*st;
+      const x1=rt*ct, z1=rt*st;
+      p.push(x0,y0,z0,  x1,y1,z1);
+      const nx=ct, nz=st;
+      n.push(nx,0,nz,  nx,0,nz);
+    }
+    for (let i=0;i<seg;i++){
+      const a=i*2, b=a+1, c=a+2, d=a+3;
+      idx.push(a,b,c,  b,d,c);
+    }
+
+    let baseIndex = (seg+1)*2;
+    if (caps) {
+      const centerB = baseIndex;
+      p.push(0,y0,0); n.push(0,-1,0);
+      baseIndex++;
+      for (let i=0;i<=seg;i++){
+        const t=i/seg*2*Math.PI;
+        const ct=Math.cos(t), st=Math.sin(t);
+        p.push(rb*ct,y0,rb*st); n.push(0,-1,0);
+      }
+      for (let i=0;i<seg;i++) idx.push(centerB, centerB+1+i, centerB+1+i+1);
+
+      baseIndex = centerB + (seg+2);
+      const centerT = baseIndex;
+      p.push(0,y1,0); n.push(0,1,0);
+      baseIndex++;
+      for (let i=0;i<=seg;i++){
+        const t=i/seg*2*Math.PI;
+        const ct=Math.cos(t), st=Math.sin(t);
+        p.push(rt*ct,y1,rt*st); n.push(0,1,0);
+      }
+      for (let i=0;i<seg;i++) idx.push(centerT, centerT+1+i+1, centerT+1+i);
+    }
+
+    return createMeshPN(p,n,idx);
+  }
+
+  function plane(w,d) {
+    const x=w/2, z=d/2;
+    const p=[-x,0,-z,  x,0,-z,  x,0, z,  -x,0, z];
+    const n=[0,1,0, 0,1,0, 0,1,0, 0,1,0];
+    const idx=[0,1,2, 0,2,3];
+    return createMeshPN(p,n,idx);
+  }
+
+  // Unit disk in XZ plane (y=0), centered at origin
+  function disk(segments=72){
+    const p = [0,0,0];
+    const idx = [];
+    for (let i=0;i<=segments;i++){
+      const a = (i/segments)*Math.PI*2;
+      p.push(Math.cos(a), 0, Math.sin(a));
+    }
+    for (let i=1;i<=segments;i++){
+      idx.push(0, i, i+1);
+    }
+    return createMeshPosOnly(p, idx);
+  }
+
+  // ----------------------------- Scene assembly -----------------------------
+  const meshes = {
+    ground: plane(160,160),
+    base: cylinder(1.10,1.25,0.35,40,true),
+    mast: cylinder(0.20,0.20,1.6,20,true),
+    whip: cylinder(0.06,0.06,0.8,14,true),
+    roof: cylinder(2.15,2.55,0.75,44,true),
+    motor: cylinder(0.09,0.09,0.11,18,true),
+    rotor: cylinder(0.28,0.28,0.02,26,true),
+    cam: cylinder(0.06,0.06,0.12,16,true),
+    leg: box(0.22,12.0,0.22),
+    foot: box(0.46,0.08,0.46),
+    braceLong: box(4.8,0.10,0.10),
+    braceSideX: box(3.8,0.08,0.08),
+    braceSideZ: box(0.08,0.08,3.8),
+    platform: box(3.6,0.12,3.6),
+    deck: box(4.4,0.16,4.4),
+    cabin: box(3.2,1.6,3.2),
+    sill: box(3.35,0.12,3.35),
+    winFB: box(2.2,0.75,0.06),
+    winLR: box(0.06,0.75,2.2),
+    sensorBox: box(0.55,0.28,0.55),
+    camSphere: box(0.18,0.18,0.18),
+    post: box(0.08,0.9,0.08),
+    barX: box(4.0,0.06,0.06),
+    barZ: box(0.06,0.06,4.0),
+    rung: box(0.28,0.04,0.06),
+    lrail: box(0.06,8.7,0.06),
+    droneBody: box(0.7,0.18,0.7),
+    droneTop: box(0.35,0.12,0.35),
+    droneArm: box(1.65,0.08,0.12),
+    skid: box(0.06,0.06,1.1),
+    skidBar: box(0.55,0.04,0.06),
+    shadowDisk: disk(80)
+  };
+
+  const opaque = [];
+  const transp = [];
+  const shadows = [];
+
+  function addLit(mesh, model, colorRGBA, transparent=false) {
+    (transparent ? transp : opaque).push({ mesh, model, color: colorRGBA });
+  }
+
+  function addShadow(model, centerXZ, radiusXZ, strength=0.45) {
+    shadows.push({ mesh: meshes.shadowDisk, model, centerXZ, radiusXZ, strength });
+  }
+
+  // Colors (RGBA) - updated ground to grass green
+  const C = {
+    ground: [0.18, 0.58, 0.22, 1],   // grass green
+    dark:   [0.145,0.169,0.200,1],
+    steel:  [0.240,0.275,0.322,1],
+    wood:   [0.540,0.420,0.275,1],
+    cabin:  [0.655,0.545,0.415,1],
+    glass:  [0.65,0.83,0.98,0.55],
+    drone:  [0.12,0.14,0.17,1],
+    rotor:  [0.06,0.07,0.09,1],
+  };
+
+  // Fog/sky - updated to sky blue, and extended for daylight
+  const fog = { color: new Float32Array([0.58, 0.84, 0.98]), near: 45.0, far: 180.0 };
+
+  // Sun direction (from surface toward light). Also used for shadow projection.
+  const lightDir = normalize3([0.70, 0.90, 0.55]);
+
+  // Ground
+  addLit(meshes.ground, M.trs(0,0,0, 0,0,0), C.ground);
+
+  // Tower dimensions
+  const towerHeight = 12.0;
+  const deckY = 9.2;
+  const legSpan = 3.2;
+  const legX = legSpan/2;
+  const legZ = legSpan/2;
+
+  // Base cylinder
+  addLit(meshes.base, M.trs(0, 0.175, 0, 0,0,0), C.dark);
+
+  // Legs + foot plates
+  const legPos = [
+    [ legX, towerHeight/2,  legZ],
+    [ legX, towerHeight/2, -legZ],
+    [-legX, towerHeight/2,  legZ],
+    [-legX, towerHeight/2, -legZ],
+  ];
+  for (const [x,y,z] of legPos) {
+    addLit(meshes.leg, M.trs(x,y,z, 0,0,0), C.steel);
+    addLit(meshes.foot, M.trs(x,0.04,z, 0,0,0), C.dark);
+  }
+
+  // Cross braces (levels)
+  const braceLevels = [2.0, 4.2, 6.4, 8.6];
+  for (const y of braceLevels) {
+    addLit(meshes.braceLong, M.trs(0,y,0, 0, Math.PI/4, 0), C.steel);
+    addLit(meshes.braceLong, M.trs(0,y,0, 0,-Math.PI/4, 0), C.steel);
+
+    addLit(meshes.braceSideX, M.trs(0, y+0.2,  legZ, 0,0,0), C.steel);
+    addLit(meshes.braceSideX, M.trs(0, y+0.2, -legZ, 0,0,0), C.steel);
+    addLit(meshes.braceSideZ, M.trs( legX, y+0.2, 0, 0,0,0), C.steel);
+    addLit(meshes.braceSideZ, M.trs(-legX, y+0.2, 0, 0,0,0), C.steel);
+  }
+
+  // Platforms
+  for (const y of [3.3, 6.2]) addLit(meshes.platform, M.trs(0,y,0, 0,0,0), C.wood);
+
+  // Ladder
+  const ladderX = legX + 0.35;
+  addLit(meshes.lrail, M.trs(ladderX, 1.0+4.35, -0.18, 0,0,0), C.steel);
+  addLit(meshes.lrail, M.trs(ladderX, 1.0+4.35,  0.18, 0,0,0), C.steel);
+  for (let y=0.35; y<8.8; y+=0.38) addLit(meshes.rung, M.trs(ladderX, 1.0+y, 0.0, 0,0,0), C.steel);
+
+  // Deck + railings
+  addLit(meshes.deck, M.trs(0,deckY,0, 0,0,0), C.wood);
+  const railTopY = deckY + 0.65;
+  const half = 2.05;
+  const posts = [
+    [ half, railTopY-0.05,  half], [ half, railTopY-0.05, -half],
+    [-half, railTopY-0.05,  half], [-half, railTopY-0.05, -half],
+  ];
+  for (const [x,y,z] of posts) addLit(meshes.post, M.trs(x,y,z, 0,0,0), C.steel);
+  addLit(meshes.barX, M.trs(0,railTopY, half, 0,0,0), C.steel);
+  addLit(meshes.barX, M.trs(0,railTopY,-half, 0,0,0), C.steel);
+  addLit(meshes.barZ, M.trs( half,railTopY,0, 0,0,0), C.steel);
+  addLit(meshes.barZ, M.trs(-half,railTopY,0, 0,0,0), C.steel);
+
+  // Cabin + sill
+  const cabinY = deckY + 1.25 + 0.8;
+  addLit(meshes.cabin, M.trs(0, cabinY, 0, 0,0,0), C.cabin);
+  addLit(meshes.sill,  M.trs(0, deckY + 1.25 + 0.02, 0, 0,0,0), C.dark);
+
+  // Windows (transparent)
+  addLit(meshes.winFB, M.trs(0, cabinY+0.25,  1.62, 0,0,0), C.glass, true);
+  addLit(meshes.winFB, M.trs(0, cabinY+0.25, -1.62, 0,0,0), C.glass, true);
+  addLit(meshes.winLR, M.trs( 1.62, cabinY+0.25, 0, 0,0,0), C.glass, true);
+  addLit(meshes.winLR, M.trs(-1.62, cabinY+0.25, 0, 0,0,0), C.glass, true);
+
+  // Roof + mast
+  addLit(meshes.roof, M.trs(0, deckY + 3.1, 0, 0,0,0), C.dark);
+  addLit(meshes.mast, M.trs(0, deckY + 4.2, 0, 0,0,0), C.steel);
+  addLit(meshes.whip, M.trs(0.25, deckY + 4.5, 0.1, 0,0,0), C.steel);
+
+  // Sensor box + camera bump (transparent)
+  addLit(meshes.sensorBox, M.trs(-0.65, deckY + 3.9, 0.55, 0,0,0), C.steel);
+  addLit(meshes.camSphere, M.trs(-0.65, deckY + 3.85, 0.88, 0,0,0), [0.65,0.83,0.98,0.55], true);
+
+  // Drone (static hover)
+  const droneY = deckY + 6.0;
+  addLit(meshes.droneBody, M.trs(0,droneY,0, 0,0,0), C.drone);
+  addLit(meshes.droneTop,  M.trs(0,droneY+0.12,0, 0,0,0), C.steel);
+  addLit(meshes.droneArm,  M.trs(0,droneY+0.05,0, 0, Math.PI/4, 0), C.steel);
+  addLit(meshes.droneArm,  M.trs(0,droneY+0.05,0, 0,-Math.PI/4, 0), C.steel);
+
+  const motors = [
+    [ 0.58, droneY+0.12,  0.58],
+    [ 0.58, droneY+0.12, -0.58],
+    [-0.58, droneY+0.12,  0.58],
+    [-0.58, droneY+0.12, -0.58],
+  ];
+  for (const [x,y,z] of motors){
+    addLit(meshes.motor, M.trs(x,y,z, 0,0,0), C.steel);
+    addLit(meshes.rotor, M.trs(x,y+0.08,z, 0,0,0), C.rotor);
+  }
+
+  addLit(meshes.camSphere, M.trs(0,droneY-0.12,0.22, 0,0,0), C.dark);
+  addLit(meshes.cam,       M.trs(0,droneY-0.18,0.32, Math.PI/2,0,0), [0.65,0.83,0.98,0.55], true);
+
+  addLit(meshes.skid,    M.trs( 0.22, droneY-0.18, 0, 0,0,0), C.dark);
+  addLit(meshes.skid,    M.trs(-0.22, droneY-0.18, 0, 0,0,0), C.dark);
+  addLit(meshes.skidBar, M.trs(0, droneY-0.20,  0.45, 0,0,0), C.dark);
+  addLit(meshes.skidBar, M.trs(0, droneY-0.20, -0.45, 0,0,0), C.dark);
+
+  // Rocks (visual depth)
+  const rand = (a,b)=>a+Math.random()*(b-a);
+  for (let i=0;i<22;i++){
+    const ang = rand(0, Math.PI*2);
+    const r = rand(5.5, 15.0);
+    const x = Math.cos(ang)*r;
+    const z = Math.sin(ang)*r;
+    const s = rand(0.5, 1.2);
+    const rock = box(0.35*s, 0.18*s, 0.28*s);
+    opaque.push({ mesh: rock, model: M.trs(x, 0.08, z, 0, rand(0,Math.PI), 0), color: [0.12,0.13,0.15,1] });
+  }
+
+  // ----------------------------- Shadow blobs (projected along sun direction) -----------------------------
+  // Tower shadow: approximate (project a point partway up tower)
+  const [towerShadowX, towerShadowZ] = projectToGroundXZ(0, deckY + 2.0, 0, lightDir);
+  const towerShadowRadius = [7.2, 6.0];
+  addShadow(
+    M.trs(towerShadowX, 0.02, towerShadowZ, 0,0,0, towerShadowRadius[0], 1, towerShadowRadius[1]),
+    [towerShadowX, towerShadowZ],
+    towerShadowRadius,
+    0.36
+  );
+
+  // Tower “contact” shadow (tight, darker)
+  const [contactX, contactZ] = projectToGroundXZ(0, 1.2, 0, lightDir);
+  const contactRadius = [2.4, 2.1];
+  addShadow(
+    M.trs(contactX, 0.021, contactZ, 0,0,0, contactRadius[0], 1, contactRadius[1]),
+    [contactX, contactZ],
+    contactRadius,
+    0.48
+  );
+
+  // Drone shadow: smaller, offset further due to height
+  const [droneShadowX, droneShadowZ] = projectToGroundXZ(0, droneY, 0, lightDir);
+  const droneRadius = [2.6, 2.2];
+  addShadow(
+    M.trs(droneShadowX, 0.023, droneShadowZ, 0,0,0, droneRadius[0], 1, droneRadius[1]),
+    [droneShadowX, droneShadowZ],
+    droneRadius,
+    0.32
+  );
+
+  // ----------------------------- Camera orbit controls -----------------------------
+  const state = {
+    yaw: 0.9,
+    pitch: 0.45,
+    radius: 28.0,
+    target: [0, 6.5, 0],
+    dragging: false,
+    lastX: 0,
+    lastY: 0
+  };
+
+  canvas.addEventListener("mousedown", (e) => {
+    if (e.button !== 0) return;
+    state.dragging = true;
+    state.lastX = e.clientX;
+    state.lastY = e.clientY;
+  });
+  window.addEventListener("mouseup", () => state.dragging = false);
+  window.addEventListener("mousemove", (e) => {
+    if (!state.dragging) return;
+    const dx = e.clientX - state.lastX;
+    const dy = e.clientY - state.lastY;
+    state.lastX = e.clientX;
+    state.lastY = e.clientY;
+    state.yaw += dx * 0.006;
+    state.pitch += dy * 0.006;
+    state.pitch = Math.max(-1.2, Math.min(1.2, state.pitch));
+  });
+  canvas.addEventListener("wheel", (e) => {
+    e.preventDefault();
+    const k = Math.exp(e.deltaY * 0.0012);
+    state.radius = Math.max(6.0, Math.min(80.0, state.radius * k));
+  }, { passive:false });
+
+  // ----------------------------- Bind + draw helpers -----------------------------
+  function bindMeshLit(m) {
+    if (m.vao && gl.bindVertexArray) {
+      gl.bindVertexArray(m.vao);
+    } else {
+      gl.bindBuffer(gl.ARRAY_BUFFER, m.vboPos);
+      gl.enableVertexAttribArray(litLoc.aPos);
+      gl.vertexAttribPointer(litLoc.aPos, 3, gl.FLOAT, false, 0, 0);
+
+      gl.bindBuffer(gl.ARRAY_BUFFER, m.vboNor);
+      gl.enableVertexAttribArray(litLoc.aNor);
+      gl.vertexAttribPointer(litLoc.aNor, 3, gl.FLOAT, false, 0, 0);
+
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, m.ibo);
+    }
+  }
+
+  function bindMeshShadow(m) {
+    if (m.vao && gl.bindVertexArray) {
+      gl.bindVertexArray(m.vao);
+    } else {
+      gl.bindBuffer(gl.ARRAY_BUFFER, m.vboPos);
+      gl.enableVertexAttribArray(shLoc.aPos);
+      gl.vertexAttribPointer(shLoc.aPos, 3, gl.FLOAT, false, 0, 0);
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, m.ibo);
+    }
+  }
+
+  function drawLit(list, view, proj, camPos) {
+    gl.useProgram(progLitP);
+    gl.uniformMatrix4fv(litLoc.uView, false, view);
+    gl.uniformMatrix4fv(litLoc.uProj, false, proj);
+    gl.uniform3fv(litLoc.uCamPos, camPos);
+    gl.uniform3fv(litLoc.uLightDir, new Float32Array(lightDir));
+    gl.uniform3fv(litLoc.uFogColor, fog.color);
+    gl.uniform1f(litLoc.uFogNear, fog.near);
+    gl.uniform1f(litLoc.uFogFar, fog.far);
+
+    for (const o of list) {
+      gl.uniformMatrix4fv(litLoc.uModel, false, o.model);
+      gl.uniformMatrix3fv(litLoc.uNormalMat, false, M.normalMat3(o.model));
+      gl.uniform4fv(litLoc.uColor, new Float32Array(o.color));
+      bindMeshLit(o.mesh);
+      gl.drawElements(gl.TRIANGLES, o.mesh.count, gl.UNSIGNED_SHORT, 0);
+    }
+    if (gl.bindVertexArray) gl.bindVertexArray(null);
+  }
+
+  function drawShadows(view, proj, camPos) {
+    gl.useProgram(progShadowP);
+    gl.uniformMatrix4fv(shLoc.uView, false, view);
+    gl.uniformMatrix4fv(shLoc.uProj, false, proj);
+    gl.uniform3fv(shLoc.uCamPos, camPos);
+    gl.uniform3fv(shLoc.uFogColor, fog.color);
+    gl.uniform1f(shLoc.uFogNear, fog.near);
+    gl.uniform1f(shLoc.uFogFar, fog.far);
+
+    for (const s of shadows) {
+      gl.uniformMatrix4fv(shLoc.uModel, false, s.model);
+      gl.uniform2fv(shLoc.uCenter, new Float32Array(s.centerXZ));
+      gl.uniform2fv(shLoc.uRadius, new Float32Array(s.radiusXZ));
+      gl.uniform1f(shLoc.uStrength, s.strength);
+
+      bindMeshShadow(s.mesh);
+      gl.drawElements(gl.TRIANGLES, s.mesh.count, gl.UNSIGNED_SHORT, 0);
+    }
+    if (gl.bindVertexArray) gl.bindVertexArray(null);
+  }
+
+  // ----------------------------- Render loop -----------------------------
+  gl.enable(gl.DEPTH_TEST);
+  gl.enable(gl.CULL_FACE);
+  gl.cullFace(gl.BACK);
+
+  function frame() {
+    resize();
+
+    // Camera orbit
+    const cy = Math.cos(state.pitch), sy = Math.sin(state.pitch);
+    const cx = Math.cos(state.yaw),   sx = Math.sin(state.yaw);
+    const tx = state.target[0], ty = state.target[1], tz = state.target[2];
+    const camPos = new Float32Array([
+      tx + state.radius * cy * sx,
+      ty + state.radius * sy,
+      tz + state.radius * cy * cx
+    ]);
+
+    const view = M.lookAt([camPos[0],camPos[1],camPos[2]], state.target, [0,1,0]);
+    const aspect = canvas.width / canvas.height;
+    const proj = M.persp(55*Math.PI/180, aspect, 0.1, 200);
+
+    // Sky background from fog color
+    gl.clearColor(fog.color[0], fog.color[1], fog.color[2], 1);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+
+    // Opaque pass
+    gl.depthMask(true);
+    gl.disable(gl.BLEND);
+    drawLit(opaque, view, proj, camPos);
+
+    // Shadow pass: blended, depth-tested, no depth writes, no culling
+    gl.depthMask(false);
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+    gl.disable(gl.CULL_FACE);
+    drawShadows(view, proj, camPos);
+    gl.enable(gl.CULL_FACE);
+    gl.depthMask(true);
+
+    // Transparent pass
+    gl.depthMask(false);
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+    drawLit(transp, view, proj, camPos);
+    gl.depthMask(true);
+
+    requestAnimationFrame(frame);
+  }
+
+  frame();
+})();
+</script>
+</body>
+</html>

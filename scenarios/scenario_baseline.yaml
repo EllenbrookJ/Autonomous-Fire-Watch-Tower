@@ -1,0 +1,29 @@
+run:
+  scenario_id: baseline
+  seed: 1
+  duration_s: 180
+
+detect:
+  conf_threshold: 0.8
+  sensor_rate_hz: 10
+
+monitor:
+  ack_timeout_ms: 500
+  max_retries: 3
+
+net:
+  profile_default:
+    loss_pct: 0.0
+    delay_ms: 0
+    jitter_ms: 0
+
+  links:
+    dispatch:
+      topics: ["/fw/alert/pushIncident", "/fw/alert/incidentAck"]
+      use_profile: profile_default
+    gateway:
+      topics: ["/fw/alert/createAlert", "/fw/alert/alertAck", "/fw/alert/pushSMS", "/fw/alert/pushApp"]
+      use_profile: profile_default
+    erc:
+      topics: ["/fw/alert/notifyERC", "/fw/alert/ercAck", "/fw/erc/updates", "/fw/erc/evacuationOrdered", "/fw/erc/allClearIssued"]
+      use_profile: profile_default

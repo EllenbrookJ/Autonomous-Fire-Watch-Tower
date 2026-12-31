@@ -1,0 +1,29 @@
+run:
+  scenario_id: jitter_100ms
+  seed: 3
+  duration_s: 180
+
+detect:
+  conf_threshold: 0.8
+  sensor_rate_hz: 10
+
+monitor:
+  ack_timeout_ms: 800
+  max_retries: 4
+
+net:
+  profile_high_jitter:
+    loss_pct: 0.0
+    delay_ms: 40
+    jitter_ms: 100
+
+  links:
+    dispatch:
+      topics: ["/fw/alert/pushIncident", "/fw/alert/incidentAck"]
+      use_profile: profile_high_jitter
+    gateway:
+      topics: ["/fw/alert/createAlert", "/fw/alert/alertAck"]
+      use_profile: profile_high_jitter
+    erc:
+      topics: ["/fw/alert/notifyERC", "/fw/alert/ercAck"]
+      use_profile: profile_high_jitter

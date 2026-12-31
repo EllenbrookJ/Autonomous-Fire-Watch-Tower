@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FireTower — Technical Blueprints</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg:         #061020;
+  --panel:      #07121e;
+  --grid:       rgba(80,150,255,0.06);
+  --line:       #6aacdc;
+  --line-hi:    #b0d8ff;
+  --line-dim:   rgba(90,150,210,0.45);
+  --dash:       rgba(100,180,255,0.5);
+  --text:       #7ab8e0;
+  --text-hi:    #b8dcff;
+  --accent:     #30d8f8;
+  --orange:     #f07020;
+  --border:     rgba(80,150,220,0.25);
+  --titleblock: #040d18;
+}
+
+body {
+  background: var(--bg);
+  font-family: 'Courier New', Courier, monospace;
+  color: var(--text);
+  min-width: 1100px;
+}
+
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none; z-index: 0;
+}
+
+.page {
+  position: relative; z-index: 1;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px 24px 48px;
+}
+
+/* ── Title Block ── */
+.title-block {
+  border: 1px solid var(--border);
+  border-bottom: none;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  margin-bottom: 0;
+}
+.title-main {
+  padding: 18px 24px;
+  border-right: 1px solid var(--border);
+}
+.title-project {
+  font-size: 9px; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--text); margin-bottom: 6px;
+}
+.title-name {
+  font-size: 26px; font-weight: 700; letter-spacing: 0.12em;
+  color: var(--accent); line-height: 1;
+}
+.title-sub {
+  font-size: 11px; letter-spacing: 0.16em; color: var(--text);
+  margin-top: 5px; text-transform: uppercase;
+}
+.title-meta {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 0; min-width: 320px;
+}
+.meta-cell {
+  padding: 8px 16px; border-bottom: 1px solid var(--border);
+  border-left: 1px solid var(--border);
+}
+.meta-cell:nth-child(odd) { border-left: none; }
+.meta-label { font-size: 8px; letter-spacing: 0.18em; color: var(--line-dim); text-transform: uppercase; }
+.meta-val { font-size: 11px; color: var(--text-hi); margin-top: 2px; letter-spacing: 0.06em; }
+
+/* ── Drawing Sheets ── */
+.sheet {
+  border: 1px solid var(--border);
+  background: var(--panel);
+  margin-bottom: 0;
+  border-top: none;
+}
+.sheet + .sheet { border-top: 1px solid var(--border); }
+.sheet-label {
+  border-bottom: 1px solid var(--border);
+  padding: 7px 20px;
+  font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--line); display: flex; gap: 32px; align-items: center;
+}
+.sheet-label span { color: var(--line-dim); }
+.sheet-body {
+  display: grid;
+  padding: 0;
+}
+.sheet-body.cols2 { grid-template-columns: 1fr 1fr; }
+.sheet-body.cols3 { grid-template-columns: 2fr 1.2fr 1fr; }
+
+.drawing-panel {
+  padding: 28px 24px 20px;
+  border-right: 1px solid var(--border);
+  display: flex; flex-direction: column; align-items: center;
+}
+.drawing-panel:last-child { border-right: none; }
+.panel-title {
+  font-size: 9px; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--line-dim); margin-bottom: 18px; align-self: flex-start;
+}
+.panel-title em {
+  font-style: normal; font-size: 8px; color: rgba(100,160,200,0.4); margin-left: 12px;
+}
+
+svg { display: block; overflow: visible; }
+
+/* ── Component Schedule ── */
+.schedule {
+  border: 1px solid var(--border);
+  border-top: none;
+  padding: 20px 24px 24px;
+}
+.schedule-title {
+  font-size: 9px; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--line); margin-bottom: 14px;
+  border-bottom: 1px solid var(--border); padding-bottom: 8px;
+}
+.schedule-grid {
+  display: grid;
+  grid-template-columns: 36px 2fr 1fr 1fr 3fr;
+  gap: 0;
+}
+.sched-head, .sched-cell {
+  padding: 6px 10px;
+  font-size: 10px;
+  border-bottom: 1px solid rgba(80,130,180,0.12);
+}
+.sched-head {
+  font-size: 8px; letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--line-dim); border-bottom: 1px solid var(--border);
+}
+.sched-cell { color: var(--text-hi); }
+.sched-cell.dim { color: var(--text); font-size: 9.5px; }
+.sched-cell.note { color: var(--line-dim); font-size: 9px; }
+
+.callout {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 18px; height: 18px; border-radius: 50%;
+  border: 1px solid var(--accent);
+  font-size: 9px; color: var(--accent); flex-shrink: 0;
+}
+
+/* Print button */
+.print-bar {
+  position: fixed; bottom: 24px; right: 24px; z-index: 100;
+  display: flex; gap: 10px;
+}
+.btn {
+  padding: 8px 18px; border: 1px solid var(--border);
+  background: var(--titleblock);
+  color: var(--text); font-family: 'Courier New', monospace;
+  font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+  cursor: pointer; transition: border-color 0.2s, color 0.2s;
+}
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+
+@media print {
+  body { background: #061020 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .print-bar { display: none; }
+  body::before { display: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- Title Block -->
+  <div class="title-block">
+    <div class="title-main">
+      <div class="title-project">Technical Drawing — Autonomous Wildfire Detection System</div>
+      <div class="title-name">FIRETOWER</div>
+      <div class="title-sub">Detection Tower — Structural &amp; Systems Layout</div>
+    </div>
+    <div class="title-meta">
+      <div class="meta-cell"><div class="meta-label">Drawing No.</div><div class="meta-val">FT-STR-001</div></div>
+      <div class="meta-cell"><div class="meta-label">Scale</div><div class="meta-val">1:40</div></div>
+      <div class="meta-cell"><div class="meta-label">Sheet</div><div class="meta-val">1 of 1</div></div>
+      <div class="meta-cell"><div class="meta-label">Rev.</div><div class="meta-val">A</div></div>
+      <div class="meta-cell"><div class="meta-label">Date</div><div class="meta-val">2026-05-08</div></div>
+      <div class="meta-cell"><div class="meta-label">Status</div><div class="meta-val">Concept</div></div>
+    </div>
+  </div>
+
+  <!-- Sheet 1: Elevations -->
+  <div class="sheet">
+    <div class="sheet-label">
+      Sheet 01 — Elevation Views
+      <span>Front &amp; Side Elevations · Scale 1:40</span>
+    </div>
+    <div class="sheet-body cols2">
+
+      <!-- FRONT ELEVATION -->
+      <div class="drawing-panel">
+        <div class="panel-title">Front Elevation <em>View from South</em></div>
+        <svg width="420" height="580" viewBox="0 0 420 580">
+          <defs>
+            <!-- Dim arrow markers -->
+            <marker id="dim-s" viewBox="0 0 10 10" refX="0" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+              <path d="M0 1 L8 5 L0 9" fill="none" stroke="#6aacdc" stroke-width="1.5"/>
+            </marker>
+            <marker id="dim-e" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+              <path d="M10 1 L2 5 L10 9" fill="none" stroke="#6aacdc" stroke-width="1.5"/>
+            </marker>
+          </defs>
+
+          <!-- Ground hatch -->
+          <line x1="60" y1="470" x2="360" y2="470" stroke="#6aacdc" stroke-width="1.2"/>
+          <line x1="60" y1="471" x2="360" y2="471" stroke="#6aacdc" stroke-width="0.5" opacity="0.3"/>
+          <!-- Diagonal hatch below ground -->
+          <g opacity="0.18" stroke="#6aacdc" stroke-width="0.7">
+            <line x1="60" y1="470" x2="60" y2="490"/>
+            <line x1="80" y1="470" x2="60" y2="490"/>
+            <line x1="100" y1="470" x2="80" y2="490"/>
+            <line x1="120" y1="470" x2="100" y2="490"/>
+            <line x1="140" y1="470" x2="120" y2="490"/>
+            <line x1="160" y1="470" x2="140" y2="490"/>
+            <line x1="180" y1="470" x2="160" y2="490"/>
+            <line x1="200" y1="470" x2="180" y2="490"/>
+            <line x1="220" y1="470" x2="200" y2="490"/>
+            <line x1="240" y1="470" x2="220" y2="490"/>
+            <line x1="260" y1="470" x2="240" y2="490"/>
+            <line x1="280" y1="470" x2="260" y2="490"/>
+            <line x1="300" y1="470" x2="280" y2="490"/>
+            <line x1="320" y1="470" x2="300" y2="490"/>
+            <line x1="340" y1="470" x2="320" y2="490"/>
+            <line x1="360" y1="470" x2="340" y2="490"/>
+            <line x1="360" y1="475" x2="360" y2="490"/>
+          </g>
+
+          <!-- Center line (vertical) -->
+          <line x1="210" y1="50" x2="210" y2="480" stroke="#6aacdc" stroke-width="0.6" stroke-dasharray="8,5" opacity="0.4"/>
+
+          <!-- Concrete base -->
+          <rect x="148" y="458" width="124" height="12" fill="none" stroke="#6aacdc" stroke-width="0.8" opacity="0.6"/>
+          <!-- Base hatch -->
+          <g opacity="0.25" stroke="#6aacdc" stroke-width="0.6">
+            <line x1="148" y1="462" x2="156" y2="458"/>
+            <line x1="160" y1="468" x2="176" y2="458"/>
+            <line x1="176" y1="470" x2="196" y2="458"/>
+            <line x1="196" y1="470" x2="216" y2="458"/>
+            <line x1="216" y1="470" x2="236" y2="458"/>
+            <line x1="236" y1="470" x2="256" y2="458"/>
+            <line x1="256" y1="470" x2="272" y2="458"/>
+            <line x1="264" y1="470" x2="272" y2="462"/>
+          </g>
+
+          <!-- REAR LEGS (dashed) — same x as front at each level but offset slightly -->
+          <!-- Left rear leg -->
+          <polyline points="148,458 159,396 169,334 177,272 183,210 187,156 190,112"
+            fill="none" stroke="#6aacdc" stroke-width="0.9" stroke-dasharray="5,4" opacity="0.4"/>
+          <!-- Right rear leg -->
+          <polyline points="272,458 261,396 251,334 243,272 237,210 233,156 230,112"
+            fill="none" stroke="#6aacdc" stroke-width="0.9" stroke-dasharray="5,4" opacity="0.4"/>
+
+          <!-- FRONT LEGS -->
+          <polyline points="143,458 154,396 164,334 172,272 178,210 182,156 186,112"
+            fill="none" stroke="#b0d8ff" stroke-width="1.5"/>
+          <polyline points="277,458 266,396 256,334 248,272 242,210 238,156 234,112"
+            fill="none" stroke="#b0d8ff" stroke-width="1.5"/>
+
+          <!-- Horizontal members at each level -->
+          <g stroke="#6aacdc" stroke-width="1.0">
+            <line x1="143" y1="458" x2="277" y2="458"/>
+            <line x1="154" y1="396" x2="266" y2="396"/>
+            <line x1="164" y1="334" x2="256" y2="334"/>
+            <line x1="172" y1="272" x2="248" y2="272"/>
+            <line x1="178" y1="210" x2="242" y2="210"/>
+            <line x1="182" y1="156" x2="238" y2="156"/>
+            <line x1="186" y1="112" x2="234" y2="112"/>
+          </g>
+
+          <!-- X-bracing each panel (front face) -->
+          <g stroke="#6aacdc" stroke-width="0.75" opacity="0.7">
+            <line x1="143" y1="458" x2="266" y2="396"/>
+            <line x1="277" y1="458" x2="154" y2="396"/>
+            <line x1="154" y1="396" x2="256" y2="334"/>
+            <line x1="266" y1="396" x2="164" y2="334"/>
+            <line x1="164" y1="334" x2="248" y2="272"/>
+            <line x1="256" y1="334" x2="172" y2="272"/>
+            <line x1="172" y1="272" x2="242" y2="210"/>
+            <line x1="248" y1="272" x2="178" y2="210"/>
+            <line x1="178" y1="210" x2="238" y2="156"/>
+            <line x1="242" y1="210" x2="182" y2="156"/>
+            <line x1="182" y1="156" x2="234" y2="112"/>
+            <line x1="238" y1="156" x2="186" y2="112"/>
+          </g>
+
+          <!-- Platform disc -->
+          <rect x="178" y="106" width="64" height="8" rx="2" fill="#07121e" stroke="#b0d8ff" stroke-width="1.2"/>
+          <ellipse cx="210" cy="106" rx="32" ry="5" fill="#07121e" stroke="#b0d8ff" stroke-width="1.0"/>
+
+          <!-- Sensor pod -->
+          <rect x="194" y="84" width="32" height="22" rx="1.5" fill="#07121e" stroke="#b0d8ff" stroke-width="1.2"/>
+          <!-- Thermal lens -->
+          <circle cx="210" cy="95" r="5" fill="#07121e" stroke="#f07020" stroke-width="1.3"/>
+          <circle cx="210" cy="95" r="2.5" fill="#f07020" opacity="0.5"/>
+          <!-- Side camera bump -->
+          <rect x="226" y="89" width="8" height="8" rx="1" fill="#07121e" stroke="#6aacdc" stroke-width="0.9"/>
+
+          <!-- Antenna -->
+          <line x1="210" y1="84" x2="210" y2="52" stroke="#b0d8ff" stroke-width="1.0"/>
+          <line x1="206" y1="52" x2="214" y2="52" stroke="#b0d8ff" stroke-width="1.0"/>
+          <!-- Blink light -->
+          <circle cx="210" cy="50" r="3" fill="none" stroke="#f07020" stroke-width="1.2"/>
+          <circle cx="210" cy="50" r="1.2" fill="#f07020"/>
+
+          <!-- DRONE ARM + PAD (at y=210 level, to the right) -->
+          <line x1="242" y1="205" x2="315" y2="205" stroke="#b0d8ff" stroke-width="1.0"/>
+          <line x1="242" y1="215" x2="315" y2="215" stroke="#b0d8ff" stroke-width="1.0"/>
+          <!-- Pad disc from front = rectangle -->
+          <rect x="315" y="196" width="6" height="28" fill="#07121e" stroke="#30d8f8" stroke-width="1.1"/>
+          <line x1="315" y1="210" x2="344" y2="210" stroke="#30d8f8" stroke-width="0.8" stroke-dasharray="3,2"/>
+          <ellipse cx="330" cy="210" rx="15" ry="5" fill="none" stroke="#30d8f8" stroke-width="1.0"/>
+
+          <!-- SOLAR PANELS (at y=334 level) -->
+          <!-- Left panel -->
+          <rect x="88" y="326" width="56" height="16" rx="1" fill="#061525" stroke="#6aacdc" stroke-width="1.0"/>
+          <g stroke="#6aacdc" stroke-width="0.5" opacity="0.5">
+            <line x1="102" y1="326" x2="102" y2="342"/>
+            <line x1="116" y1="326" x2="116" y2="342"/>
+            <line x1="130" y1="326" x2="130" y2="342"/>
+            <line x1="88"  y1="334" x2="144" y2="334"/>
+          </g>
+          <!-- Bracket -->
+          <line x1="144" y1="334" x2="164" y2="334" stroke="#6aacdc" stroke-width="0.8"/>
+          <!-- Right panel -->
+          <rect x="276" y="326" width="56" height="16" rx="1" fill="#061525" stroke="#6aacdc" stroke-width="1.0"/>
+          <g stroke="#6aacdc" stroke-width="0.5" opacity="0.5">
+            <line x1="290" y1="326" x2="290" y2="342"/>
+            <line x1="304" y1="326" x2="304" y2="342"/>
+            <line x1="318" y1="326" x2="318" y2="342"/>
+            <line x1="276" y1="334" x2="332" y2="334"/>
+          </g>
+          <line x1="256" y1="334" x2="276" y2="334" stroke="#6aacdc" stroke-width="0.8"/>
+
+          <!-- Comms dish (y=156 level) -->
+          <line x1="182" y1="156" x2="160" y2="156" stroke="#6aacdc" stroke-width="0.8"/>
+          <path d="M152 146 Q142 156 152 166" fill="none" stroke="#6aacdc" stroke-width="1.1"/>
+          <line x1="152" y1="156" x2="162" y2="156" stroke="#6aacdc" stroke-width="0.8"/>
+
+          <!-- ── DIMENSIONS ── -->
+          <!-- Height dimension (right side) -->
+          <line x1="360" y1="112" x2="360" y2="458" stroke="#6aacdc" stroke-width="0.7"
+            marker-start="url(#dim-s)" marker-end="url(#dim-s)"/>
+          <line x1="234" y1="112" x2="368" y2="112" stroke="#6aacdc" stroke-width="0.5" stroke-dasharray="4,3" opacity="0.5"/>
+          <line x1="277" y1="458" x2="368" y2="458" stroke="#6aacdc" stroke-width="0.5" stroke-dasharray="4,3" opacity="0.5"/>
+          <text x="375" y="290" font-size="9" fill="#6aacdc" letter-spacing="0.05em" transform="rotate(90,375,290)">12.0 m — TOWER HEIGHT</text>
+
+          <!-- Base width dimension -->
+          <line x1="143" y1="500" x2="277" y2="500" stroke="#6aacdc" stroke-width="0.7"
+            marker-start="url(#dim-s)" marker-end="url(#dim-s)"/>
+          <line x1="143" y1="458" x2="143" y2="508" stroke="#6aacdc" stroke-width="0.5" stroke-dasharray="4,3" opacity="0.5"/>
+          <line x1="277" y1="458" x2="277" y2="508" stroke="#6aacdc" stroke-width="0.5" stroke-dasharray="4,3" opacity="0.5"/>
+          <text x="210" y="518" font-size="9" fill="#6aacdc" text-anchor="middle" letter-spacing="0.05em">4.4 m — BASE WIDTH</text>
+
+          <!-- Sensor head height -->
+          <line x1="236" y1="84" x2="236" y2="112" stroke="#6aacdc" stroke-width="0.7"
+            marker-start="url(#dim-s)" marker-end="url(#dim-s)"/>
+          <text x="240" y="100" font-size="8" fill="#6aacdc" letter-spacing="0.03em">0.8 m</text>
+
+          <!-- Drone arm width -->
+          <line x1="242" y1="228" x2="330" y2="228" stroke="#6aacdc" stroke-width="0.7"
+            marker-start="url(#dim-s)" marker-end="url(#dim-s)"/>
+          <text x="280" y="240" font-size="8" fill="#6aacdc" text-anchor="middle">3.0 m arm</text>
+
+          <!-- ── CALLOUT BUBBLES ── -->
+          <!-- ① Sensor Pod -->
+          <line x1="226" y1="90" x2="268" y2="75" stroke="#30d8f8" stroke-width="0.7" stroke-dasharray="3,2"/>
+          <circle cx="275" cy="72" r="8" fill="#07121e" stroke="#30d8f8" stroke-width="0.9"/>
+          <text x="275" y="76" font-size="8.5" fill="#30d8f8" text-anchor="middle">1</text>
+
+          <!-- ② Drone Dock -->
+          <line x1="330" y1="196" x2="348" y2="180" stroke="#30d8f8" stroke-width="0.7" stroke-dasharray="3,2"/>
+          <circle cx="355" cy="174" r="8" fill="#07121e" stroke="#30d8f8" stroke-width="0.9"/>
+          <text x="355" y="178" font-size="8.5" fill="#30d8f8" text-anchor="middle">2</text>
+
+          <!-- ③ Solar Array -->
+          <line x1="116" y1="326" x2="96" y2="310" stroke="#30d8f8" stroke-width="0.7" stroke-dasharray="3,2"/>
+          <circle cx="89" cy="304" r="8" fill="#07121e" stroke="#30d8f8" stroke-width="0.9"/>
+          <text x="89" y="308" font-size="8.5" fill="#30d8f8" text-anchor="middle">3</text>
+
+          <!-- ④ Comms Dish -->
+          <line x1="150" y1="152" x2="118" y2="140" stroke="#30d8f8" stroke-width="0.7" stroke-dasharray="3,2"/>
+          <circle cx="111" cy="136" r="8" fill="#07121e" stroke="#30d8f8" stroke-width="0.9"/>
+          <text x="111" y="140" font-size="8.5" fill="#30d8f8" text-anchor="middle">4</text>
+
+          <!-- "FRONT ELEVATION" label -->
+          <text x="210" y="545" font-size="9" fill="#6aacdc" text-anchor="middle" letter-spacing="0.2em" opacity="0.6">FRONT ELEVATION — 1:40</text>
+        </svg>
+      </div>
+
+      <!-- SIDE ELEVATION -->
+      <div class="drawing-panel">
+        <div class="panel-title">Side Elevation <em>View from East</em></div>
+        <svg width="420" height="580" viewBox="0 0 420 580">
+
+          <!-- Ground line -->
+          <line x1="60" y1="470" x2="360" y2="470" stroke="#6aacdc" stroke-width="1.2"/>
+          <g opacity="0.18" stroke="#6aacdc" stroke-width="0.7">
+            <line x1="60" y1="470" x2="60" y2="490"/><line x1="80" y1="470" x2="60" y2="490"/>
+            <line x1="100" y1="470" x2="80" y2="490"/><line x1="120" y1="470" x2="100" y2="490"/>
+            <line x1="140" y1="470" x2="120" y2="490"/><line x1="160" y1="470" x2="140" y2="490"/>
+            <line x1="180" y1="470" x2="160" y2="490"/><line x1="200" y1="470" x2="180" y2="490"/>
+            <line x1="220" y1="470" x2="200" y2="490"/><line x1="240" y1="470" x2="220" y2="490"/>
+            <line x1="260" y1="470" x2="240" y2="490"/><line x1="280" y1="470" x2="260" y2="490"/>
+            <line x1="300" y1="470" x2="280" y2="490"/><line x1="320" y1="470" x2="300" y2="490"/>
+            <line x1="340" y1="470" x2="320" y2="490"/><line x1="360" y1="470" x2="340" y2="490"/>
+          </g>
+
+          <!-- Center line -->
+          <line x1="210" y1="50" x2="210" y2="480" stroke="#6aacdc" stroke-width="0.6" stroke-dasharray="8,5" opacity="0.4"/>
+
+          <!-- Concrete base -->
+          <rect x="148" y="458" width="124" height="12" fill="none" stroke="#6aacdc" stroke-width="0.8" opacity="0.6"/>
+          <g opacity="0.2" stroke="#6aacdc" stroke-width="0.6">
+            <line x1="150" y1="462" x2="158" y2="458"/><line x1="162" y1="470" x2="178" y2="458"/>
+            <line x1="178" y1="470" x2="198" y2="458"/><line x1="198" y1="470" x2="218" y2="458"/>
+            <line x1="218" y1="470" x2="238" y2="458"/><line x1="238" y1="470" x2="258" y2="458"/>
+            <line x1="258" y1="470" x2="270" y2="460"/>
+          </g>
+
+          <!-- Rear legs dashed (in side view, rear legs = same x offset) -->
+          <polyline points="148,458 159,396 169,334 177,272 183,210 187,156 190,112"
+            fill="none" stroke="#6aacdc" stroke-width="0.9" stroke-dasharray="5,4" opacity="0.4"/>
+          <polyline points="272,458 261,396 251,334 243,272 237,210 233,156 230,112"
+            fill="none" stroke="#6aacdc" stroke-width="0.9" stroke-dasharray="5,4" opacity="0.4"/>
+
+          <!-- Front legs (from side = same silhouette shape) -->
+          <polyline points="143,458 154,396 164,334 172,272 178,210 182,156 186,112"
+            fill="none" stroke="#b0d8ff" stroke-width="1.5"/>
+          <polyline points="277,458 266,396 256,334 248,272 242,210 238,156 234,112"
+            fill="none" stroke="#b0d8ff" stroke-width="1.5"/>
+
+          <!-- Horizontal members -->
+          <g stroke="#6aacdc" stroke-width="1.0">
+            <line x1="143" y1="458" x2="277" y2="458"/>
+            <line x1="154" y1="396" x2="266" y2="396"/>
+            <line x1="164" y1="334" x2="256" y2="334"/>
+            <line x1="172" y1="272" x2="248" y2="272"/>
+            <line x1="178" y1="210" x2="242" y2="210"/>
+            <line x1="182" y1="156" x2="238" y2="156"/>
+            <line x1="186" y1="112" x2="234" y2="112"/>
+          </g>
+
+          <!-- X-bracing -->
+          <g stroke="#6aacdc" stroke-width="0.75" opacity="0.7">
+            <line x1="143" y1="458" x2="266" y2="396"/>
+            <line x1="277" y1="458" x2="154" y2="396"/>
+            <line x1="154" y1="396" x2="256" y2="334"/>
+            <line x1="266" y1="396" x2="164" y2="334"/>
+            <line x1="164" y1="334" x2="248" y2="272"/>
+            <line x1="256" y1="334" x2="172" y2="272"/>
+            <line x1="172" y1="272" x2="242" y2="210"/>
+            <line x1="248" y1="272" x2="178" y2="210"/>
+            <line x1="178" y1="210" x2="238" y2="156"/>
+            <line x1="242" y1="210" x2="182" y2="156"/>
+            <line x1="182" y1="156" x2="234" y2="112"/>
+            <line x1="238" y1="156" x2="186" y2="112"/>
+          </g>
+
+          <!-- Platform -->
+          <rect x="178" y="106" width="64" height="8" rx="2" fill="#07121e" stroke="#b0d8ff" stroke-width="1.2"/>
+          <ellipse cx="210" cy="106" rx="32" ry="5" fill="#07121e" stroke="#b0d8ff" stroke-width="1.0"/>
+
+          <!-- Sensor pod (from side: shows depth) -->
+          <rect x="196" y="84" width="28" height="22" rx="1.5" fill="#07121e" stroke="#b0d8ff" stroke-width="1.2"/>
+          <!-- Side camera visible from this angle -->
+          <rect x="194" y="89" width="22" height="9" rx="1" fill="#07121e" stroke="#6aacdc" stroke-width="0.9"/>
+          <circle cx="210" cy="93" r="2.5" fill="none" stroke="#4080ff" stroke-width="1.1"/>
+
+          <!-- Antenna -->
+          <line x1="210" y1="84" x2="210" y2="52" stroke="#b0d8ff" stroke-width="1.0"/>
+          <line x1="206" y1="52" x2="214" y2="52" stroke="#b0d8ff" stroke-width="1.0"/>
+          <circle cx="210" cy="50" r="3" fill="none" stroke="#f07020" stroke-width="1.2"/>
+          <circle cx="210" cy="50" r="1.2" fill="#f07020"/>
+
+          <!-- Drone arm extends toward viewer (in side view = shown as circle + line coming toward us) -->
+          <!-- In side elevation, drone arm goes along Z axis so it appears pointing toward viewer = dot + hidden line -->
+          <circle cx="250" cy="210" r="8" fill="none" stroke="#6aacdc" stroke-width="0.8" stroke-dasharray="4,3" opacity="0.6"/>
+          <line x1="242" y1="205" x2="258" y2="215" stroke="#6aacdc" stroke-width="0.6" stroke-dasharray="3,2" opacity="0.5"/>
+          <line x1="242" y1="215" x2="258" y2="205" stroke="#6aacdc" stroke-width="0.6" stroke-dasharray="3,2" opacity="0.5"/>
+          <text x="264" y="208" font-size="8" fill="#6aacdc" opacity="0.6">DRONE ARM</text>
+          <text x="264" y="218" font-size="7" fill="#6aacdc" opacity="0.45">extends East 3.0 m</text>
+
+          <!-- Solar panels from side: appear as thin edge lines -->
+          <line x1="143" y1="328" x2="143" y2="344" stroke="#6aacdc" stroke-width="2.0"/>
+          <line x1="277" y1="328" x2="277" y2="344" stroke="#6aacdc" stroke-width="2.0"/>
+          <text x="82" y="337" font-size="8" fill="#6aacdc" text-anchor="middle" transform="rotate(-90,82,337)">SOLAR</text>
+          <line x1="88" y1="328" x2="143" y2="328" stroke="#6aacdc" stroke-width="0.6" stroke-dasharray="3,2" opacity="0.5"/>
+          <line x1="88" y1="344" x2="143" y2="344" stroke="#6aacdc" stroke-width="0.6" stroke-dasharray="3,2" opacity="0.5"/>
+
+          <!-- Comms dish (from side: face-on = circle/arc) -->
+          <line x1="182" y1="156" x2="157" y2="156" stroke="#6aacdc" stroke-width="0.8"/>
+          <ellipse cx="150" cy="156" rx="7" ry="12" fill="none" stroke="#6aacdc" stroke-width="1.1"/>
+          <line x1="157" y1="156" x2="150" y2="156" stroke="#6aacdc" stroke-width="0.7"/>
+
+          <!-- Height dimension -->
+          <line x1="360" y1="112" x2="360" y2="458" stroke="#6aacdc" stroke-width="0.7"
+            marker-start="url(#dim-s)" marker-end="url(#dim-s)"/>
+          <line x1="234" y1="112" x2="368" y2="112" stroke="#6aacdc" stroke-width="0.5" stroke-dasharray="4,3" opacity="0.5"/>
+          <line x1="277" y1="458" x2="368" y2="458" stroke="#6aacdc" stroke-width="0.5" stroke-dasharray="4,3" opacity="0.5"/>
+          <text x="375" y="290" font-size="9" fill="#6aacdc" letter-spacing="0.05em" transform="rotate(90,375,290)">12.0 m — TOWER HEIGHT</text>
+
+          <!-- Base width -->
+          <line x1="143" y1="500" x2="277" y2="500" stroke="#6aacdc" stroke-width="0.7"
+            marker-start="url(#dim-s)" marker-end="url(#dim-s)"/>
+          <line x1="143" y1="458" x2="143" y2="508" stroke="#6aacdc" stroke-width="0.5" stroke-dasharray="4,3" opacity="0.5"/>
+          <line x1="277" y1="458" x2="277" y2="508" stroke="#6aacdc" stroke-width="0.5" stroke-dasharray="4,3" opacity="0.5"/>
+          <text x="210" y="518" font-size="9" fill="#6aacdc" text-anchor="middle" letter-spacing="0.05em">4.4 m — DEPTH</text>
+
+          <text x="210" y="545" font-size="9" fill="#6aacdc" text-anchor="middle" letter-spacing="0.2em" opacity="0.6">SIDE ELEVATION — 1:40</text>
+        </svg>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Sheet 2: Plan View + Sensor Detail -->
+  <div class="sheet">
+    <div class="sheet-label">
+      Sheet 02 — Plan &amp; Detail Views
+      <span>Plan View (Top) · Sensor Head Detail · Detection Radius</span>
+    </div>
+    <div class="sheet-body cols3">
+
+      <!-- PLAN VIEW -->
+      <div class="drawing-panel">
+        <div class="panel-title">Plan View — Top <em>Section at +0.5m</em></div>
+        <svg width="480" height="500" viewBox="0 0 480 500">
+
+          <!-- Grid reference lines -->
+          <line x1="40" y1="220" x2="440" y2="220" stroke="#6aacdc" stroke-width="0.5" stroke-dasharray="6,4" opacity="0.25"/>
+          <line x1="240" y1="40" x2="240" y2="420" stroke="#6aacdc" stroke-width="0.5" stroke-dasharray="6,4" opacity="0.25"/>
+          <!-- N-S and E-W labels -->
+          <text x="240" y="32" font-size="8" fill="#6aacdc" text-anchor="middle" opacity="0.4">N</text>
+          <text x="240" y="432" font-size="8" fill="#6aacdc" text-anchor="middle" opacity="0.4">S</text>
+          <text x="32" y="223" font-size="8" fill="#6aacdc" text-anchor="middle" opacity="0.4">W</text>
+          <text x="448" y="223" font-size="8" fill="#6aacdc" text-anchor="middle" opacity="0.4">E</text>
+
+          <!-- 360° detection radius arc (dashed circle) -->
+          <circle cx="240" cy="220" r="140" fill="none" stroke="#f07020" stroke-width="0.8" stroke-dasharray="6,5" opacity="0.3"/>
+          <text x="240" y="76" font-size="8" fill="#f07020" text-anchor="middle" opacity="0.5">360° DETECTION RADIUS — ~80m</text>
+
+          <!-- Secondary range ring -->
+          <circle cx="240" cy="220" r="100" fill="none" stroke="#6aacdc" stroke-width="0.5" stroke-dasharray="3,4" opacity="0.2"/>
+
+          <!-- Tower footprint — 4 legs as squares (plan view) -->
+          <!-- Base legs at corners of 4.4m square = ±62px at plan scale -->
+          <!-- Left-front: cx=178, cy=158 -->
+          <!-- Right-front: cx=302, cy=158 -->
+          <!-- Right-rear: cx=302, cy=282 -->
+          <!-- Left-rear: cx=178, cy=282 -->
+          <g fill="#07121e" stroke="#b0d8ff" stroke-width="1.2">
+            <rect x="170" y="150" width="16" height="16" rx="1"/>
+            <rect x="294" y="150" width="16" height="16" rx="1"/>
+            <rect x="294" y="274" width="16" height="16" rx="1"/>
+            <rect x="170" y="274" width="16" height="16" rx="1"/>
+          </g>
+
+          <!-- Cross members in plan -->
+          <g stroke="#6aacdc" stroke-width="0.9" opacity="0.7">
+            <line x1="186" y1="158" x2="294" y2="158"/>
+            <line x1="186" y1="282" x2="294" y2="282"/>
+            <line x1="178" y1="166" x2="178" y2="274"/>
+            <line x1="302" y1="166" x2="302" y2="274"/>
+            <!-- diagonal braces visible from top -->
+            <line x1="186" y1="158" x2="302" y2="274" stroke-dasharray="4,3" opacity="0.4"/>
+            <line x1="302" y1="158" x2="186" y2="274" stroke-dasharray="4,3" opacity="0.4"/>
+          </g>
+
+          <!-- Platform circle (top platform disc) -->
+          <circle cx="240" cy="220" r="38" fill="#07121e" stroke="#b0d8ff" stroke-width="1.4"/>
+
+          <!-- Sensor head top-down (box with camera visible) -->
+          <rect x="228" y="208" width="24" height="24" rx="2" fill="#061520" stroke="#b0d8ff" stroke-width="1.0"/>
+          <!-- Thermal camera circle -->
+          <circle cx="240" cy="220" r="6" fill="none" stroke="#f07020" stroke-width="1.3"/>
+          <circle cx="240" cy="220" r="2.5" fill="#f07020" opacity="0.6"/>
+
+          <!-- Drone arm + pad (extends to the East = right) -->
+          <rect x="278" y="213" width="62" height="14" rx="1" fill="#07121e" stroke="#6aacdc" stroke-width="0.9"/>
+          <circle cx="368" cy="220" r="22" fill="#061520" stroke="#30d8f8" stroke-width="1.2"/>
+          <circle cx="368" cy="220" r="16" fill="none" stroke="#30d8f8" stroke-width="0.6" stroke-dasharray="4,3" opacity="0.5"/>
+          <!-- Pad H marking -->
+          <line x1="356" y1="220" x2="380" y2="220" stroke="#30d8f8" stroke-width="1.0" opacity="0.5"/>
+          <line x1="368" y1="208" x2="368" y2="232" stroke="#30d8f8" stroke-width="1.0" opacity="0.5"/>
+
+          <!-- Solar panels (extend North and South in plan) -->
+          <!-- North panel -->
+          <rect x="208" y="88" width="64" height="18" rx="1" fill="#061525" stroke="#6aacdc" stroke-width="1.0"/>
+          <g stroke="#6aacdc" stroke-width="0.5" opacity="0.4">
+            <line x1="224" y1="88" x2="224" y2="106"/><line x1="240" y1="88" x2="240" y2="106"/>
+            <line x1="256" y1="88" x2="256" y2="106"/>
+            <line x1="208" y1="97" x2="272" y2="97"/>
+          </g>
+          <line x1="240" y1="106" x2="240" y2="150" stroke="#6aacdc" stroke-width="0.7"/>
+          <!-- South panel -->
+          <rect x="208" y="334" width="64" height="18" rx="1" fill="#061525" stroke="#6aacdc" stroke-width="1.0"/>
+          <g stroke="#6aacdc" stroke-width="0.5" opacity="0.4">
+            <line x1="224" y1="334" x2="224" y2="352"/><line x1="240" y1="334" x2="240" y2="352"/>
+            <line x1="256" y1="334" x2="256" y2="352"/>
+            <line x1="208" y1="343" x2="272" y2="343"/>
+          </g>
+          <line x1="240" y1="290" x2="240" y2="334" stroke="#6aacdc" stroke-width="0.7"/>
+
+          <!-- Comms dish (West side) -->
+          <ellipse cx="140" cy="200" rx="18" ry="12" fill="none" stroke="#6aacdc" stroke-width="1.1"/>
+          <line x1="158" y1="200" x2="178" y2="200" stroke="#6aacdc" stroke-width="0.8"/>
+
+          <!-- Dimension: base width -->
+          <line x1="170" y1="138" x2="310" y2="138" stroke="#6aacdc" stroke-width="0.7"
+            marker-start="url(#dim-s)" marker-end="url(#dim-s)"/>
+          <text x="240" y="132" font-size="8.5" fill="#6aacdc" text-anchor="middle">4.4 m</text>
+
+          <!-- Dimension: base depth -->
+          <line x1="330" y1="158" x2="330" y2="282" stroke="#6aacdc" stroke-width="0.7"
+            marker-start="url(#dim-s)" marker-end="url(#dim-s)"/>
+          <text x="346" y="225" font-size="8.5" fill="#6aacdc" text-anchor="middle" transform="rotate(90,346,225)">4.4 m</text>
+
+          <!-- Drone arm dim -->
+          <line x1="302" y1="242" x2="390" y2="242" stroke="#6aacdc" stroke-width="0.7"
+            marker-start="url(#dim-s)" marker-end="url(#dim-s)"/>
+          <text x="346" y="254" font-size="8" fill="#6aacdc" text-anchor="middle">3.0 m</text>
+
+          <!-- Platform radius dim -->
+          <line x1="240" y1="220" x2="278" y2="220" stroke="#6aacdc" stroke-width="0.6" stroke-dasharray="3,2" opacity="0.6"/>
+          <text x="260" y="215" font-size="7.5" fill="#6aacdc" text-anchor="middle">Ø1.2m</text>
+
+          <!-- Callout: sensor head -->
+          <line x1="252" y1="208" x2="268" y2="192" stroke="#30d8f8" stroke-width="0.7" stroke-dasharray="3,2"/>
+          <circle cx="275" cy="186" r="8" fill="#07121e" stroke="#30d8f8" stroke-width="0.9"/>
+          <text x="275" y="190" font-size="8.5" fill="#30d8f8" text-anchor="middle">1</text>
+
+          <!-- Callout: drone pad -->
+          <line x1="390" y1="210" x2="405" y2="195" stroke="#30d8f8" stroke-width="0.7" stroke-dasharray="3,2"/>
+          <circle cx="412" cy="188" r="8" fill="#07121e" stroke="#30d8f8" stroke-width="0.9"/>
+          <text x="412" y="192" font-size="8.5" fill="#30d8f8" text-anchor="middle">2</text>
+
+          <text x="240" y="470" font-size="9" fill="#6aacdc" text-anchor="middle" letter-spacing="0.2em" opacity="0.6">PLAN VIEW — 1:40</text>
+        </svg>
+      </div>
+
+      <!-- SENSOR HEAD DETAIL -->
+      <div class="drawing-panel">
+        <div class="panel-title">Sensor Head Detail <em>Scale 1:5</em></div>
+        <svg width="300" height="380" viewBox="0 0 300 380">
+
+          <!-- Rotating base plate -->
+          <rect x="60" y="230" width="180" height="14" rx="2" fill="#07121e" stroke="#6aacdc" stroke-width="1.0"/>
+          <text x="150" y="224" font-size="8" fill="#6aacdc" text-anchor="middle" opacity="0.6">ROTATING BASE PLATE</text>
+          <!-- Rotation arrows -->
+          <path d="M75 237 A60 8 0 0 1 225 237" fill="none" stroke="#30d8f8" stroke-width="0.7" stroke-dasharray="4,3" opacity="0.5"/>
+          <path d="M221 233 L225 237 L219 238" fill="none" stroke="#30d8f8" stroke-width="0.7" opacity="0.5"/>
+
+          <!-- Main housing body -->
+          <rect x="80" y="140" width="140" height="90" rx="4" fill="#07121e" stroke="#b0d8ff" stroke-width="1.4"/>
+
+          <!-- Thermal camera module -->
+          <rect x="80" y="148" width="74" height="40" rx="2" fill="#061520" stroke="#f07020" stroke-width="1.1"/>
+          <text x="90" y="162" font-size="7.5" fill="#f07020" letter-spacing="0.08em">THERMAL</text>
+          <!-- Thermal lens (side view) -->
+          <circle cx="154" cy="168" r="12" fill="#061520" stroke="#f07020" stroke-width="1.2"/>
+          <circle cx="154" cy="168" r="7" fill="none" stroke="#f07020" stroke-width="0.8"/>
+          <circle cx="154" cy="168" r="3" fill="#f07020" opacity="0.5"/>
+          <!-- Thermal housing flange -->
+          <rect x="154" y="160" width="10" height="16" rx="1" fill="#07121e" stroke="#f07020" stroke-width="0.8"/>
+          <!-- Range annotation -->
+          <line x1="165" y1="168" x2="240" y2="168" stroke="#f07020" stroke-width="0.6" stroke-dasharray="4,3" opacity="0.4"/>
+          <text x="244" y="171" font-size="7.5" fill="#f07020" opacity="0.7">IR RANGE</text>
+          <text x="244" y="181" font-size="7" fill="#f07020" opacity="0.5">1-5 km</text>
+
+          <!-- Visible light camera module -->
+          <rect x="80" y="192" width="50" height="32" rx="2" fill="#061520" stroke="#4080ff" stroke-width="1.0"/>
+          <text x="88" y="205" font-size="7" fill="#4080ff" letter-spacing="0.06em">VISIBLE</text>
+          <circle cx="125" cy="208" r="8" fill="#061520" stroke="#4080ff" stroke-width="1.0"/>
+          <circle cx="125" cy="208" r="4" fill="none" stroke="#4080ff" stroke-width="0.7"/>
+          <circle cx="125" cy="208" r="1.5" fill="#4080ff" opacity="0.6"/>
+          <rect x="133" y="203" width="8" height="10" rx="1" fill="#07121e" stroke="#4080ff" stroke-width="0.8"/>
+
+          <!-- Weather sensor module (top of housing) -->
+          <rect x="188" y="140" width="32" height="50" rx="2" fill="#061520" stroke="#6aacdc" stroke-width="1.0"/>
+          <text x="204" y="154" font-size="7" fill="#6aacdc" text-anchor="middle">WX</text>
+          <!-- Anemometer symbol -->
+          <circle cx="204" cy="168" r="8" fill="none" stroke="#6aacdc" stroke-width="0.7"/>
+          <line x1="204" y1="160" x2="204" y2="175" stroke="#6aacdc" stroke-width="0.6"/>
+          <line x1="196" y1="168" x2="212" y2="168" stroke="#6aacdc" stroke-width="0.6"/>
+
+          <!-- Status LED strip -->
+          <rect x="84" y="236" width="132" height="5" rx="1" fill="none" stroke="#30d8f8" stroke-width="0.7"/>
+          <g fill="#30d8f8" opacity="0.5">
+            <circle cx="95" cy="238" r="1.5"/><circle cx="104" cy="238" r="1.5"/>
+            <circle cx="113" cy="238" r="1.5"/><circle cx="122" cy="238" r="1.5"/>
+          </g>
+
+          <!-- Antenna mount -->
+          <rect x="140" y="110" width="20" height="32" rx="1" fill="#07121e" stroke="#b0d8ff" stroke-width="1.0"/>
+          <line x1="150" y1="110" x2="150" y2="62" stroke="#b0d8ff" stroke-width="1.0"/>
+          <!-- Cross bar -->
+          <line x1="140" y1="80" x2="160" y2="80" stroke="#b0d8ff" stroke-width="0.8"/>
+          <line x1="138" y1="96" x2="162" y2="96" stroke="#b0d8ff" stroke-width="0.8"/>
+          <!-- Blink light -->
+          <circle cx="150" cy="60" r="5" fill="none" stroke="#f07020" stroke-width="1.2"/>
+          <circle cx="150" cy="60" r="2.5" fill="#f07020" opacity="0.6"/>
+
+          <!-- Dimension: total width -->
+          <line x1="80" y1="296" x2="220" y2="296" stroke="#6aacdc" stroke-width="0.7"
+            marker-start="url(#dim-s)" marker-end="url(#dim-s)"/>
+          <text x="150" y="310" font-size="8" fill="#6aacdc" text-anchor="middle">800 mm — HOUSING WIDTH</text>
+
+          <!-- Dimension: height -->
+          <line x1="42" y1="140" x2="42" y2="244" stroke="#6aacdc" stroke-width="0.7"
+            marker-start="url(#dim-s)" marker-end="url(#dim-s)"/>
+          <text x="38" y="195" font-size="8" fill="#6aacdc" text-anchor="middle" transform="rotate(-90,38,195)">600 mm</text>
+
+          <!-- Labels with leader lines -->
+          <line x1="114" y1="168" x2="50" y2="148" stroke="#30d8f8" stroke-width="0.6" stroke-dasharray="3,2"/>
+          <text x="10" y="148" font-size="8" fill="#30d8f8">FLIR</text>
+          <text x="10" y="158" font-size="7" fill="#6aacdc" opacity="0.6">Thermal</text>
+
+          <line x1="105" y1="214" x2="50" y2="220" stroke="#30d8f8" stroke-width="0.6" stroke-dasharray="3,2"/>
+          <text x="10" y="220" font-size="8" fill="#30d8f8">4K Cam</text>
+          <text x="10" y="230" font-size="7" fill="#6aacdc" opacity="0.6">Visible</text>
+
+          <line x1="220" y1="165" x2="256" y2="135" stroke="#30d8f8" stroke-width="0.6" stroke-dasharray="3,2"/>
+          <text x="258" y="130" font-size="8" fill="#30d8f8">WX Sensor</text>
+          <text x="258" y="140" font-size="7" fill="#6aacdc" opacity="0.6">Temp/Wind</text>
+
+          <text x="150" y="358" font-size="9" fill="#6aacdc" text-anchor="middle" letter-spacing="0.2em" opacity="0.6">SENSOR HEAD DETAIL — 1:5</text>
+        </svg>
+      </div>
+
+      <!-- LEGEND + NOTES -->
+      <div class="drawing-panel">
+        <div class="panel-title">Legend &amp; Notes</div>
+
+        <!-- Callout key -->
+        <div style="width:100%; font-size:10px; color: var(--text); margin-bottom: 20px;">
+          <div style="font-size:8px; letter-spacing:0.18em; text-transform:uppercase; color:var(--line-dim); border-bottom:1px solid var(--border); padding-bottom:6px; margin-bottom:10px;">Component Key</div>
+
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <div style="width:18px;height:18px;border-radius:50%;border:1px solid var(--accent);display:flex;align-items:center;justify-content:center;font-size:9px;color:var(--accent);flex-shrink:0;">1</div>
+              <div>
+                <div style="color:var(--text-hi);font-size:10px;">Sensor Pod</div>
+                <div style="color:var(--line-dim);font-size:8.5px;">Thermal + Visible camera assembly</div>
+                <div style="color:var(--line-dim);font-size:8.5px;">360° motorised rotation</div>
+              </div>
+            </div>
+            <div style="display:flex; align-items:center; gap:10px;">
+              <div style="width:18px;height:18px;border-radius:50%;border:1px solid var(--accent);display:flex;align-items:center;justify-content:center;font-size:9px;color:var(--accent);flex-shrink:0;">2</div>
+              <div>
+                <div style="color:var(--text-hi);font-size:10px;">Drone Dock</div>
+                <div style="color:var(--line-dim);font-size:8.5px;">Ø1.1m landing pad at +8.0m</div>
+                <div style="color:var(--line-dim);font-size:8.5px;">3.0m offset arm (East)</div>
+              </div>
+            </div>
+            <div style="display:flex; align-items:center; gap:10px;">
+              <div style="width:18px;height:18px;border-radius:50%;border:1px solid var(--accent);display:flex;align-items:center;justify-content:center;font-size:9px;color:var(--accent);flex-shrink:0;">3</div>
+              <div>
+                <div style="color:var(--text-hi);font-size:10px;">Solar Array</div>
+                <div style="color:var(--line-dim);font-size:8.5px;">2× 1.8m × 1.1m panels</div>
+                <div style="color:var(--line-dim);font-size:8.5px;">±15° tilt, N/S orientation</div>
+              </div>
+            </div>
+            <div style="display:flex; align-items:center; gap:10px;">
+              <div style="width:18px;height:18px;border-radius:50%;border:1px solid var(--accent);display:flex;align-items:center;justify-content:center;font-size:9px;color:var(--accent);flex-shrink:0;">4</div>
+              <div>
+                <div style="color:var(--text-hi);font-size:10px;">Comms Array</div>
+                <div style="color:var(--line-dim);font-size:8.5px;">Ø0.76m parabolic dish</div>
+                <div style="color:var(--line-dim);font-size:8.5px;">4G/LTE + satellite uplink</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Line type key -->
+        <div style="width:100%; font-size:10px; margin-bottom:20px;">
+          <div style="font-size:8px; letter-spacing:0.18em; text-transform:uppercase; color:var(--line-dim); border-bottom:1px solid var(--border); padding-bottom:6px; margin-bottom:10px;">Line Types</div>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <svg width="48" height="10"><line x1="0" y1="5" x2="48" y2="5" stroke="#b0d8ff" stroke-width="1.5"/></svg>
+              <span style="font-size:9px;color:var(--text);">Visible structural edge</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <svg width="48" height="10"><line x1="0" y1="5" x2="48" y2="5" stroke="#6aacdc" stroke-width="1.0" stroke-dasharray="5,4"/></svg>
+              <span style="font-size:9px;color:var(--text);">Hidden / behind surface</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <svg width="48" height="10"><line x1="0" y1="5" x2="48" y2="5" stroke="#6aacdc" stroke-width="0.5" stroke-dasharray="7,4" opacity="0.5"/></svg>
+              <span style="font-size:9px;color:var(--text);">Centreline / reference</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <svg width="48" height="10"><line x1="0" y1="5" x2="48" y2="5" stroke="#f07020" stroke-width="0.8" stroke-dasharray="6,4" opacity="0.5"/></svg>
+              <span style="font-size:9px;color:var(--text);">Detection coverage</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- General notes -->
+        <div style="width:100%;">
+          <div style="font-size:8px; letter-spacing:0.18em; text-transform:uppercase; color:var(--line-dim); border-bottom:1px solid var(--border); padding-bottom:6px; margin-bottom:10px;">General Notes</div>
+          <div style="display:flex; flex-direction:column; gap:6px; font-size:8.5px; color:var(--text); line-height:1.5;">
+            <div>1. All dimensions in metres unless noted.</div>
+            <div>2. Tower structure: galvanised steel lattice, ASTM A36.</div>
+            <div>3. Foundation: 1.5m × 1.5m × 1.2m reinforced concrete pad.</div>
+            <div>4. Sensor head rotates 360° continuously at 2–6 RPM.</div>
+            <div>5. Thermal camera: LWIR uncooled microbolometer, 640×512px.</div>
+            <div>6. Detection range: up to 5 km for active fire, 1 km for smoke.</div>
+            <div>7. Solar: 2× 400W panels + 48V/200Ah LiFePO₄ battery backup.</div>
+            <div>8. Drone: autonomous return-to-dock, recharge cycle 45 min.</div>
+            <div>9. Alert latency: &lt;30 sec from detection to notification.</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Component Schedule -->
+  <div class="schedule">
+    <div class="schedule-title">Component Schedule — FireTower FT-STR-001</div>
+    <div class="schedule-grid">
+      <div class="sched-head">No.</div>
+      <div class="sched-head">Component</div>
+      <div class="sched-head">Specification</div>
+      <div class="sched-head">Qty</div>
+      <div class="sched-head">Notes</div>
+
+      <div class="sched-cell">01</div>
+      <div class="sched-cell">Lattice Tower Structure</div>
+      <div class="sched-cell dim">H=12m, Base 4.4×4.4m</div>
+      <div class="sched-cell">1</div>
+      <div class="sched-cell note">Galvanised steel, hot-dip coated. 6 panel sections bolted.</div>
+
+      <div class="sched-cell">02</div>
+      <div class="sched-cell">Thermal Imaging Camera</div>
+      <div class="sched-cell dim">LWIR, 640×512, 25mm lens</div>
+      <div class="sched-cell">1</div>
+      <div class="sched-cell note">Uncooled microbolometer. Detection range up to 5 km.</div>
+
+      <div class="sched-cell">03</div>
+      <div class="sched-cell">Visible Light Camera</div>
+      <div class="sched-cell dim">4K UHD, f/2.8, optical zoom 30×</div>
+      <div class="sched-cell">1</div>
+      <div class="sched-cell note">Paired with thermal. Provides visual confirmation of alerts.</div>
+
+      <div class="sched-cell">04</div>
+      <div class="sched-cell">Pan-Tilt Mechanism</div>
+      <div class="sched-cell dim">360° continuous, ±90° tilt</div>
+      <div class="sched-cell">1</div>
+      <div class="sched-cell note">Brushless servo drive. 2–6 RPM continuous scan. IP67 rated.</div>
+
+      <div class="sched-cell">05</div>
+      <div class="sched-cell">Drone Docking Station</div>
+      <div class="sched-cell dim">Ø1.1m pad, wireless charge</div>
+      <div class="sched-cell">1</div>
+      <div class="sched-cell note">Mounted on 3.0m offset arm at +8.0m. 45-min recharge cycle.</div>
+
+      <div class="sched-cell">06</div>
+      <div class="sched-cell">Solar Panel Array</div>
+      <div class="sched-cell dim">2× 400W monocrystalline</div>
+      <div class="sched-cell">2</div>
+      <div class="sched-cell note">N/S orientation, ±15° fixed tilt. 800W peak generation.</div>
+
+      <div class="sched-cell">07</div>
+      <div class="sched-cell">Battery Storage System</div>
+      <div class="sched-cell dim">48V / 200Ah LiFePO₄</div>
+      <div class="sched-cell">1</div>
+      <div class="sched-cell note">72+ hour backup. Housed in weatherproof enclosure at base.</div>
+
+      <div class="sched-cell">08</div>
+      <div class="sched-cell">Communication Module</div>
+      <div class="sched-cell dim">4G/LTE + Satellite (Starlink)</div>
+      <div class="sched-cell">1</div>
+      <div class="sched-cell note">Dual-link redundancy. Ø0.76m dish for satellite fallback.</div>
+
+      <div class="sched-cell">09</div>
+      <div class="sched-cell">Weather Station</div>
+      <div class="sched-cell dim">Temp / RH / Wind / Baro</div>
+      <div class="sched-cell">1</div>
+      <div class="sched-cell note">Feeds fire risk index to AI model in real-time.</div>
+
+      <div class="sched-cell">10</div>
+      <div class="sched-cell">Edge Computing Unit</div>
+      <div class="sched-cell dim">NVIDIA Jetson Orin NX</div>
+      <div class="sched-cell">1</div>
+      <div class="sched-cell note">On-device AI inference. &lt;30s detection-to-alert latency.</div>
+
+      <div class="sched-cell">11</div>
+      <div class="sched-cell">Concrete Foundation Pad</div>
+      <div class="sched-cell dim">1.5 × 1.5 × 1.2 m, 4000 psi</div>
+      <div class="sched-cell">1</div>
+      <div class="sched-cell note">4× anchor bolts M30 × 600mm. Rebar cage 16mm dia.</div>
+    </div>
+  </div>
+
+</div>
+
+<div class="print-bar">
+  <button class="btn" onclick="window.print()">⬡ Print / Export PDF</button>
+</div>
+
+</body>
+</html>

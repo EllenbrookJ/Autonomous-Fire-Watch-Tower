@@ -1,0 +1,776 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>FireTower — Multi-Mission Firewatch Tower 3D</title>
+  <style>
+    html, body { margin:0; height:100%; overflow:hidden; }
+    canvas { display:block; width:100%; height:100%; }
+    #hud {
+      position:fixed; left:14px; top:14px; z-index:10;
+      font:11px/1.6 system-ui,-apple-system,sans-serif;
+      color:#1a1a1a;
+      background:rgba(255,255,255,0.82);
+      padding:11px 15px 13px; border-radius:10px;
+      backdrop-filter:blur(8px);
+      user-select:none; min-width:215px;
+    }
+    #hud .title { font-size:13px; font-weight:700; margin-bottom:4px; }
+    #hud .sub   { font-size:10px; color:#666; margin-bottom:8px; }
+    #hud .lbl   { font-size:10px; font-weight:600; letter-spacing:.5px; color:#444; margin:6px 0 2px; }
+    .row { display:flex; align-items:center; gap:7px; margin:1px 0; }
+    .dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; transition:background .4s; }
+    .ok   { background:#2ecc71; }
+    .warn { background:#f39c12; }
+    .fire { background:#e74c3c; animation:blink .7s ease-in-out infinite; }
+    .dim  { background:#ccc; }
+    .sep  { border-top:1px solid rgba(0,0,0,0.1); margin:7px 0; }
+    .info { font-size:10px; color:#666; margin-top:4px; }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.25} }
+    #banner {
+      position:fixed; left:50%; top:16px; transform:translateX(-50%);
+      z-index:20; font:700 13px system-ui; color:#fff;
+      background:rgba(211,47,47,0.93);
+      padding:8px 22px; border-radius:8px;
+      display:none; white-space:nowrap;
+      box-shadow:0 2px 14px rgba(0,0,0,.4);
+      animation:blink 1s ease-in-out infinite;
+    }
+    #ctrl {
+      position:fixed; left:14px; bottom:14px; z-index:10;
+      font:10px system-ui; color:rgba(0,0,0,.55);
+      background:rgba(255,255,255,.58); padding:6px 10px; border-radius:7px;
+    }
+  </style>
+</head>
+<body>
+<div id="hud">
+  <div class="title">FireTower — Mission Status</div>
+  <div class="sub">Sense > Detect > Corroborate > Alert > Observe</div>
+  <div class="lbl">SENSORS ONLINE</div>
+  <div class="row"><span class="dot ok"></span>Thermal camera (360 deg)</div>
+  <div class="row"><span class="dot ok"></span>Visual / RGB camera</div>
+  <div class="row"><span class="dot ok"></span>Acoustic array (4-mic)</div>
+  <div class="row"><span class="dot ok"></span>Environmental sensor</div>
+  <div class="sep"></div>
+  <div class="lbl">DETECTION MISSIONS</div>
+  <div class="row"><span class="dot warn" id="d-fire"></span><span id="t-fire">Wildfire watch — scanning</span></div>
+  <div class="row"><span class="dot ok"></span>Dry-spot monitor — nominal</div>
+  <div class="row"><span class="dot ok"></span>Lost hiker search — clear</div>
+  <div class="row"><span class="dot ok"></span>Illegal hunting watch — clear</div>
+  <div class="sep"></div>
+  <div class="row"><span class="dot ok"></span>Drone: <span id="drone-lbl">patrol orbit</span></div>
+  <div class="info">Uptime: <span id="uptime">0:00</span></div>
+</div>
+<div id="banner">!! FIRE DETECTED — Sector 3NE | Drone dispatched</div>
+<div id="ctrl">Left-drag: orbit · Wheel: zoom</div>
+<canvas id="c"></canvas>
+
+<script>
+(() => {
+  /* ==================== WebGL bootstrap ==================== */
+  const canvas = document.getElementById("c");
+  const gl = canvas.getContext("webgl", { antialias:true, alpha:false, depth:true }) ||
+             canvas.getContext("experimental-webgl");
+  if (!gl) { alert("WebGL not supported."); return; }
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = Math.floor(canvas.clientWidth * dpr);
+    const h = Math.floor(canvas.clientHeight * dpr);
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width = w; canvas.height = h;
+      gl.viewport(0, 0, w, h);
+    }
+  }
+  window.addEventListener("resize", resize);
+
+  /* ==================== Shaders ==================== */
+  const vsLit = `
+    precision highp float;
+    attribute vec3 aPos;
+    attribute vec3 aNor;
+    uniform mat4 uModel, uView, uProj;
+    uniform mat3 uNormalMat;
+    varying vec3 vNorW, vPosW;
+    void main(){
+      vec4 wp = uModel * vec4(aPos, 1.0);
+      vPosW = wp.xyz;
+      vNorW = normalize(uNormalMat * aNor);
+      gl_Position = uProj * uView * wp;
+    }
+  `;
+  const fsLit = `
+    precision highp float;
+    varying vec3 vNorW, vPosW;
+    uniform vec3 uCamPos, uLightDir, uFogColor;
+    uniform float uFogNear, uFogFar;
+    uniform vec4 uColor;
+    uniform float uEmissive;
+    void main(){
+      vec3 N = normalize(vNorW);
+      vec3 L = normalize(uLightDir);
+      float diff = max(dot(N, L), 0.0);
+      vec3 V = normalize(uCamPos - vPosW);
+      vec3 H = normalize(L + V);
+      float spec = pow(max(dot(N, H), 0.0), 48.0) * 0.28;
+      vec3 base = uColor.rgb;
+      vec3 lit = base * (0.42 + 0.78 * diff) + vec3(spec);
+      lit = mix(lit, base, uEmissive);
+      float d = length(uCamPos - vPosW);
+      float fogT = clamp((d - uFogNear) / (uFogFar - uFogNear), 0.0, 1.0);
+      gl_FragColor = vec4(mix(lit, uFogColor, fogT), uColor.a);
+    }
+  `;
+  const vsShadow = `
+    precision highp float;
+    attribute vec3 aPos;
+    uniform mat4 uModel, uView, uProj;
+    varying vec3 vPosW;
+    void main(){
+      vec4 wp = uModel * vec4(aPos, 1.0);
+      vPosW = wp.xyz;
+      gl_Position = uProj * uView * wp;
+    }
+  `;
+  const fsShadow = `
+    precision highp float;
+    varying vec3 vPosW;
+    uniform vec3 uCamPos, uFogColor;
+    uniform float uFogNear, uFogFar;
+    uniform vec2 uCenter, uRadius;
+    uniform float uStrength;
+    void main(){
+      vec2 d = (vPosW.xz - uCenter) / uRadius;
+      float a = exp(-dot(d,d) * 2.8) * uStrength;
+      a = clamp(a, 0.0, 0.60);
+      float dist = length(uCamPos - vPosW);
+      float fogT = clamp((dist - uFogNear) / (uFogFar - uFogNear), 0.0, 1.0);
+      gl_FragColor = vec4(mix(vec3(0.0), uFogColor, fogT), a);
+    }
+  `;
+
+  function compile(type, src){
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src); gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)){
+      console.error(gl.getShaderInfoLog(s)); throw new Error("Shader compile failed");
+    }
+    return s;
+  }
+  function link(vs, fs){
+    const p = gl.createProgram();
+    gl.attachShader(p, compile(gl.VERTEX_SHADER, vs));
+    gl.attachShader(p, compile(gl.FRAGMENT_SHADER, fs));
+    gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)){
+      console.error(gl.getProgramInfoLog(p)); throw new Error("Program link failed");
+    }
+    return p;
+  }
+  const progLit = link(vsLit, fsLit);
+  const progShadow = link(vsShadow, fsShadow);
+
+  const litLoc = {
+    aPos: gl.getAttribLocation(progLit, "aPos"),
+    aNor: gl.getAttribLocation(progLit, "aNor"),
+    uModel: gl.getUniformLocation(progLit, "uModel"),
+    uView:  gl.getUniformLocation(progLit, "uView"),
+    uProj:  gl.getUniformLocation(progLit, "uProj"),
+    uNormalMat: gl.getUniformLocation(progLit, "uNormalMat"),
+    uCamPos: gl.getUniformLocation(progLit, "uCamPos"),
+    uLightDir: gl.getUniformLocation(progLit, "uLightDir"),
+    uColor: gl.getUniformLocation(progLit, "uColor"),
+    uFogColor: gl.getUniformLocation(progLit, "uFogColor"),
+    uFogNear: gl.getUniformLocation(progLit, "uFogNear"),
+    uFogFar: gl.getUniformLocation(progLit, "uFogFar"),
+    uEmissive: gl.getUniformLocation(progLit, "uEmissive"),
+  };
+  const shLoc = {
+    aPos: gl.getAttribLocation(progShadow, "aPos"),
+    uModel: gl.getUniformLocation(progShadow, "uModel"),
+    uView:  gl.getUniformLocation(progShadow, "uView"),
+    uProj:  gl.getUniformLocation(progShadow, "uProj"),
+    uCamPos: gl.getUniformLocation(progShadow, "uCamPos"),
+    uFogColor: gl.getUniformLocation(progShadow, "uFogColor"),
+    uFogNear: gl.getUniformLocation(progShadow, "uFogNear"),
+    uFogFar: gl.getUniformLocation(progShadow, "uFogFar"),
+    uCenter: gl.getUniformLocation(progShadow, "uCenter"),
+    uRadius: gl.getUniformLocation(progShadow, "uRadius"),
+    uStrength: gl.getUniformLocation(progShadow, "uStrength"),
+  };
+
+  /* ==================== Math (column-major) ==================== */
+  const M = {
+    mul: (a,b) => {
+      const o = new Float32Array(16);
+      for (let c=0;c<4;c++) for (let r=0;r<4;r++)
+        o[c*4+r] = a[0*4+r]*b[c*4+0]+a[1*4+r]*b[c*4+1]+a[2*4+r]*b[c*4+2]+a[3*4+r]*b[c*4+3];
+      return o;
+    },
+    t:  (x,y,z)   => new Float32Array([1,0,0,0, 0,1,0,0, 0,0,1,0, x,y,z,1]),
+    rx: (a) => { const c=Math.cos(a),s=Math.sin(a);
+      return new Float32Array([1,0,0,0, 0,c,s,0, 0,-s,c,0, 0,0,0,1]); },
+    ry: (a) => { const c=Math.cos(a),s=Math.sin(a);
+      return new Float32Array([c,0,-s,0, 0,1,0,0, s,0,c,0, 0,0,0,1]); },
+    rz: (a) => { const c=Math.cos(a),s=Math.sin(a);
+      return new Float32Array([c,s,0,0, -s,c,0,0, 0,0,1,0, 0,0,0,1]); },
+    s:  (x,y,z)   => new Float32Array([x,0,0,0, 0,y,0,0, 0,0,z,0, 0,0,0,1]),
+    persp: (fovy, aspect, near, far) => {
+      const f = 1/Math.tan(fovy/2), nf = 1/(near-far);
+      return new Float32Array([f/aspect,0,0,0, 0,f,0,0, 0,0,(far+near)*nf,-1, 0,0,(2*far*near)*nf,0]);
+    },
+    lookAt: (eye, tgt, up) => {
+      const [ex,ey,ez] = eye;
+      let zx=ex-tgt[0], zy=ey-tgt[1], zz=ez-tgt[2];
+      const zl=1/Math.hypot(zx,zy,zz); zx*=zl; zy*=zl; zz*=zl;
+      let xx=up[1]*zz-up[2]*zy, xy=up[2]*zx-up[0]*zz, xz=up[0]*zy-up[1]*zx;
+      const xl=1/Math.hypot(xx,xy,xz); xx*=xl; xy*=xl; xz*=xl;
+      const yx=zy*xz-zz*xy, yy=zz*xx-zx*xz, yz=zx*xy-zy*xx;
+      return new Float32Array([
+        xx,yx,zx,0, xy,yy,zy,0, xz,yz,zz,0,
+        -(xx*ex+xy*ey+xz*ez), -(yx*ex+yy*ey+yz*ez), -(zx*ex+zy*ey+zz*ez), 1
+      ]);
+    },
+    inv: (a) => {
+      const o = new Float32Array(16);
+      const b00=a[0]*a[5]-a[1]*a[4], b01=a[0]*a[6]-a[2]*a[4], b02=a[0]*a[7]-a[3]*a[4];
+      const b03=a[1]*a[6]-a[2]*a[5], b04=a[1]*a[7]-a[3]*a[5], b05=a[2]*a[7]-a[3]*a[6];
+      const b06=a[8]*a[13]-a[9]*a[12], b07=a[8]*a[14]-a[10]*a[12], b08=a[8]*a[15]-a[11]*a[12];
+      const b09=a[9]*a[14]-a[10]*a[13], b10=a[9]*a[15]-a[11]*a[13], b11=a[10]*a[15]-a[11]*a[14];
+      let det = b00*b11-b01*b10+b02*b09+b03*b08-b04*b07+b05*b06;
+      if (!det) return new Float32Array([1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]);
+      det = 1/det;
+      o[0]=(a[5]*b11-a[6]*b10+a[7]*b09)*det; o[1]=(-a[1]*b11+a[2]*b10-a[3]*b09)*det;
+      o[2]=(a[13]*b05-a[14]*b04+a[15]*b03)*det; o[3]=(-a[9]*b05+a[10]*b04-a[11]*b03)*det;
+      o[4]=(-a[4]*b11+a[6]*b08-a[7]*b07)*det; o[5]=(a[0]*b11-a[2]*b08+a[3]*b07)*det;
+      o[6]=(-a[12]*b05+a[14]*b02-a[15]*b01)*det; o[7]=(a[8]*b05-a[10]*b02+a[11]*b01)*det;
+      o[8]=(a[4]*b10-a[5]*b08+a[7]*b06)*det; o[9]=(-a[0]*b10+a[1]*b08-a[3]*b06)*det;
+      o[10]=(a[12]*b04-a[13]*b02+a[15]*b00)*det; o[11]=(-a[8]*b04+a[9]*b02-a[11]*b00)*det;
+      o[12]=(-a[4]*b09+a[5]*b07-a[6]*b06)*det; o[13]=(a[0]*b09-a[1]*b07+a[2]*b06)*det;
+      o[14]=(-a[12]*b03+a[13]*b01-a[14]*b00)*det; o[15]=(a[8]*b03-a[9]*b01+a[10]*b00)*det;
+      return o;
+    },
+    tr: (m) => new Float32Array([m[0],m[4],m[8],m[12],m[1],m[5],m[9],m[13],m[2],m[6],m[10],m[14],m[3],m[7],m[11],m[15]]),
+    normalMat3: (model) => {
+      const it = M.tr(M.inv(model));
+      return new Float32Array([it[0],it[1],it[2], it[4],it[5],it[6], it[8],it[9],it[10]]);
+    },
+    trs: (tx,ty,tz, rx,ry,rz, sx=1,sy=1,sz=1) =>
+      M.mul(M.t(tx,ty,tz), M.mul(M.mul(M.mul(M.rz(rz),M.ry(ry)),M.rx(rx)), M.s(sx,sy,sz))),
+  };
+
+  function norm3(v){ const l=Math.hypot(v[0],v[1],v[2])||1; return [v[0]/l,v[1]/l,v[2]/l]; }
+  function projGnd(x,y,z,L){ const t=L[1]?y/L[1]:0; return [x-L[0]*t, z-L[2]*t]; }
+
+  /* ==================== Geometry builders ==================== */
+  function mkMeshPN(positions, normals, indices) {
+    const vboPos=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,vboPos);
+    gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(positions),gl.STATIC_DRAW);
+    const vboNor=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,vboNor);
+    gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(normals),gl.STATIC_DRAW);
+    const ibo=gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ibo);
+    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(indices),gl.STATIC_DRAW);
+    return { vboPos, vboNor, ibo, count:indices.length };
+  }
+  function mkMeshP(positions, indices) {
+    const vboPos=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,vboPos);
+    gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(positions),gl.STATIC_DRAW);
+    const ibo=gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ibo);
+    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(indices),gl.STATIC_DRAW);
+    return { vboPos, ibo, count:indices.length };
+  }
+
+  function box(w,h,d) {
+    const x=w/2,y=h/2,z=d/2;
+    const p=[x,-y,-z,x,y,-z,x,y,z,x,-y,z, -x,-y,z,-x,y,z,-x,y,-z,-x,-y,-z,
+             -x,y,-z,-x,y,z,x,y,z,x,y,-z, -x,-y,z,-x,-y,-z,x,-y,-z,x,-y,z,
+             -x,-y,z,x,-y,z,x,y,z,-x,y,z, x,-y,-z,-x,-y,-z,-x,y,-z,x,y,-z];
+    const n=[1,0,0,1,0,0,1,0,0,1,0,0, -1,0,0,-1,0,0,-1,0,0,-1,0,0,
+             0,1,0,0,1,0,0,1,0,0,1,0, 0,-1,0,0,-1,0,0,-1,0,0,-1,0,
+             0,0,1,0,0,1,0,0,1,0,0,1, 0,0,-1,0,0,-1,0,0,-1,0,0,-1];
+    const idx=[]; for(let f=0;f<6;f++){const o=f*4;idx.push(o,o+1,o+2,o,o+2,o+3);}
+    return mkMeshPN(p,n,idx);
+  }
+
+  function cylinder(rt, rb, h, seg=32, caps=true) {
+    const p=[],n=[],idx=[]; const y0=-h/2, y1=h/2;
+    for(let i=0;i<=seg;i++){
+      const t=i/seg*2*Math.PI, ct=Math.cos(t), st=Math.sin(t);
+      p.push(rb*ct,y0,rb*st, rt*ct,y1,rt*st); n.push(ct,0,st, ct,0,st);
+    }
+    for(let i=0;i<seg;i++){const a=i*2;idx.push(a,a+1,a+2,a+1,a+3,a+2);}
+    let bi=(seg+1)*2;
+    if(caps){
+      const cB=bi; p.push(0,y0,0); n.push(0,-1,0); bi++;
+      for(let i=0;i<=seg;i++){const t=i/seg*2*Math.PI;p.push(rb*Math.cos(t),y0,rb*Math.sin(t));n.push(0,-1,0);}
+      for(let i=0;i<seg;i++)idx.push(cB,cB+1+i,cB+1+i+1);
+      bi=cB+(seg+2); const cT=bi; p.push(0,y1,0); n.push(0,1,0); bi++;
+      for(let i=0;i<=seg;i++){const t=i/seg*2*Math.PI;p.push(rt*Math.cos(t),y1,rt*Math.sin(t));n.push(0,1,0);}
+      for(let i=0;i<seg;i++)idx.push(cT,cT+1+i+1,cT+1+i);
+    }
+    return mkMeshPN(p,n,idx);
+  }
+
+  function plane(w,d) {
+    return mkMeshPN([-w/2,0,-d/2, w/2,0,-d/2, w/2,0,d/2, -w/2,0,d/2],
+                   [0,1,0,0,1,0,0,1,0,0,1,0],[0,2,1,0,3,2]);
+  }
+  function disk(seg=72) {
+    const p=[0,0,0],idx=[];
+    for(let i=0;i<=seg;i++){const a=i/seg*Math.PI*2;p.push(Math.cos(a),0,Math.sin(a));}
+    for(let i=1;i<=seg;i++)idx.push(0,i,i+1);
+    return mkMeshP(p,idx);
+  }
+
+  /* ==================== Shared meshes ==================== */
+  const G = {
+    ground:     plane(200,200),
+    base:       cylinder(1.10,1.25,0.35,40),
+    leg:        box(0.22,12.0,0.22),
+    foot:       box(0.46,0.08,0.46),
+    braceLong:  box(4.8,0.10,0.10),
+    braceSideX: box(3.8,0.08,0.08),
+    braceSideZ: box(0.08,0.08,3.8),
+    platform:   box(3.6,0.12,3.6),
+    deck:       box(4.4,0.16,4.4),
+    cabin:      box(3.2,1.6,3.2),
+    sill:       box(3.35,0.12,3.35),
+    winFB:      box(2.2,0.75,0.06),
+    winLR:      box(0.06,0.75,2.2),
+    roof:       cylinder(2.15,2.55,0.75,44),
+    mast:       cylinder(0.20,0.20,1.6,20),
+    whip:       cylinder(0.06,0.06,0.8,14),
+    post:       box(0.08,0.9,0.08),
+    barX:       box(4.0,0.06,0.06),
+    barZ:       box(0.06,0.06,4.0),
+    rung:       box(0.28,0.04,0.06),
+    lrail:      box(0.06,8.7,0.06),
+    // sensor suite
+    sensorBox:  box(0.55,0.28,0.55),
+    thermalCam: cylinder(0.14,0.12,0.40,20),   // orange thermal camera
+    acousticMic:cylinder(0.055,0.055,0.04,14), // mic disc
+    envBox:     box(0.14,0.26,0.14),
+    envAnt:     cylinder(0.015,0.015,0.22,8),
+    camGlass:   box(0.18,0.18,0.18),
+    // drone
+    droneBody:  box(0.7,0.18,0.7),
+    droneTop:   box(0.35,0.12,0.35),
+    droneArm:   box(1.65,0.08,0.12),
+    motor:      cylinder(0.09,0.09,0.11,18),
+    rotor:      cylinder(0.28,0.28,0.02,26),
+    droneCam:   cylinder(0.06,0.06,0.12,16),
+    skid:       box(0.06,0.06,1.1),
+    skidBar:    box(0.55,0.04,0.06),
+    // environment
+    treeTrunk:  cylinder(0.10,0.10,1.6,10),
+    treeConeA:  cylinder(0,1.8,2.6,16),   // lower cone
+    treeConeB:  cylinder(0,1.2,1.8,14),   // upper cone
+    treeConeC:  cylinder(0,0.7,1.2,12),   // tip cone
+    // fire & smoke
+    flameCone:  cylinder(0,0.5,1.2,14),
+    smokeBlob:  cylinder(0.22,0.14,0.38,12),
+    // alert ring
+    alertRing:  cylinder(0.5,0.5,0.06,48,false), // thin tube ring
+    shadowDisk: disk(80),
+  };
+
+  /* ==================== Scene lists ==================== */
+  const sO=[], sT=[], sS=[];  // static opaque, transparent, shadows
+
+  const C = {
+    ground:  [0.18,0.56,0.22,1],
+    dark:    [0.145,0.169,0.200,1],
+    steel:   [0.240,0.275,0.322,1],
+    wood:    [0.540,0.420,0.275,1],
+    cabin:   [0.655,0.545,0.415,1],
+    glass:   [0.65,0.83,0.98,0.52],
+    thermal: [0.92,0.42,0.06,1],   // orange thermal camera
+    acoustic:[0.58,0.60,0.65,1],
+    envGray: [0.50,0.52,0.55,1],
+    drone:   [0.12,0.14,0.17,1],
+    rotor:   [0.06,0.07,0.09,1],
+    treeGn:  [0.07,0.28,0.10,1],
+    treeBrk: [0.31,0.20,0.09,1],
+    rock:    [0.12,0.13,0.15,1],
+  };
+  const fog = { color: new Float32Array([0.58,0.84,0.98]), near:50.0, far:200.0 };
+  const lightDir = norm3([0.70,0.90,0.55]);
+
+  function addS(mesh,model,color,transparent=false,emissive=0) {
+    (transparent?sT:sO).push({mesh,model,color,emissive});
+  }
+  function addShadow(model, cx, cz, rx, rz, strength) {
+    sS.push({mesh:G.shadowDisk, model, centerXZ:[cx,cz], radiusXZ:[rx,rz], strength});
+  }
+
+  /* ---------- Ground ---------- */
+  addS(G.ground, M.trs(0,0,0,0,0,0), C.ground);
+
+  /* ---------- Tower base ---------- */
+  const tH=12.0, deckY=9.2, lSpan=3.2, lX=lSpan/2, lZ=lSpan/2;
+  addS(G.base, M.trs(0,0.175,0,0,0,0), C.dark);
+
+  for(const [x,z] of [[lX,lZ],[lX,-lZ],[-lX,lZ],[-lX,-lZ]]){
+    addS(G.leg,  M.trs(x,tH/2,z,0,0,0), C.steel);
+    addS(G.foot, M.trs(x,0.04,z,0,0,0), C.dark);
+  }
+
+  for(const y of [2.0,4.2,6.4,8.6]){
+    addS(G.braceLong,  M.trs(0,y,0, 0,Math.PI/4,0), C.steel);
+    addS(G.braceLong,  M.trs(0,y,0, 0,-Math.PI/4,0), C.steel);
+    addS(G.braceSideX, M.trs(0,y+0.2, lZ,0,0,0), C.steel);
+    addS(G.braceSideX, M.trs(0,y+0.2,-lZ,0,0,0), C.steel);
+    addS(G.braceSideZ, M.trs( lX,y+0.2,0,0,0,0), C.steel);
+    addS(G.braceSideZ, M.trs(-lX,y+0.2,0,0,0,0), C.steel);
+  }
+
+  for(const y of [3.3,6.2]) addS(G.platform, M.trs(0,y,0,0,0,0), C.wood);
+
+  /* Ladder */
+  const ladX=lX+0.35;
+  addS(G.lrail, M.trs(ladX,1.0+4.35,-0.18,0,0,0), C.steel);
+  addS(G.lrail, M.trs(ladX,1.0+4.35, 0.18,0,0,0), C.steel);
+  for(let y=0.35;y<8.8;y+=0.38) addS(G.rung, M.trs(ladX,1.0+y,0,0,0,0), C.steel);
+
+  /* Deck + railings */
+  addS(G.deck, M.trs(0,deckY,0,0,0,0), C.wood);
+  const rTopY=deckY+0.65, half=2.05;
+  for(const [x,z] of [[half,half],[half,-half],[-half,half],[-half,-half]])
+    addS(G.post, M.trs(x,rTopY-0.05,z,0,0,0), C.steel);
+  addS(G.barX, M.trs(0,rTopY, half,0,0,0), C.steel);
+  addS(G.barX, M.trs(0,rTopY,-half,0,0,0), C.steel);
+  addS(G.barZ, M.trs( half,rTopY,0,0,0,0), C.steel);
+  addS(G.barZ, M.trs(-half,rTopY,0,0,0,0), C.steel);
+
+  /* Cabin */
+  const cabY=deckY+1.25+0.8;
+  addS(G.cabin, M.trs(0,cabY,0,0,0,0), C.cabin);
+  addS(G.sill,  M.trs(0,deckY+1.25+0.02,0,0,0,0), C.dark);
+  addS(G.winFB, M.trs(0,cabY+0.25, 1.62,0,0,0), C.glass, true);
+  addS(G.winFB, M.trs(0,cabY+0.25,-1.62,0,0,0), C.glass, true);
+  addS(G.winLR, M.trs( 1.62,cabY+0.25,0,0,0,0), C.glass, true);
+  addS(G.winLR, M.trs(-1.62,cabY+0.25,0,0,0,0), C.glass, true);
+
+  /* Roof + communications mast */
+  addS(G.roof, M.trs(0,deckY+3.1,0,0,0,0), C.dark);
+  addS(G.mast, M.trs(0,deckY+4.2,0,0,0,0), C.steel);
+  addS(G.whip, M.trs(0.25,deckY+4.5,0.1,0,0,0), C.steel);
+
+  /* Sensor suite (from documentation):
+     - Thermal camera: mounted on sensor box, orange
+     - RGB visual camera: glass bump
+     - Acoustic mic array: 4 discs at deck perimeter
+     - Environmental sensor: small box with antenna */
+  const sBoxX=-0.65, sBoxY=deckY+3.9, sBoxZ=0.55;
+  addS(G.sensorBox,  M.trs(sBoxX,sBoxY,sBoxZ,0,0,0), C.steel);
+  // Thermal camera (orange cylinder) facing forward-down
+  addS(G.thermalCam, M.trs(sBoxX,sBoxY,sBoxZ+0.35, Math.PI/2,0,0), C.thermal);
+  // RGB camera glass
+  addS(G.camGlass, M.trs(sBoxX,sBoxY-0.02,sBoxZ+0.36,0,0,0), C.glass, true);
+
+  // Acoustic mic array: 4 mics at deck edge corners
+  for(const [mx,mz] of [[1.9,1.9],[1.9,-1.9],[-1.9,1.9],[-1.9,-1.9]])
+    addS(G.acousticMic, M.trs(mx,deckY+0.20,mz, 0,0,0), C.acoustic);
+
+  // Environmental sensor (humidity/temp) on opposite side of cabin
+  addS(G.envBox, M.trs(0.65,deckY+3.9,-0.55,0,0,0), C.envGray);
+  addS(G.envAnt, M.trs(0.65,deckY+4.22,-0.55,0,0,0), C.steel);
+
+  /* ---------- Trees (pine forest) ---------- */
+  const rng = (a,b) => a+Math.random()*(b-a);
+  Math.seedrandom = () => {};  // no seeded random; visual is fine without it
+  for(let i=0;i<55;i++){
+    const ang = rng(0,Math.PI*2);
+    const r   = rng(8.5, 38);
+    // avoid tower footprint
+    if(r < 5.5) { i--; continue; }
+    const tx = Math.cos(ang)*r;
+    const tz = Math.sin(ang)*r;
+    const sc = rng(0.7,1.35);
+    const ty = rng(0, Math.PI*2);
+    const trunkH = 1.6*sc;
+    addS(G.treeTrunk, M.trs(tx,trunkH/2,tz,0,ty,0,sc,1,sc), C.treeBrk);
+    const baseY = trunkH;
+    addS(G.treeConeA, M.trs(tx,baseY+1.3*sc,tz,0,ty,0,sc,sc,sc), C.treeGn);
+    addS(G.treeConeB, M.trs(tx,baseY+2.6*sc,tz,0,ty,0,sc*0.7,sc,sc*0.7), C.treeGn);
+    addS(G.treeConeC, M.trs(tx,baseY+3.8*sc,tz,0,ty,0,sc*0.4,sc,sc*0.4), C.treeGn);
+  }
+
+  /* Rocks */
+  for(let i=0;i<22;i++){
+    const ang=rng(0,Math.PI*2), r=rng(5.5,18.0);
+    const s=rng(0.5,1.2);
+    const rockMesh=box(0.35*s,0.18*s,0.28*s);
+    sO.push({mesh:rockMesh, model:M.trs(Math.cos(ang)*r,0.08,Math.sin(ang)*r,0,rng(0,Math.PI),0), color:C.rock, emissive:0});
+  }
+
+  /* ---------- Tower shadow ---------- */
+  const [tsX,tsZ]=projGnd(0,deckY+2,0,lightDir);
+  addShadow(M.trs(tsX,0.02,tsZ,0,0,0,7.2,1,6.0), tsX,tsZ, 7.2,6.0, 0.36);
+  const [cX,cZ]=projGnd(0,1.2,0,lightDir);
+  addShadow(M.trs(cX,0.021,cZ,0,0,0,2.4,1,2.1), cX,cZ, 2.4,2.1, 0.48);
+
+  /* ==================== Fire location & smoke particles ==================== */
+  // Fire is north-east of tower, inside the tree-line
+  const FIRE = { x:16.5, z:-11.0 };
+
+  // Smoke particle pool (animated each frame)
+  const SMOKE_COUNT = 14;
+  const smokeParticles = Array.from({length:SMOKE_COUNT}, (_,i) => ({
+    ox: (Math.random()-.5)*0.6,
+    oz: (Math.random()-.5)*0.6,
+    phase: Math.random()*Math.PI*2,
+    speed: 0.6+Math.random()*0.8,
+    life:  Math.random(),  // 0–1
+  }));
+
+  /* ==================== Detection state ==================== */
+  let fireDetected = false;
+  const startTime = performance.now();
+
+  // After 6 seconds the tower "detects" the fire
+  setTimeout(() => {
+    fireDetected = true;
+    document.getElementById('banner').style.display = 'block';
+    document.getElementById('d-fire').className = 'dot fire';
+    document.getElementById('t-fire').textContent = 'FIRE DETECTED — Sector 3NE';
+    document.getElementById('drone-lbl').textContent = 'responding to fire';
+  }, 6000);
+
+  /* ==================== Camera controls ==================== */
+  const cam = { yaw:0.9, pitch:0.45, radius:30.0, target:[0,6.5,0], dragging:false, lastX:0, lastY:0 };
+  canvas.addEventListener("mousedown",  e => { if(e.button===0){cam.dragging=true;cam.lastX=e.clientX;cam.lastY=e.clientY;} });
+  window.addEventListener("mouseup",    () => cam.dragging=false);
+  window.addEventListener("mousemove",  e => {
+    if(!cam.dragging)return;
+    cam.yaw   += (e.clientX-cam.lastX)*0.006;
+    cam.pitch += (e.clientY-cam.lastY)*0.006;
+    cam.pitch  = Math.max(-1.2, Math.min(1.2, cam.pitch));
+    cam.lastX=e.clientX; cam.lastY=e.clientY;
+  });
+  canvas.addEventListener("wheel", e => {
+    e.preventDefault();
+    cam.radius = Math.max(6.0, Math.min(100.0, cam.radius*Math.exp(e.deltaY*.0012)));
+  },{passive:false});
+
+  // Touch support
+  let prevTouch = null;
+  canvas.addEventListener("touchstart",  e => { if(e.touches.length===1) prevTouch=e.touches[0]; });
+  canvas.addEventListener("touchend",    () => prevTouch=null);
+  canvas.addEventListener("touchmove",  e => {
+    e.preventDefault();
+    if(e.touches.length===1 && prevTouch){
+      cam.yaw   += (e.touches[0].clientX-prevTouch.clientX)*0.006;
+      cam.pitch += (e.touches[0].clientY-prevTouch.clientY)*0.006;
+      cam.pitch  = Math.max(-1.2, Math.min(1.2, cam.pitch));
+      prevTouch=e.touches[0];
+    }
+  },{passive:false});
+
+  /* ==================== Draw helpers ==================== */
+  function bindLit(m) {
+    gl.bindBuffer(gl.ARRAY_BUFFER, m.vboPos);
+    gl.enableVertexAttribArray(litLoc.aPos);
+    gl.vertexAttribPointer(litLoc.aPos,3,gl.FLOAT,false,0,0);
+    gl.bindBuffer(gl.ARRAY_BUFFER, m.vboNor);
+    gl.enableVertexAttribArray(litLoc.aNor);
+    gl.vertexAttribPointer(litLoc.aNor,3,gl.FLOAT,false,0,0);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, m.ibo);
+  }
+  function bindShadow(m) {
+    gl.bindBuffer(gl.ARRAY_BUFFER, m.vboPos);
+    gl.enableVertexAttribArray(shLoc.aPos);
+    gl.vertexAttribPointer(shLoc.aPos,3,gl.FLOAT,false,0,0);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, m.ibo);
+  }
+
+  function drawLitList(list, view, proj, camPos) {
+    gl.useProgram(progLit);
+    gl.uniformMatrix4fv(litLoc.uView,false,view);
+    gl.uniformMatrix4fv(litLoc.uProj,false,proj);
+    gl.uniform3fv(litLoc.uCamPos,camPos);
+    gl.uniform3fv(litLoc.uLightDir, new Float32Array(lightDir));
+    gl.uniform3fv(litLoc.uFogColor, fog.color);
+    gl.uniform1f(litLoc.uFogNear, fog.near);
+    gl.uniform1f(litLoc.uFogFar, fog.far);
+    for(const o of list){
+      gl.uniformMatrix4fv(litLoc.uModel,false,o.model);
+      gl.uniformMatrix3fv(litLoc.uNormalMat,false,M.normalMat3(o.model));
+      gl.uniform4fv(litLoc.uColor, new Float32Array(o.color));
+      gl.uniform1f(litLoc.uEmissive, o.emissive||0);
+      bindLit(o.mesh);
+      gl.drawElements(gl.TRIANGLES,o.mesh.count,gl.UNSIGNED_SHORT,0);
+    }
+  }
+
+  function drawShadowList(list, view, proj, camPos) {
+    gl.useProgram(progShadow);
+    gl.uniformMatrix4fv(shLoc.uView,false,view);
+    gl.uniformMatrix4fv(shLoc.uProj,false,proj);
+    gl.uniform3fv(shLoc.uCamPos,camPos);
+    gl.uniform3fv(shLoc.uFogColor,fog.color);
+    gl.uniform1f(shLoc.uFogNear,fog.near);
+    gl.uniform1f(shLoc.uFogFar,fog.far);
+    for(const s of list){
+      gl.uniformMatrix4fv(shLoc.uModel,false,s.model);
+      gl.uniform2fv(shLoc.uCenter,new Float32Array(s.centerXZ));
+      gl.uniform2fv(shLoc.uRadius,new Float32Array(s.radiusXZ));
+      gl.uniform1f(shLoc.uStrength,s.strength);
+      bindShadow(s.mesh);
+      gl.drawElements(gl.TRIANGLES,s.mesh.count,gl.UNSIGNED_SHORT,0);
+    }
+  }
+
+  /* ==================== Render loop ==================== */
+  gl.enable(gl.DEPTH_TEST);
+  gl.enable(gl.CULL_FACE);
+  gl.cullFace(gl.BACK);
+
+  let lastUptimeUpdate = 0;
+
+  function frame() {
+    resize();
+    const now = performance.now();
+    const t = now - startTime;
+
+    /* -- HUD uptime -- */
+    if(now - lastUptimeUpdate > 1000) {
+      lastUptimeUpdate = now;
+      const sec = Math.floor(t/1000);
+      const m = Math.floor(sec/60), s = sec%60;
+      document.getElementById('uptime').textContent =
+        m + ':' + String(s).padStart(2,'0');
+    }
+
+    /* -- Camera -- */
+    const cy=Math.cos(cam.pitch), sy=Math.sin(cam.pitch);
+    const cx=Math.cos(cam.yaw),   sx=Math.sin(cam.yaw);
+    const [tx,ty,tz] = cam.target;
+    const camPos = new Float32Array([
+      tx+cam.radius*cy*sx, ty+cam.radius*sy, tz+cam.radius*cy*cx
+    ]);
+    const view = M.lookAt([camPos[0],camPos[1],camPos[2]], cam.target, [0,1,0]);
+    const proj = M.persp(55*Math.PI/180, canvas.width/canvas.height, 0.1, 250);
+
+    /* -- Build dynamic objects -- */
+    const dynO = [], dynT = [], dynS = [];
+
+    /* Drone orbit */
+    const droneAngle = t * 0.00045;
+    const orbitR = fireDetected ? 5.5 : 9.0;
+    const droneTargetX = fireDetected ? FIRE.x : 0;
+    const droneTargetZ = fireDetected ? FIRE.z : 0;
+    const dx = droneTargetX + orbitR*Math.cos(droneAngle);
+    const dz = droneTargetZ + orbitR*Math.sin(droneAngle);
+    const dy = (fireDetected ? deckY+2.5 : deckY+4.5) + Math.sin(t*0.0018)*0.7;
+    const drRot = -droneAngle + Math.PI/2;
+
+    const addDyn = (mesh,model,color,transp=false,emissive=0) =>
+      (transp?dynT:dynO).push({mesh,model,color,emissive});
+
+    addDyn(G.droneBody, M.trs(dx,dy,dz,0,drRot,0), C.drone);
+    addDyn(G.droneTop,  M.trs(dx,dy+0.12,dz,0,drRot,0), C.steel);
+    addDyn(G.droneArm,  M.mul(M.t(dx,dy+0.05,dz), M.mul(M.ry(drRot+Math.PI/4),M.s(1,1,1))), C.steel);
+    addDyn(G.droneArm,  M.mul(M.t(dx,dy+0.05,dz), M.mul(M.ry(drRot-Math.PI/4),M.s(1,1,1))), C.steel);
+
+    const rotSpin = t*0.015 % (Math.PI*2);
+    for(const [ox,oz] of [[0.58,0.58],[0.58,-0.58],[-0.58,0.58],[-0.58,-0.58]]){
+      const mx=dx+ox*Math.cos(drRot)-oz*Math.sin(drRot);
+      const mz=dz+ox*Math.sin(drRot)+oz*Math.cos(drRot);
+      addDyn(G.motor, M.trs(mx,dy+0.12,mz,0,0,0), C.steel);
+      addDyn(G.rotor, M.trs(mx,dy+0.18,mz,0,rotSpin,0), C.rotor);
+    }
+    addDyn(G.camGlass, M.trs(dx,dy-0.12,dz+0.22,0,drRot,0), C.dark);
+    addDyn(G.droneCam, M.trs(dx,dy-0.18,dz+0.32, Math.PI/2,drRot,0), C.glass, true);
+    addDyn(G.skid,    M.trs(dx+0.22*Math.cos(drRot+Math.PI/2), dy-0.18, dz+0.22*Math.sin(drRot+Math.PI/2), 0,drRot,0), C.dark);
+    addDyn(G.skid,    M.trs(dx-0.22*Math.cos(drRot+Math.PI/2), dy-0.18, dz-0.22*Math.sin(drRot+Math.PI/2), 0,drRot,0), C.dark);
+
+    /* Drone shadow */
+    const [dsx,dsz] = projGnd(dx,dy,dz,lightDir);
+    dynS.push({mesh:G.shadowDisk, model:M.trs(dsx,0.022,dsz,0,0,0,2.6,1,2.2),
+               centerXZ:[dsx,dsz], radiusXZ:[2.6,2.2], strength:0.30});
+
+    /* Fire flames */
+    const flicker  = 0.72 + 0.28*Math.sin(t*0.009);
+    const flicker2 = 0.65 + 0.35*Math.sin(t*0.013+1.2);
+    const flicker3 = 0.80 + 0.20*Math.sin(t*0.007+2.5);
+
+    const fireColors = [
+      [1.0, 0.35, 0.04, 1],   // deep orange
+      [1.0, 0.62, 0.05, 1],   // amber
+      [0.95, 0.18, 0.02, 1],  // red
+      [1.0, 0.82, 0.10, 1],   // yellow tip
+    ];
+    const flameOffsets = [[0,0],[0.18,0.12],[-0.14,0.08],[0.05,-0.15]];
+    const flameFlickers = [flicker, flicker2, flicker3, (flicker+flicker2)/2];
+
+    for(let i=0;i<4;i++){
+      const [ox,oz]=flameOffsets[i], fl=flameFlickers[i];
+      const fh=1.0*fl*(0.8+i*0.15);
+      addDyn(G.flameCone, M.trs(FIRE.x+ox,fh/2,FIRE.z+oz, 0,rng(0,Math.PI*2),0, fl,fl,fl),
+             fireColors[i], false, 0.7);  // emissive=0.7 → self-lit
+    }
+
+    /* Smoke particles */
+    const smokeDt = t * 0.001;
+    for(const p of smokeParticles){
+      const py = ((smokeDt*p.speed + p.phase) % 4.0);  // 0..4 rising
+      const alpha = Math.max(0, 0.45 - py*0.12);
+      if(alpha < 0.02) continue;
+      const sX = FIRE.x + p.ox + Math.sin(smokeDt+p.phase)*0.3;
+      const sZ = FIRE.z + p.oz + Math.cos(smokeDt*0.7+p.phase)*0.2;
+      const ssc = 0.5 + py*0.35;
+      dynT.push({mesh:G.smokeBlob,
+        model:M.trs(sX, py+1.0, sZ, 0,0,0, ssc,ssc,ssc),
+        color:[0.52,0.52,0.52,alpha], emissive:0});
+    }
+
+    /* Alert ring pulse (ground ring at fire location when detected) */
+    if(fireDetected){
+      const pulse = 0.6 + 0.4*Math.sin(t*0.006);
+      const ringR = 2.0 + 1.5*(1-pulse);
+      dynT.push({mesh:G.alertRing,
+        model:M.trs(FIRE.x,0.05,FIRE.z,0,0,0,ringR,1,ringR),
+        color:[1.0,0.15,0.05,0.55*pulse], emissive:0.9});
+    }
+
+    /* Detection zone cone: faint yellow FOV from thermal camera toward fire */
+    if(fireDetected){
+      // A wide transparent cone from sensor position aimed at fire
+      const cone = cylinder(3.5,0.2,12,24,false);
+      const ang = Math.atan2(FIRE.x-sBoxX, FIRE.z-sBoxZ);
+      dynT.push({mesh:cone,
+        model:M.trs(sBoxX, sBoxY-6, sBoxZ, -Math.PI/2,ang,0),
+        color:[1.0,0.82,0.10,0.07], emissive:0});
+    }
+
+    /* ==================== Render ==================== */
+    gl.clearColor(fog.color[0],fog.color[1],fog.color[2],1);
+    gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+
+    // Opaque pass
+    gl.depthMask(true); gl.disable(gl.BLEND); gl.enable(gl.CULL_FACE);
+    drawLitList([...sO,...dynO], view, proj, camPos);
+
+    // Shadow pass
+    gl.depthMask(false); gl.enable(gl.BLEND);
+    gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+    gl.disable(gl.CULL_FACE);
+    drawShadowList([...sS,...dynS], view, proj, camPos);
+    gl.enable(gl.CULL_FACE);
+
+    // Transparent pass
+    gl.depthMask(false);
+    drawLitList([...sT,...dynT], view, proj, camPos);
+    gl.depthMask(true);
+
+    requestAnimationFrame(frame);
+  }
+
+  frame();
+})();
+</script>
+</body>
+</html>

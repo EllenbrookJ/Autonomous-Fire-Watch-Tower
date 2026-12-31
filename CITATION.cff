@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "If you use FireTower in your work, please cite it."
+title: "FireTower"
+type: software
+authors:
+  - family-names: Ellenbrook
+    given-names: Joshua
+repository-code: "https://github.com/EllenbrookJ/Autonomous-Fire-Watch-Tower"

@@ -1,0 +1,24 @@
+# ROS 2 build output
+/build/
+/install/
+/log/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Run output and trained models
+*.jsonl
+*.pt
+*.onnx
+
+# Private files
+.env
+*.key
+
+# System files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,27 @@
+FireTower
+Copyright 2026 Joshua Ellenbrook. All rights reserved.
+
+You may read this code, run it to try it out, and send in changes.
+Please ask before using it in your own project.
+
+THIRD-PARTY PHOTOS
+Wildfire photos in ml/firetower_smoke_detector.ipynb are courtesy of HPWREN,
+University of California San Diego (https://www.hpwren.ucsd.edu/FIgLib/).
+They are licensed under CC BY-NC 4.0, for non-commercial use only:
+https://creativecommons.org/licenses/by-nc/4.0/
+Some were resized and marked with detection boxes. HPWREN data is not meant
+to be used as a decision-making tool.
+
+THIRD-PARTY TOOLS
+FireTower uses ROS 2, OpenCV, NumPy, MediaPipe, PyTorch, scikit-learn and other
+tools. They are not included here, and each has its own license.
+
+NO ENDORSEMENT
+FireTower is a design exercise by one person. The U.S. Forest Service appears
+in the documents only as an example customer, and ACME Mission Systems is a
+made-up company. No school, agency or company took part in this project or
+endorses it.
+
+NO WARRANTY
+FireTower is a research prototype, provided as is, with no warranty of any kind.
+Do not rely on it to protect people or property.

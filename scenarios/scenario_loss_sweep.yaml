@@ -1,0 +1,37 @@
+run:
+  scenario_id: loss_10pct
+  seed: 2
+  duration_s: 180
+
+detect:
+  conf_threshold: 0.8
+  sensor_rate_hz: 10
+
+monitor:
+  ack_timeout_ms: 500
+  max_retries: 5
+
+net:
+  profile_cmd_ack:
+    loss_pct: 10.0
+    delay_ms: 30
+    jitter_ms: 10
+
+  profile_citizen:
+    loss_pct: 20.0
+    delay_ms: 80
+    jitter_ms: 30
+
+  links:
+    dispatch:
+      topics: ["/fw/alert/pushIncident", "/fw/alert/incidentAck"]
+      use_profile: profile_cmd_ack
+    gateway:
+      topics: ["/fw/alert/createAlert", "/fw/alert/alertAck", "/fw/alert/pushSMS", "/fw/alert/pushApp"]
+      use_profile: profile_cmd_ack
+    erc:
+      topics: ["/fw/alert/notifyERC", "/fw/alert/ercAck"]
+      use_profile: profile_cmd_ack
+    citizens:
+      topics: ["/fw/erc/updates", "/fw/erc/evacuationOrdered", "/fw/erc/allClearIssued"]
+      use_profile: profile_citizen
