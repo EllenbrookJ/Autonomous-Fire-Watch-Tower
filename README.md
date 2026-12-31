@@ -4,13 +4,17 @@
 [![Status: prototype](https://img.shields.io/badge/status-prototype-orange)](#where-the-project-stands)
 [![Contributions welcome](https://img.shields.io/badge/contributions-welcome-brightgreen)](CONTRIBUTING.md)
 
+> *"I believe AI and nature can coexist, and this project, with AI helping to protect nature, is proof of that idea."*
+>
+> Joshua Ellenbrook
+
 **FireTower is an autonomous fire watch tower. It watches a forest on its own and warns people when something looks wrong.** It looks for signs of fire, scores how sure it is, estimates where the problem is, and sends an alert.
 
 It is a working prototype that runs in simulation. There is no physical tower yet, and there is plenty left to build, so ideas and help are welcome.
 
 ![3D view of FireTower with a drone, trees and a small fire](docs/images/firewatch_3d.png)
 
-**Jump to:** [What it does](#what-it-does) · [How it works](#how-it-works) · [Get started](#get-started) · [Status](#where-the-project-stands) · [Results](#smoke-detector-results) · [Roadmap](#roadmap) · [Help out](#help-out)
+**Jump to:** [What it does](#what-it-does) · [How it works](#how-it-works) · [Where AI fits](#where-ai-fits) · [Get started](#get-started) · [Status](#where-the-project-stands) · [Results](#smoke-detector-results) · [Roadmap](#roadmap) · [Help out](#help-out)
 
 ## What it does
 
@@ -21,7 +25,7 @@ FireTower is designed to:
 - **Help search for lost hikers**, including someone waving for help
 - **Flag signs of illegal hunting** for a ranger to check
 
-FireTower only points things out. A person always makes the final call.
+FireTower is meant to point things out and leave the final call to a person.
 
 ## How it works
 
@@ -41,6 +45,17 @@ flowchart LR
 The detection steps and the monitor are small ROS 2 programs that pass messages to each other. The monitor sends each alert, waits for a reply, and tries again if it does not get one. A network emulator can drop or delay messages to show what happens on a bad connection.
 
 The full design is in the [paper](docs/FireTower_Paper.pdf).
+
+## Where AI fits
+
+FireTower is being built in two versions:
+
+1. **The foundation version (now).** This is the pipeline above. It uses simple rules while the machine learning models are being built and tested.
+2. **The AI build (planned).** AI spots the fire, decides what to do about it, and sends the drone to check. The finished tower will run this version.
+
+![Planned AI build: tower sensors, detection AI, decision AI, drone AI, a person, then alerts](mbse/8_ai_build.png)
+
+A person still confirms before any public alert goes out. Read more in the [`AI`](AI) folder.
 
 ## Get started
 
@@ -72,7 +87,8 @@ Leave off `--source` to use your webcam. Press Q to quit.
 | [`vision/`](vision) | Camera scripts for fire, smoke, dry spots and waving hikers |
 | [`ml/`](ml) | The smoke detector notebook and its results |
 | [`web/`](web) | A 3D view of the tower and its blueprints |
-| [`mbse/`](mbse) | The SysML diagrams and model file |
+| [`AI/`](AI) | The plan for the AI build, with models and tests added over time |
+| [`mbse/`](mbse) | The SysML diagrams, model file and AI build design |
 | [`docs/`](docs) | The paper, the master document and the guides |
 
 ## Where the project stands
@@ -84,6 +100,8 @@ Leave off `--source` to use your webcam. Press Q to quit.
 | Dispatch, public alert, emergency coordinator and citizen nodes | **Needed.** Alerts cannot finish without them |
 | Camera scripts | Working prototypes, not connected to ROS 2 |
 | Smoke detector | Trained and tested on real photos, not connected to ROS 2 |
+| AI build (detection, decisions and drone checks) | Planned, see the [`AI`](AI) folder |
+| Person confirms before public alerts | Planned, not in the code yet |
 | Real tower and sensors | Not started |
 
 ## Smoke detector results
@@ -102,19 +120,33 @@ The trained model gives far fewer false alarms and catches more fires, but it is
 
 ## Roadmap
 
-**Next**
+The work is split into two halves, followed by the long-term goal of building the real tower.
+
+### First half: build out the machine learning models
+
+- [ ] Train the smoke model on more fires with sharper images, so it catches smoke sooner
+- [ ] Build a heat model for the thermal camera
+- [ ] Train a drone model on fire photos taken from above
+- [ ] Meet the goals listed on the [smoke detector page](ml/README.md) before moving on
 - [ ] Write the four missing service nodes so an alert can go all the way through
-- [ ] Connect the smoke detector and camera scripts to ROS 2
-- [ ] Catch smoke sooner by training on more fires with sharper images
 
-**After that**
-- [ ] Combine heat, smoke and sound before raising an alert
-- [ ] Build a web page where a person can review and approve alerts
-- [ ] Test with one real thermal camera and one normal camera
-- [ ] Make the network emulator act more like a real cell signal in the mountains
+### Second half: the AI build
 
-**Later**
-- [ ] Set up a real tower and test it in the field
+This is where the models come together with the tower, the cameras and the drone. The full plan is in the [`AI`](AI) folder.
+
+- [ ] **Tower:** run the smoke and heat models inside ROS 2, in place of the simple heat formula
+- [ ] **Cameras:** send live color and heat images to the models, with the direction each camera is pointing
+- [ ] **Decisions:** add the AI step that chooses to ignore, watch, send the drone or alert a person
+- [ ] **Drone:** start with a simulated drone, then fly it in a simulator with the drone model checking for fire
+- [ ] **People:** build a web page where a person reviews and confirms before any public alert
+- [ ] Test it all together, from the first sign of smoke to the final alert, including on a bad network
+
+### Long term: build it for real
+
+- [ ] Test one real thermal camera and one normal camera on the ground
+- [ ] Build the tower with solar power, cameras and an onboard computer
+- [ ] Add the real drone, with the flight approvals it needs
+- [ ] Test the finished tower in the field
 
 ## Help out
 
@@ -122,7 +154,7 @@ You do not need to be an expert, and you do not need to know every part of the p
 
 - **Found a problem or have an idea?** Open an issue.
 - **Want to change something?** Read [CONTRIBUTING.md](CONTRIBUTING.md), then send a pull request.
-- **Not sure where to start?** Pick anything under "Next" in the roadmap.
+- **Not sure where to start?** Pick anything in the first half of the roadmap.
 
 Please follow the [code of conduct](CODE_OF_CONDUCT.md).
 

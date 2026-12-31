@@ -18,6 +18,7 @@ Every change is reviewed before it goes in. For anything big, open an issue firs
 
 ## Good places to start
 
+- Help improve the smoke model in `ml/`. Catching smoke sooner is the biggest need.
 - Write one of the missing service nodes listed in [`docs/running_ros2.md`](docs/running_ros2.md)
 - Load the network settings from the files in `scenarios/`, since the network emulator does not read them yet
 - Update `vision/firetower_vision.py` to work with the newest MediaPipe

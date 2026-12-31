@@ -29,7 +29,21 @@ A random guess would score about 0.51.
 
 ## What it cannot do yet
 
-The project set five goals, and this run did not fully meet any of them. The model rarely catches smoke in the first two minutes, and it missed about 40% of the test fires. Only 100 of the 529 available fires were used, so there is room to improve.
+The project set five goals, and this run did not fully meet any of them:
+
+| Goal | Result so far |
+|---|---|
+| Every trained model clearly beats the color rule | 2 of 5 did |
+| Best overall score (F1) of at least 0.74 | 0.673 |
+| Confidence scores off by 0.05 or less on average | 0.063 |
+| At the 0.80 alert level, most fires found within 5 minutes | 15% of fires |
+| Under 100 milliseconds per photo on a GPU | Not tested on a GPU yet |
+
+The model rarely catches smoke in the first two minutes, and it missed about 40% of the test fires. Only 100 of the 529 available fires were used, so there is room to improve.
+
+## What comes next
+
+Building out these models is the first half of the [roadmap](../README.md#roadmap). They become the detection step in the AI build, which is described in the [`AI`](../AI) folder.
 
 ## Photo credit
 

@@ -32,11 +32,17 @@ This is the SysML design behind FireTower: who uses it, what it does, and how th
 
 ![Internal block diagram](7_system_context_block.png)
 
-The [master document](../docs/FireTower_Master_Document.pdf) explains each one in detail.
+The [master document](../docs/FireTower_Master_Document.pdf) explains each of these seven in detail.
+
+**8. AI build (planned):** where AI will spot fires, make decisions and check with the drone
+
+![AI build diagram](8_ai_build.png)
+
+The first seven diagrams show the foundation version. This one shows what comes next, and [AI_BUILD.md](AI_BUILD.md) explains how it changes the design.
 
 ## Model file
 
-`FireTower_SysML_Model.xml` is the model exported from Cameo as XMI. Other SysML tools may be able to import it, but how well that works depends on the tool.
+`FireTower_SysML_Model.xml` is the model exported from Cameo as XMI. Other SysML tools may be able to import it, but how well that works depends on the tool. It covers the foundation version and does not include the AI build yet.
 
 ## Good to know
 
