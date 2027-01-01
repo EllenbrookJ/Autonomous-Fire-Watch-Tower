@@ -167,7 +167,7 @@ The wildfire photos in the notebook are courtesy of [HPWREN](https://www.hpwren.
 
 ## Credit
 
-Created by Joshua Ellenbrook. To cite the project, use the "Cite this repository" button on GitHub.
+Created by Joshua. To cite the project, use the "Cite this repository" button on GitHub.
 
 FireTower is a design exercise by one person. The U.S. Forest Service appears in the documents only as an example customer, and ACME Mission Systems is a made-up company. No school, agency or company took part in this project or endorses it.
 
